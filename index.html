@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SiriMusic (/sirimusic) — คาราโอเกะปาร์ตี้ปีใหม่ Real-time</title>
+    <title>SiriMusic (/sirimusic) — คาราโอเกะปาร์ตี้ปีใหม่ Real-time • พัฒนาโดย SiriChinCha</title>
+
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -190,11 +191,103 @@
 
         /* QR SVG responsive sizing */
         #hostQrCodeBox svg,
-        #modalQrCodeBox svg {
+        #modalQrCodeBox svg,
+        #floatingMiniQrBox svg {
             width: 100% !important;
             height: auto !important;
             display: block;
             border-radius: 12px;
+        }
+
+        /* ==========================================================================
+           IMMERSIVE FULL-SCREEN AUTO-HIDE MENU & MODERN STAGE GIMMICKS
+           ========================================================================== */
+        body.host-immersive #mainTopHeader,
+        body.host-immersive #mainAppFooter {
+            position: fixed;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+        body.host-immersive #mainTopHeader { top: 0; }
+        body.host-immersive #mainAppFooter { bottom: 0; }
+
+        body.host-immersive.hud-hidden #mainTopHeader {
+            transform: translateY(-110%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        body.host-immersive.hud-hidden #mainAppFooter {
+            transform: translateY(110%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        body.host-immersive #hostTopToolbar {
+            transition: max-height 0.4s ease, opacity 0.35s ease, margin 0.35s ease, padding 0.35s ease, transform 0.38s ease;
+            max-height: 160px;
+            overflow: hidden;
+        }
+        body.host-immersive.hud-hidden #hostTopToolbar {
+            max-height: 0;
+            opacity: 0;
+            margin: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            border-width: 0 !important;
+            transform: translateY(-16px);
+            pointer-events: none;
+        }
+        body.host-immersive.hud-hidden {
+            cursor: default;
+        }
+
+        /* Dynamic Ambilight Aura Behind TV Stage */
+        @keyframes ambilightPulse {
+            0%, 100% {
+                box-shadow: 0 0 55px -10px var(--accent-from), 0 0 95px -25px var(--accent-to);
+            }
+            50% {
+                box-shadow: 0 0 75px -6px var(--accent-to), 0 0 120px -18px var(--accent-via);
+            }
+        }
+        .stage-ambilight-active {
+            animation: ambilightPulse 4.5s ease-in-out infinite;
+        }
+
+        /* Pure Theater 100% Video Expansion Mode */
+        body.pure-cinema-stage #hostSidebarCol {
+            display: none !important;
+        }
+        body.pure-cinema-stage #hostPlayerCol {
+            grid-column: span 12 / span 12 !important;
+        }
+        body.pure-cinema-stage .video-aspect-box {
+            padding-top: 0 !important;
+            height: calc(100vh - 86px);
+        }
+        body.pure-cinema-stage #floatingCornerQrWidget {
+            display: flex !important;
+        }
+
+        /* Live LED Scrolling Marquee */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .led-marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeScroll 22s linear infinite;
+        }
+
+        /* Concert Lightstick Flash Animation on Mobile */
+        @keyframes neonBoardGlow {
+            0%, 100% { filter: drop-shadow(0 0 18px currentColor) brightness(1.05); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 36px currentColor) brightness(1.25); transform: scale(1.03); }
+        }
+        .lightstick-neon-text {
+            animation: neonBoardGlow 1.3s ease-in-out infinite;
         }
     </style>
 </head>
@@ -219,26 +312,96 @@
         </p>
     </div>
 
+    <!-- AI Smart Karaoke Singer Score Ceremony Overlay (Unique Party Feature!) -->
+    <div id="scoreCeremonyOverlay" onclick="window.appActions.closeScoreCeremony()"
+        class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xl flex-col items-center justify-center text-center p-6 cursor-pointer select-none">
+        <div class="glass-panel rounded-[2rem] max-w-lg w-full p-7 sm:p-9 border-2 border-amber-400/50 shadow-[0_0_90px_rgba(245,158,11,0.35)] relative overflow-hidden">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-black tracking-widest uppercase mb-3">
+                🏆 SIRIMUSIC AI VOCAL SCORE
+            </div>
+            <div id="scoreSingerNameText" class="text-base sm:text-xl font-extrabold text-pink-300 truncate">
+                🎤 นักร้อง: สายไมค์ปีใหม่
+            </div>
+            <div id="scoreSongTitleText" class="text-xs sm:text-sm text-slate-400 truncate mt-0.5 mb-4">
+                เพลงที่เพิ่งร้องจบ
+            </div>
+            <div id="scoreBigNumberText" class="text-7xl sm:text-8xl font-black brand-text-gradient drop-shadow-[0_8px_30px_rgba(236,72,153,0.65)] my-2 font-mono">
+                99
+            </div>
+            <div class="text-xs font-bold text-amber-300/90 tracking-widest uppercase mb-3">คะแนนเต็ม 100</div>
+            <div id="scoreRankBadgeText" class="inline-block px-5 py-2 rounded-2xl bg-gradient-to-r from-pink-500/30 via-amber-400/25 to-cyan-500/30 border border-white/20 text-base sm:text-xl font-black text-white shadow-lg">
+                🌟 เทพเจ้าไมค์ทองคำ ลูกคอ 18 ชั้น!
+            </div>
+            <p class="text-[11px] text-slate-400 mt-5">แตะที่ใดก็ได้เพื่อไปเพลงถัดไป (ระบบจะปิดอัตโนมัติใน 5 วินาที)</p>
+        </div>
+    </div>
+
+    <!-- Mobile Fullscreen Neon Concert Lightstick Sign (ป้ายไฟเชียร์คอนเสิร์ตเต็มจอมือถือ!) -->
+    <div id="lightstickOverlay" class="hidden fixed inset-0 z-50 bg-black flex-col justify-between p-5 select-none overflow-hidden">
+        <div class="flex items-center justify-between gap-2 z-10">
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="window.appActions.setLightstickColor('#f472b6')" class="w-7 h-7 rounded-full bg-pink-400 border-2 border-white"></button>
+                <button type="button" onclick="window.appActions.setLightstickColor('#22d3ee')" class="w-7 h-7 rounded-full bg-cyan-400 border-2 border-white/60"></button>
+                <button type="button" onclick="window.appActions.setLightstickColor('#fbbf24')" class="w-7 h-7 rounded-full bg-amber-400 border-2 border-white/60"></button>
+                <button type="button" onclick="window.appActions.setLightstickColor('#34d399')" class="w-7 h-7 rounded-full bg-emerald-400 border-2 border-white/60"></button>
+            </div>
+            <button type="button" onclick="window.appActions.closeLightstickBoard()"
+                class="px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-extrabold">
+                ✕ ปิดป้ายไฟ
+            </button>
+        </div>
+        <div class="flex-1 flex items-center justify-center text-center px-2">
+            <div id="lightstickDisplayBoard" style="color: #f472b6;"
+                class="lightstick-neon-text text-5xl sm:text-7xl font-black leading-tight break-words tracking-tight">
+                🎤 เสียงดีมากแม่!! 🔥
+            </div>
+        </div>
+        <div class="flex gap-2 z-10">
+            <input id="lightstickCustomInput" type="text" maxlength="26"
+                oninput="window.appActions.updateLightstickText(this.value)"
+                placeholder="พิมพ์ข้อความป้ายไฟชูเชียร์เพื่อน..."
+                class="flex-1 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-sm font-bold text-white focus:outline-none">
+            <button type="button" onclick="window.appActions.beamLightstickToTv()"
+                class="px-4 py-2.5 rounded-2xl brand-gradient-btn text-xs font-black text-white shrink-0">
+                🚀 ยิงขึ้นจอทีวี
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Mini Trigger Pill (Visible when menus are auto-hidden in Fullscreen Stage) -->
+    <div id="floatingHudRevealPill" class="hidden fixed top-3 right-3 z-40 items-center gap-1.5">
+        <button type="button" onclick="window.appActions.togglePureCinemaStage()" id="floatingCinemaToggleBtn"
+            class="px-3 py-1.5 rounded-full bg-slate-950/70 hover:bg-slate-900/95 border border-white/15 backdrop-blur-md text-[11px] font-bold text-cyan-200 shadow-xl transition flex items-center gap-1">
+            <i class="ph-bold ph-frame-corners"></i>
+            <span>ขยายเวที 100%</span>
+        </button>
+        <button type="button" onclick="window.appActions.wakeUpStageHud(true)"
+            class="px-3 py-1.5 rounded-full bg-slate-950/70 hover:bg-slate-900/95 border border-white/15 backdrop-blur-md text-[11px] font-extrabold text-white/90 shadow-xl transition flex items-center gap-1.5">
+            <i class="ph-bold ph-sliders-horizontal text-pink-400"></i>
+            <span>แสดงเมนู</span>
+        </button>
+    </div>
+
     <!-- Custom Toast Notification Stack (Replaces browser alert()) -->
     <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ==========================================================================
-         TOP NAVIGATION BAR
+         TOP NAVIGATION BAR (Auto-Hides in Full-Screen Stage Mode)
          ========================================================================== -->
-    <header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
-        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+    <header id="mainTopHeader" class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+        <div class="w-full px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
             <!-- Brand Logo & /sirimusic Badge -->
             <div class="flex items-center gap-2.5 min-w-0">
                 <button onclick="window.appActions.goToLobby()" class="flex items-center gap-2.5 text-left group min-w-0">
-                    <div class="w-10 h-10 rounded-2xl brand-gradient-btn flex items-center justify-center text-white shadow-lg shrink-0">
-                        <i class="ph-fill ph-microphone-stage text-xl"></i>
+                    <div class="w-9 h-9 rounded-2xl brand-gradient-btn flex items-center justify-center text-white shadow-lg shrink-0">
+                        <i class="ph-fill ph-microphone-stage text-lg"></i>
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                             <span class="font-black text-base sm:text-lg tracking-tight text-white truncate">SiriMusic</span>
                             <span class="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-[10px] font-mono font-bold text-amber-300">/sirimusic</span>
                         </div>
-                        <p class="text-[11px] text-slate-400 truncate hidden sm:block">คาราโอเกะปาร์ตี้ปีใหม่ Real-time • ไม่ต้องล็อกอิน</p>
+                        <p class="text-[11px] text-slate-400 truncate hidden sm:block">คาราโอเกะปาร์ตี้ Real-time • พัฒนาโดย SiriChinCha</p>
                     </div>
                 </button>
             </div>
@@ -283,14 +446,14 @@
     </header>
 
     <!-- ==========================================================================
-         MAIN CONTENT CONTAINER (3 Views: Lobby / Host Big Screen / Mobile Guest)
+         MAIN CONTENT CONTAINER (Full-Width Widescreen Layout)
          ========================================================================== -->
-    <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <main id="mainStageContainer" class="flex-1 w-full mx-auto px-2 sm:px-4 py-2 sm:py-3">
 
         <!-- ======================================================================
              VIEW 1: LOBBY / HOME SCREEN (/sirimusic Landing Page)
              ====================================================================== -->
-        <section id="lobbyView" class="space-y-5">
+        <section id="lobbyView" class="max-w-6xl mx-auto space-y-5 py-2">
             <!-- Instant 1-Tap Active Room Join Banner (Shown automatically when a TV room is live!) -->
             <div id="instantActiveRoomBanner" class="hidden glass-panel rounded-3xl p-4 sm:p-5 border-2 border-emerald-400/50 bg-emerald-500/10">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -465,73 +628,105 @@
         </section>
 
         <!-- ======================================================================
-             VIEW 2: HOST BIG SCREEN (TV / PROJECTOR STAGE VIEW)
+             VIEW 2: HOST BIG SCREEN (FULL-VIEWPORT CINEMA STAGE + AUTO-HIDE MENU)
              ====================================================================== -->
-        <section id="hostView" class="hidden space-y-4">
-            <!-- Top Stage Control Bar -->
-            <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <section id="hostView" class="hidden space-y-2.5">
+            <!-- Top Stage Control Bar (Auto-hides cleanly so stage fills screen!) -->
+            <div id="hostTopToolbar" class="glass-panel rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex items-center gap-3 min-w-0">
                     <span class="px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold flex items-center gap-1.5 shrink-0">
                         <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
-                        จอหลัก (TV)
+                        STAGE LIVE
                     </span>
                     <div class="min-w-0">
-                        <h2 id="hostRoomTitleText" class="text-sm sm:text-lg font-black text-white truncate">ปาร์ตี้ปีใหม่ 2027</h2>
+                        <h2 id="hostRoomTitleText" class="text-sm sm:text-base font-black text-white truncate">ปาร์ตี้ปีใหม่ 2027</h2>
                         <p id="hostRoomTaglineText" class="text-[11px] text-slate-400 truncate">สแกน QR Code เพื่อค้นหาเพลงหรือวางลิงก์ YouTube ต่อคิวสด</p>
                     </div>
                 </div>
 
-                <!-- Sound Effects, Countdown, Room Settings & View Switch Controls -->
-                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <!-- Built-in WebAudio Party Soundboard -->
+                <!-- Sound Effects, AI Vocal Score, Cinema Mode & Room Settings -->
+                <div class="flex flex-wrap items-center gap-1.5">
                     <div class="flex items-center bg-white/5 border border-white/10 rounded-xl p-1 gap-0.5">
                         <button onclick="window.appActions.playPartySfx('horn')" title="เสียงแตรปาร์ตี้" class="px-2 py-1 rounded-lg hover:bg-white/10 text-xs font-semibold text-amber-300 transition">📯 แตร</button>
                         <button onclick="window.appActions.playPartySfx('clap')" title="เสียงปรบมือ" class="px-2 py-1 rounded-lg hover:bg-white/10 text-xs font-semibold text-pink-300 transition">👏 ปรบมือ</button>
                         <button onclick="window.appActions.playPartySfx('drum')" title="กลองตบมุก" class="px-2 py-1 rounded-lg hover:bg-white/10 text-xs font-semibold text-cyan-300 transition">🥁 ตบมุก</button>
+                        <button onclick="window.appActions.triggerVocalScoreNow()" title="สุ่มประกาศคะแนนนักร้องพร้อมฉายา!" class="px-2 py-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/35 text-xs font-extrabold text-pink-200 transition">🏆 คะแนนนักร้อง</button>
                         <button onclick="window.appActions.triggerNewYearFireworksShow()" title="จุดพลุฉลองบนจอใหญ่" class="px-2 py-1 rounded-lg hover:bg-amber-400/20 text-xs font-bold text-amber-200 transition">🎆 พลุ</button>
                         <button onclick="window.appActions.triggerPartyCountdown()" title="นับถอยหลังปีใหม่ 10 วินาที" class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-xs font-extrabold text-amber-200 transition">⏱ เคาน์ดาวน์</button>
                     </div>
 
-                    <!-- Add Song Directly on Host Screen -->
                     <button onclick="window.appActions.openHostAddSongModal()"
                         class="px-3 py-1.5 rounded-xl brand-gradient-btn text-white text-xs font-extrabold flex items-center gap-1.5">
                         <i class="ph-bold ph-plus-circle text-sm"></i>
                         <span>เพิ่มเพลง</span>
                     </button>
 
-                    <!-- Room Management Modal Trigger (WaterMusic Room Management) -->
                     <button onclick="window.appActions.openRoomSettingsModal()"
                         class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold flex items-center gap-1.5 transition">
                         <i class="ph-bold ph-sliders-horizontal text-amber-300"></i>
                         <span>จัดการห้อง</span>
                     </button>
 
-                    <!-- Switch to Mobile Guest View Preview -->
+                    <button onclick="window.appActions.togglePureCinemaStage()"
+                        class="px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-xs font-extrabold flex items-center gap-1 transition" title="ซ่อนแถบคิวข้างจอ ขยายวิดีโอเต็มหน้าจอ 100%">
+                        <i class="ph-bold ph-monitor-play"></i>
+                        <span>เต็มจอ 100%</span>
+                    </button>
+
+                    <button onclick="window.appActions.hideStageHudNow()" title="ซ่อนเมนูทั้งหมดทันที"
+                        class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 text-xs font-bold flex items-center gap-1 transition">
+                        <i class="ph-bold ph-eye-slash"></i>
+                        <span>ซ่อนเมนู</span>
+                    </button>
+
                     <button onclick="window.appActions.switchToGuestModeFromHost()" title="สลับเป็นหน้าจอมือถือสำหรับขอเพลง"
                         class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 text-xs font-semibold flex items-center gap-1 transition">
                         <i class="ph-bold ph-device-mobile"></i>
-                        <span class="hidden xl:inline">มุมมองมือถือ</span>
                     </button>
 
-                    <!-- Fullscreen Toggle -->
-                    <button onclick="window.appActions.toggleFullscreenStage()" title="เต็มจอทีวี"
+                    <button onclick="window.appActions.toggleFullscreenStage()" title="ขยายเบราว์เซอร์เต็มจอทีวี (F11)"
                         class="p-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 transition">
                         <i class="ph-bold ph-corners-out text-base"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Main TV Stage Layout: Left 8 Cols (Player + Controls) | Right 4 Cols (QR Code + Live Queue) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <!-- Live LED Party Marquee Strip (ป้ายไฟ LED วิ่งหน้าเวทีสุดล้ำ!) -->
+            <div class="glass-panel rounded-2xl px-3 py-1.5 border border-pink-500/20 overflow-hidden flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded-md bg-gradient-to-r from-pink-500 to-amber-500 text-[10px] font-black text-white uppercase tracking-wider shrink-0">
+                    ✨ LIVE STAGE
+                </span>
+                <div class="overflow-hidden flex-1">
+                    <div id="hostLedMarqueeText" class="led-marquee-text text-xs font-bold text-amber-200">
+                        🎤 ยินดีต้อนรับสู่ SiriMusic คาราโอเกะปาร์ตี้ Real-time พัฒนาโดย SiriChinCha • สแกน QR Code บนหน้าจอเพื่อส่งเพลงขึ้นเวทีและส่งป้ายไฟเชียร์เพื่อนได้เลย! 🎆🥂
+                    </div>
+                </div>
+            </div>
 
-                <!-- LEFT 8 COLS: YouTube Stage Player & Transport Bar -->
-                <div class="lg:col-span-8 space-y-3.5">
-                    <div class="glass-panel rounded-3xl overflow-hidden border border-white/15 relative">
-                        <!-- 16:9 YouTube Player Box -->
+            <!-- Main Full-Width TV Stage Layout: Left 9 Cols (Big Video Stage) | Right 3 Cols (Compact QR + Live Queue) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+
+                <!-- LEFT 9 COLS: Massive YouTube Cinema Stage Player & Ambilight Glow -->
+                <div id="hostPlayerCol" class="lg:col-span-9 space-y-2.5">
+                    <div id="hostStageAmbilightCard" class="glass-panel stage-ambilight-active rounded-3xl overflow-hidden border border-white/15 relative">
+                        <!-- 16:9 (or 100vh Cinema) YouTube Player Box -->
                         <div class="video-aspect-box">
                             <div id="ytPlayerMount"></div>
 
-                            <!-- Empty Stage Idle Overlay (Shown when no song is playing yet) -->
+                            <!-- Floating Mini QR Overlay (Appears automatically in 100% Pure Cinema Mode!) -->
+                            <div id="floatingCornerQrWidget" onclick="window.appActions.openQrZoomModal()"
+                                class="hidden absolute bottom-4 right-4 z-20 bg-slate-950/80 hover:bg-slate-950/95 backdrop-blur-md border border-white/20 rounded-2xl p-2.5 items-center gap-2.5 shadow-2xl cursor-pointer transition">
+                                <div class="w-16 h-16 bg-white p-1 rounded-xl shrink-0">
+                                    <div id="floatingMiniQrBox" class="w-full h-full"></div>
+                                </div>
+                                <div class="pr-1 text-left">
+                                    <div class="text-[10px] font-extrabold text-emerald-300">📱 สแกนขอเพลง</div>
+                                    <div id="floatingMiniPinText" class="text-sm font-mono font-black text-amber-300">PIN: ----</div>
+                                    <div id="floatingMiniQueueCount" class="text-[10px] text-slate-300">รอคิว 0 เพลง</div>
+                                </div>
+                            </div>
+
+                            <!-- Empty Stage Idle Overlay -->
                             <div id="hostIdleOverlay" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center text-center p-6 z-10">
                                 <div class="w-16 h-16 rounded-3xl brand-gradient-btn flex items-center justify-center text-white mb-4 shadow-2xl animate-bounce">
                                     <i class="ph-fill ph-microphone-stage text-3xl"></i>
@@ -566,62 +761,63 @@
                         </div>
 
                         <!-- Transport & Now Playing Metadata Footer -->
-                        <div class="p-4 sm:p-5 bg-slate-950/70 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="min-w-0 flex items-start gap-3">
-                                <div class="mt-1 flex items-end gap-0.5 h-4 shrink-0">
+                        <div class="px-4 py-3 bg-slate-950/80 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <div class="min-w-0 flex items-center gap-3">
+                                <!-- Animated Multi-Bar Neon Audio Visualizer -->
+                                <div class="flex items-end gap-0.5 h-5 shrink-0 px-1.5 py-1 rounded-lg bg-white/5 border border-white/10">
                                     <span class="w-1 bg-pink-400 rounded-full eq-bar-1"></span>
                                     <span class="w-1 bg-cyan-400 rounded-full eq-bar-2"></span>
                                     <span class="w-1 bg-amber-400 rounded-full eq-bar-3"></span>
+                                    <span class="w-1 bg-violet-400 rounded-full eq-bar-2"></span>
+                                    <span class="w-1 bg-emerald-400 rounded-full eq-bar-1"></span>
                                 </div>
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-400">กำลังเล่นอยู่</span>
-                                        <span id="hostNowPlayingSingerBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-amber-200">🎤 รอคิวเพลงแรก</span>
+                                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-400">NOW SINGING</span>
+                                        <span id="hostNowPlayingSingerBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-amber-200">🎤 รอคิวเพลงแรก</span>
+                                        <span id="hostUpNextInlineBadge" class="hidden xl:inline-block px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/25 text-[11px] font-semibold text-cyan-200 truncate max-w-xs">
+                                            ถัดไป: คิวว่าง
+                                        </span>
                                     </div>
-                                    <h3 id="hostNowPlayingTitle" class="text-sm sm:text-lg font-extrabold text-white truncate mt-0.5">ยังไม่มีเพลงกำลังเล่น — สแกน QR ขอเพลงได้เลย!</h3>
+                                    <h3 id="hostNowPlayingTitle" class="text-sm sm:text-base font-extrabold text-white truncate mt-0.5">ยังไม่มีเพลงกำลังเล่น — สแกน QR ขอเพลงได้เลย!</h3>
                                 </div>
                             </div>
 
-                            <!-- Playback Controls -->
-                            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                            <!-- Playback & Score Ceremony Controls -->
+                            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                                <button onclick="window.appActions.toggleAutoScoreMode()" id="hostAutoScoreToggleBtn" title="เปิด/ปิด ระบบให้คะแนนนักร้องอัตโนมัติหลังจบเพลง"
+                                    class="px-2.5 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/35 text-[11px] font-extrabold text-amber-200 flex items-center gap-1 transition">
+                                    <i class="ph-fill ph-trophy"></i>
+                                    <span class="hidden md:inline">คะแนนจบเพลง: เปิด</span>
+                                </button>
                                 <button onclick="window.appActions.replayCurrentSong()" title="ร้องซ้ำตั้งแต่ต้นเพลง"
-                                    class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-bold text-slate-200 flex items-center gap-1 transition">
+                                    class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-bold text-slate-200 flex items-center gap-1 transition">
                                     <i class="ph-bold ph-arrow-counter-clockwise"></i>
                                     <span class="hidden sm:inline">เริ่มใหม่</span>
                                 </button>
                                 <button onclick="window.appActions.togglePlayPauseHost()" id="hostPlayPauseBtn"
-                                    class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-extrabold text-white flex items-center gap-1.5 transition">
-                                    <i class="ph-fill ph-play-pause text-base"></i>
+                                    class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-extrabold text-white flex items-center gap-1 transition">
+                                    <i class="ph-fill ph-play-pause text-sm"></i>
                                     <span>เล่น/พัก</span>
                                 </button>
                                 <button onclick="window.appActions.skipToNextSong()"
-                                    class="px-4 py-2 rounded-xl brand-gradient-btn text-xs font-extrabold text-white flex items-center gap-1.5">
-                                    <i class="ph-fill ph-skip-forward text-base"></i>
+                                    class="px-3.5 py-1.5 rounded-xl brand-gradient-btn text-xs font-extrabold text-white flex items-center gap-1">
+                                    <i class="ph-fill ph-skip-forward text-sm"></i>
                                     <span>เพลงถัดไป</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Up Next Banner Strip -->
-                    <div class="glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/30 text-cyan-200 text-xs font-extrabold shrink-0">
-                                เตรียมไมค์คิวถัดไป
-                            </span>
-                            <p id="hostUpNextBannerText" class="text-xs sm:text-sm font-bold text-slate-200 truncate">
-                                คิวว่าง — สแกน QR Code เพื่อจองคิวถัดไปได้เลย!
-                            </p>
-                        </div>
-                        <div id="hostRoomPolicyBadge" class="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold text-amber-200 shrink-0">
-                            <i class="ph-fill ph-shield-check"></i>
-                            <span>เปิดรับเพลง (สูงสุด 3 เพลง/คน)</span>
-                        </div>
+                    <!-- Hidden legacy up-next strip kept synced -->
+                    <div class="hidden">
+                        <p id="hostUpNextBannerText"></p>
+                        <div id="hostRoomPolicyBadge"></div>
                     </div>
                 </div>
 
-                <!-- RIGHT 4 COLS: Scannable QR Code Card + Real-time Interactive Queue -->
-                <div class="lg:col-span-4 space-y-3.5">
+                <!-- RIGHT 3 COLS: Sleek Compact Scannable QR Card + Live Interactive Queue -->
+                <div id="hostSidebarCol" class="lg:col-span-3 space-y-3">
                     <!-- QR Code + PIN + Copy / LINE Share Card -->
                     <div class="glass-panel rounded-3xl p-4 border border-white/15">
                         <div class="flex items-center gap-3.5">
@@ -802,42 +998,42 @@
                         <span id="guestQueueCountBadge" class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 text-xs font-extrabold">0</span>
                     </div>
                     <span id="guestMyQuotaText" class="text-[11px] text-slate-400">เพลงของคุณ: 0</span>
+            <!-- Step 4: Fun 1-Tap Cheer Stickers + Mobile Neon Lightstick Concert Board! -->
+            <div class="glass-panel rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-300">รีแอคชัน & ลูกเล่นหน้าเวที:</span>
+                    <button type="button" onclick="window.appActions.openLightstickBoard()"
+                        class="px-3 py-1 rounded-full bg-gradient-to-r from-pink-500/30 via-purple-500/30 to-cyan-500/30 border border-pink-400/40 text-[11px] font-black text-pink-200 flex items-center gap-1 shadow-md">
+                        <span>🌈 เปิดป้ายไฟคอนเสิร์ตเต็มจอ</span>
+                    </button>
                 </div>
-                <div id="guestQueueListBox" class="space-y-2 max-h-[320px] overflow-y-auto pr-1"></div>
-            </div>
-
-            <!-- Step 4: Fun 1-Tap Cheer Stickers to TV -->
-            <div class="glass-panel rounded-2xl p-3 space-y-2">
-                <div class="flex items-center justify-between gap-1">
-                    <span class="text-[11px] font-bold text-slate-300">ส่งสติกเกอร์เชียร์ขึ้นทีวี:</span>
-                    <div class="flex items-center gap-1">
-                        <button onclick="window.appActions.sendReaction('🔥', 'ไฟลุกมาก!')" class="px-2.5 py-1 rounded-xl bg-white/10 active:scale-90 text-base">🔥</button>
-                        <button onclick="window.appActions.sendReaction('🎤', 'เสียงทองคำ!')" class="px-2.5 py-1 rounded-xl bg-white/10 active:scale-90 text-base">🎤</button>
-                        <button onclick="window.appActions.sendReaction('🥂', 'ชนแก้วปีใหม่!')" class="px-2.5 py-1 rounded-xl bg-white/10 active:scale-90 text-base">🥂</button>
-                        <button onclick="window.appActions.sendReaction('💃', 'แดนซ์กระจาย!')" class="px-2.5 py-1 rounded-xl bg-white/10 active:scale-90 text-base">💃</button>
-                        <button onclick="window.appActions.sendReaction('👏', 'ปรบมือรัวๆ!')" class="px-2.5 py-1 rounded-xl bg-white/10 active:scale-90 text-base">👏</button>
-                        <button onclick="window.appActions.sendReaction('🎆', 'สวัสดีปีใหม่!')" class="px-2.5 py-1 rounded-xl bg-white/10 active:scale-90 text-base">🎆</button>
-                    </div>
+                <div class="grid grid-cols-6 gap-1.5">
+                    <button onclick="window.appActions.sendReaction('🔥', 'ไฟลุกมาก!')" class="py-1.5 rounded-xl bg-white/10 active:scale-90 text-base">🔥</button>
+                    <button onclick="window.appActions.sendReaction('🎤', 'เสียงทองคำ!')" class="py-1.5 rounded-xl bg-white/10 active:scale-90 text-base">🎤</button>
+                    <button onclick="window.appActions.sendReaction('🥂', 'ชนแก้วปีใหม่!')" class="py-1.5 rounded-xl bg-white/10 active:scale-90 text-base">🥂</button>
+                    <button onclick="window.appActions.sendReaction('💃', 'แดนซ์กระจาย!')" class="py-1.5 rounded-xl bg-white/10 active:scale-90 text-base">💃</button>
+                    <button onclick="window.appActions.sendReaction('👏', 'ปรบมือรัวๆ!')" class="py-1.5 rounded-xl bg-white/10 active:scale-90 text-base">👏</button>
+                    <button onclick="window.appActions.sendReaction('🎆', 'สวัสดีปีใหม่!')" class="py-1.5 rounded-xl bg-white/10 active:scale-90 text-base">🎆</button>
                 </div>
                 <form onsubmit="window.appActions.sendCustomCheerMessage(event)" class="flex gap-1.5">
                     <input id="guestCheerTextInput" type="text" maxlength="48"
-                        placeholder="พิมพ์ข้อความวิ่งเชียร์ขึ้นจอใหญ่..."
+                        placeholder="พิมพ์ป้ายไฟวิ่งเชียร์ขึ้นจอทีวี..."
                         class="flex-1 px-3 py-2 rounded-xl bg-slate-950/80 border border-white/10 text-xs text-white focus:outline-none focus:border-pink-400">
-                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-pink-500/25 border border-pink-400/35 text-xs font-extrabold text-pink-200 shrink-0">ส่งขึ้นจอ</button>
+                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-pink-500/25 border border-pink-400/35 text-xs font-extrabold text-pink-200 shrink-0">ยิงขึ้นจอ</button>
                 </form>
             </div>
         </section>
     </main>
 
     <!-- ==========================================================================
-         FOOTER: CREDITS TO WATERMUSIC (TONWALTER888) & /SIRIMUSIC PUBLIC BAR
+         FOOTER: DEVELOPED BY SIRICHINCHA & /SIRIMUSIC PUBLIC BAR
          ========================================================================== -->
-    <footer class="mt-auto border-t border-white/10 bg-slate-950/70 backdrop-blur-md">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+    <footer id="mainAppFooter" class="mt-auto border-t border-white/10 bg-slate-950/80 backdrop-blur-md">
+        <div class="w-full px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 text-center sm:text-left">
                 <span>🎤 <strong class="text-slate-200">SiriMusic</strong> — คาราโอเกะปาร์ตี้ปีใหม่ Real-time</span>
                 <span class="hidden sm:inline">•</span>
-                <span>ต่อยอดแนวคิดจากโปรเจกต์ต้นทาง <a href="https://github.com/Tonwalter888/WaterMusic" target="_blank" rel="noopener noreferrer" class="text-pink-300 hover:text-pink-200 font-bold underline">WaterMusic โดย Tonwalter888</a> (GPL-3.0)</span>
+                <span>พัฒนาโดย <strong class="text-pink-300 font-extrabold">SiriChinCha</strong></span>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-2">
@@ -1239,8 +1435,106 @@
             processedReactionIds: new Set(),
             processedActionIds: new Set(),
             lastProcessedCmdId: null,
-            fireworksBurstCount: 0
+            fireworksBurstCount: 0,
+
+            // Immersive Auto-Hide HUD & Unique Party Features State
+            pureCinemaStage: false,
+            hudAutoHideTimer: null,
+            autoScoreCeremony: true,
+            scoreCeremonyTimer: null
         };
+
+        const KARAOKE_VOCAL_RANKS = [
+            { min: 98, title: '👑 เทพเจ้าไมค์ทองคำ ลูกคอ 18 ชั้น!' },
+            { min: 95, title: '🌟 นักร้องเสียงสวรรค์ ค่ายเพลงต้องรีบเซ็น!' },
+            { min: 92, title: '🔥 ตัวตึงหน้าเวที เอนเตอร์เทนเต็มร้อย!' },
+            { min: 89, title: '💃 สายแดนซ์เสียงเสน่ห์ ขวัญใจคนทั้งงาน!' },
+            { min: 0,  title: '🥂 ตำนานไมค์ไม่ปล่อย เน้นฟีลลิ่งเต็มสิบ!' }
+        ];
+
+        function scheduleStageHudAutoHide(delayMs = 3200) {
+            if (state.hudAutoHideTimer) clearTimeout(state.hudAutoHideTimer);
+            if (state.currentView !== 'host') {
+                document.body.classList.remove('host-immersive', 'hud-hidden', 'pure-cinema-stage');
+                document.getElementById('floatingHudRevealPill')?.classList.add('hidden');
+                document.getElementById('floatingHudRevealPill')?.classList.remove('flex');
+                return;
+            }
+            document.body.classList.add('host-immersive');
+            state.hudAutoHideTimer = setTimeout(() => {
+                // Only auto-hide if no modal is currently open
+                const modalOpen = !document.getElementById('modalBackdrop')?.classList.contains('hidden');
+                if (state.currentView === 'host' && !modalOpen) {
+                    document.body.classList.add('hud-hidden');
+                    const pill = document.getElementById('floatingHudRevealPill');
+                    if (pill) {
+                        pill.classList.remove('hidden');
+                        pill.classList.add('flex');
+                    }
+                }
+            }, delayMs);
+        }
+
+        function wakeUpStageHudInternal(keepLonger = false) {
+            if (state.currentView !== 'host') return;
+            document.body.classList.remove('hud-hidden');
+            const pill = document.getElementById('floatingHudRevealPill');
+            if (pill && !state.pureCinemaStage) {
+                pill.classList.add('hidden');
+                pill.classList.remove('flex');
+            }
+            scheduleStageHudAutoHide(keepLonger ? 7000 : 3200);
+        }
+
+        // Reveal menu automatically when mouse moves near top edge of TV screen
+        window.addEventListener('mousemove', (e) => {
+            if (state.currentView === 'host' && e.clientY < 95) {
+                wakeUpStageHudInternal(false);
+            }
+        });
+
+        function showVocalScoreCeremony(singerName, songTitle, onFinishCallback) {
+            const overlay = document.getElementById('scoreCeremonyOverlay');
+            const numEl = document.getElementById('scoreBigNumberText');
+            const rankEl = document.getElementById('scoreRankBadgeText');
+            const singerEl = document.getElementById('scoreSingerNameText');
+            const songEl = document.getElementById('scoreSongTitleText');
+            if (!overlay || !numEl || !rankEl) {
+                if (onFinishCallback) onFinishCallback();
+                return;
+            }
+
+            if (state.scoreCeremonyTimer) clearTimeout(state.scoreCeremonyTimer);
+
+            const finalScore = Math.floor(88 + Math.random() * 13); // 88 - 100 fun party score
+            const rankObj = KARAOKE_VOCAL_RANKS.find(r => finalScore >= r.min) || KARAOKE_VOCAL_RANKS[0];
+
+            singerEl.textContent = `🎤 นักร้อง: ${singerName || 'สายไมค์ปีใหม่'}`;
+            songEl.textContent = songTitle || 'เพลงคาราโอเกะสุดมันส์';
+            rankEl.textContent = '🥁 กำลังประมวลผลพลังเสียง...';
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            triggerSynthesizedSfx('drum');
+
+            let ticks = 0;
+            const rollInterval = setInterval(() => {
+                numEl.textContent = String(Math.floor(75 + Math.random() * 25));
+                ticks++;
+                if (ticks >= 12) {
+                    clearInterval(rollInterval);
+                    numEl.textContent = String(finalScore);
+                    rankEl.textContent = rankObj.title;
+                    state.fireworksBurstCount += 8;
+                    triggerSynthesizedSfx('horn');
+                    triggerSynthesizedSfx('clap');
+                }
+            }, 90);
+
+            overlay._onDone = onFinishCallback || null;
+            state.scoreCeremonyTimer = setTimeout(() => {
+                window.appActions.closeScoreCeremony();
+            }, 5400);
+        }
 
         const memoryRoomsStore = {};
 
@@ -1930,7 +2224,14 @@
                                 banner.classList.remove('flex');
                             }
                         } else if (e.data === window.YT.PlayerState.ENDED) {
-                            advanceQueueToNextSong();
+                            const finishedSong = state.roomData?.currentSong;
+                            if (state.autoScoreCeremony && finishedSong) {
+                                showVocalScoreCeremony(finishedSong.addedBy, finishedSong.title, () => {
+                                    advanceQueueToNextSong();
+                                });
+                            } else {
+                                advanceQueueToNextSong();
+                            }
                         }
                     },
                     onError: () => {
@@ -2262,6 +2563,10 @@
                 state.processedReactionIds.add(recentReaction.id);
                 if (Date.now() - (recentReaction.ts || 0) < 9000) {
                     spawnFloatingReactionOnScreen(recentReaction.emoji, recentReaction.text, recentReaction.sender);
+                    const marquee = document.getElementById('hostLedMarqueeText');
+                    if (marquee && recentReaction.text) {
+                        marquee.textContent = `${recentReaction.emoji || '🎉'} ข้อความสดจาก ${recentReaction.sender || 'เพื่อนในงาน'}: "${recentReaction.text}" • 🎤 กำลังร้อง: ${data.currentSong?.title || 'สแกน QR ขอเพลงได้เลย!'} • พัฒนาโดย SiriChinCha`;
+                    }
                 }
             }
 
@@ -2385,6 +2690,12 @@
             const inviteUrl = buildRoomInviteUrl(room.roomKey, room.pin);
             renderCrispQrSvg('hostQrCodeBox', inviteUrl);
             renderCrispQrSvg('modalQrCodeBox', inviteUrl);
+            renderCrispQrSvg('floatingMiniQrBox', inviteUrl);
+
+            const miniPin = document.getElementById('floatingMiniPinText');
+            const miniQ = document.getElementById('floatingMiniQueueCount');
+            if (miniPin) miniPin.textContent = `PIN: ${room.pin || '----'}`;
+            if (miniQ) miniQ.textContent = `รอคิว ${queue.length} เพลง`;
 
             document.getElementById('hostRoomTitleText').textContent = room.roomName || 'ปาร์ตี้ปีใหม่';
             document.getElementById('hostRoomTaglineText').textContent = room.tagline || 'สแกน QR Code เพื่อขอเพลงคาราโอเกะได้เลย!';
@@ -2413,10 +2724,17 @@
             }
 
             const upNextEl = document.getElementById('hostUpNextBannerText');
-            if (upNextEl) {
-                upNextEl.textContent = queue.length > 0
-                    ? `1. ${queue[0].title} (เตรียมไมค์โดย ${queue[0].addedBy || 'เพื่อนในงาน'})`
-                    : 'คิวว่าง — สแกน QR Code เพื่อจองคิวถัดไปได้เลย!';
+            const upNextStr = queue.length > 0
+                ? `คิวถัดไป: ${queue[0].title} (🎤 ${queue[0].addedBy || 'เพื่อนในงาน'})`
+                : 'คิวถัดไป: ว่าง — สแกน QR จองเลย!';
+            if (upNextEl) upNextEl.textContent = upNextStr;
+
+            const upNextInline = document.getElementById('hostUpNextInlineBadge');
+            if (upNextInline) upNextInline.textContent = upNextStr;
+
+            const marquee = document.getElementById('hostLedMarqueeText');
+            if (marquee && !room.lastReaction) {
+                marquee.textContent = `🎤 ห้อง "${room.roomName || 'ปาร์ตี้ปีใหม่'}" (รหัส PIN: ${room.pin || '----'}) • ${current ? `กำลังร้อง: ${current.title} โดย ${current.addedBy}` : 'เวทีพร้อมแล้ว สแกน QR ขอเพลงแรกได้เลย!'} • ${upNextStr} • พัฒนาโดย SiriChinCha`;
             }
 
             const hostQBox = document.getElementById('hostQueueListBox');
@@ -2528,9 +2846,16 @@
             document.getElementById('guestView').classList.toggle('hidden', targetView !== 'guest');
 
             if (targetView === 'guest') {
+                document.body.classList.remove('host-immersive', 'hud-hidden', 'pure-cinema-stage');
+                document.getElementById('floatingHudRevealPill')?.classList.add('hidden');
                 renderStarterSuggestionsBox('guest');
             } else if (targetView === 'host') {
                 syncHostPlayerWithRoomState();
+                // Auto-hide top menu & footer shortly after entering Host TV Screen!
+                scheduleStageHudAutoHide(2400);
+            } else {
+                document.body.classList.remove('host-immersive', 'hud-hidden', 'pure-cinema-stage');
+                document.getElementById('floatingHudRevealPill')?.classList.add('hidden');
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -2733,9 +3058,12 @@
                 state.activeRoomKey = roomKey;
                 state.roomData = payload;
                 switchScreenView('host');
+                // Attempt full browser fullscreen automatically on user gesture + hide menus immediately!
+                document.documentElement.requestFullscreen?.().catch(() => {});
+                this.hideStageHudNow();
                 renderActiveRoomUI();
                 launchCelebrationFireworks();
-                showToast(`🎉 เปิดจอหลักสำเร็จ! ให้เพื่อนสแกน QR หรือใส่รหัสห้อง ${pin} ได้เลย`, 'success');
+                showToast(`🎉 เปิดเวทีเต็มจอสำเร็จ! (เลื่อนเมาส์ชิดขอบบนหรือกดปุ่มมุมขวาบนเพื่อเปิดเมนู)`, 'success');
 
                 await writeRoomData(roomKey, payload, false);
                 await subscribeToRoom(roomKey, pin);
@@ -3184,6 +3512,108 @@
                 } else {
                     document.exitFullscreen?.().catch(() => {});
                 }
+            },
+
+            // Immersive Menu Auto-Hide & Pure 100% Cinema Stage Controls
+            wakeUpStageHud(keepLonger = true) {
+                wakeUpStageHudInternal(keepLonger);
+            },
+
+            hideStageHudNow() {
+                if (state.currentView !== 'host') return;
+                document.body.classList.add('host-immersive', 'hud-hidden');
+                const pill = document.getElementById('floatingHudRevealPill');
+                if (pill) {
+                    pill.classList.remove('hidden');
+                    pill.classList.add('flex');
+                }
+            },
+
+            togglePureCinemaStage() {
+                state.pureCinemaStage = !state.pureCinemaStage;
+                document.body.classList.toggle('pure-cinema-stage', state.pureCinemaStage);
+                const btn = document.getElementById('floatingCinemaToggleBtn');
+                if (btn) {
+                    btn.innerHTML = state.pureCinemaStage
+                        ? '<i class="ph-bold ph-sidebar"></i><span>แสดงแถบคิว</span>'
+                        : '<i class="ph-bold ph-frame-corners"></i><span>ขยายเวที 100%</span>';
+                }
+                if (state.pureCinemaStage) {
+                    this.hideStageHudNow();
+                    showToast('🎬 เปิดโหมดเวทีเต็มจอ 100% แล้ว (มีมินิ QR ลอยมุมขวาล่างให้สแกนได้ตลอด)', 'info');
+                } else {
+                    wakeUpStageHudInternal(true);
+                }
+            },
+
+            // AI Smart Karaoke Vocal Score Ceremony Controls
+            toggleAutoScoreMode() {
+                state.autoScoreCeremony = !state.autoScoreCeremony;
+                const btn = document.getElementById('hostAutoScoreToggleBtn');
+                if (btn) {
+                    btn.innerHTML = `<i class="ph-fill ph-trophy"></i><span class="hidden md:inline">คะแนนจบเพลง: ${state.autoScoreCeremony ? 'เปิด' : 'ปิด'}</span>`;
+                    btn.className = state.autoScoreCeremony
+                        ? 'px-2.5 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/35 text-[11px] font-extrabold text-amber-200 flex items-center gap-1 transition'
+                        : 'px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-400 flex items-center gap-1 transition';
+                }
+                showToast(state.autoScoreCeremony ? '🏆 เปิดระบบประกาศคะแนนนักร้องหลังจบเพลงแล้ว!' : 'ปิดระบบประกาศคะแนนอัตโนมัติแล้ว', 'info');
+            },
+
+            triggerVocalScoreNow() {
+                const cur = state.roomData?.currentSong;
+                showVocalScoreCeremony(
+                    cur?.addedBy || state.nickname,
+                    cur?.title || 'โชว์พลังเสียงสดหน้าเวที!'
+                );
+            },
+
+            closeScoreCeremony() {
+                const overlay = document.getElementById('scoreCeremonyOverlay');
+                if (!overlay || overlay.classList.contains('hidden')) return;
+                if (state.scoreCeremonyTimer) {
+                    clearTimeout(state.scoreCeremonyTimer);
+                    state.scoreCeremonyTimer = null;
+                }
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+                const cb = overlay._onDone;
+                overlay._onDone = null;
+                if (typeof cb === 'function') cb();
+            },
+
+            // Mobile Concert Neon Lightstick Board Controls
+            openLightstickBoard() {
+                const overlay = document.getElementById('lightstickOverlay');
+                if (overlay) {
+                    overlay.classList.remove('hidden');
+                    overlay.classList.add('flex');
+                }
+            },
+
+            closeLightstickBoard() {
+                const overlay = document.getElementById('lightstickOverlay');
+                if (overlay) {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('flex');
+                }
+            },
+
+            updateLightstickText(val) {
+                const board = document.getElementById('lightstickDisplayBoard');
+                if (board) {
+                    board.textContent = (val || '').trim() || '🎤 เสียงดีมากแม่!! 🔥';
+                }
+            },
+
+            setLightstickColor(hex) {
+                const board = document.getElementById('lightstickDisplayBoard');
+                if (board) board.style.color = hex;
+            },
+
+            async beamLightstickToTv() {
+                const txt = (document.getElementById('lightstickCustomInput')?.value || '').trim() || '🎤 เสียงดีมากแม่!! 🔥';
+                await this.sendReaction('🌈', txt);
+                showToast('🚀 ยิงป้ายไฟเชียร์ขึ้นวิ่งบนจอทีวีแล้ว!', 'success');
             }
         };
 
