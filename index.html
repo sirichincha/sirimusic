@@ -175,7 +175,7 @@
     <header class="relative z-20 border-b border-white/10 bg-slate-950/60 backdrop-blur-md">
         <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- Brand Logo -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="window.appActions.confirmGoLobby()">
+            <div class="flex items-center gap-3">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl neon-gradient-btn flex items-center justify-center text-white shadow-lg">
                     <i class="ph-fill ph-microphone-stage text-2xl"></i>
                 </div>
@@ -185,251 +185,74 @@
                             NEW YEAR KARAOKE
                         </h1>
                         <span class="px-2 py-0.5 text-[10px] sm:text-xs font-bold rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                            🎆 PARTY LIVE
+                            🎆 คิวกลางเปิดสด
                         </span>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-slate-400">สแกนต่อคิวเพลงร่วมกันแบบ Real-time • ไม่ต้องล็อกอิน</p>
+                    <p class="text-[11px] sm:text-xs text-slate-400">พิมพ์ค้นหาเพลงต่อคิวทันที • ไม่ต้องสร้างห้อง • ไม่ต้องล็อกอิน</p>
                 </div>
             </div>
 
             <!-- Right Controls -->
             <div class="flex items-center gap-2 flex-wrap">
+                <!-- Direct Mode Switcher: TV Big Screen vs Mobile Search Shooter -->
+                <div class="flex items-center bg-slate-900/90 border border-pink-500/30 rounded-xl p-1 gap-1">
+                    <button id="modeTabHost" onclick="window.appActions.switchMode('host')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-pink-500 text-white shadow transition">
+                        <i class="ph-fill ph-television text-sm"></i>
+                        <span>จอหลักเล่นเพลง</span>
+                    </button>
+                    <button id="modeTabGuest" onclick="window.appActions.switchMode('guest')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-300 hover:text-white transition">
+                        <i class="ph-fill ph-magnifying-glass text-sm"></i>
+                        <span>ค้นหา/ส่งเพลง</span>
+                    </button>
+                </div>
+
+                <!-- Quick Nickname Button -->
+                <button onclick="window.appActions.openEditNicknameModal()" title="ตั้งชื่อเล่นผู้ขอเพลง"
+                    class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+                    <i class="ph-fill ph-user-circle text-base text-pink-400"></i>
+                    <span id="headerNicknameBadge" class="max-w-[100px] truncate">สายไมค์ปีใหม่</span>
+                </button>
+
                 <!-- Sync Status Indicator -->
-                <div id="syncBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300">
+                <div id="syncBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300">
                     <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                     <span id="syncText">กำลังเชื่อมต่อ...</span>
                 </div>
 
                 <!-- Theme Switcher -->
-                <div class="flex items-center bg-white/5 border border-white/10 rounded-xl p-1 gap-1" title="เปลี่ยนธีมปาร์ตี้">
-                    <button onclick="window.appActions.setTheme('neon')" id="themeBtn-neon" class="px-2 py-1 rounded-lg text-xs font-medium bg-pink-500/30 text-pink-200 transition">🎆 นีออน</button>
+                <div class="hidden md:flex items-center bg-white/5 border border-white/10 rounded-xl p-1 gap-1" title="เปลี่ยนธีมปาร์ตี้">
+                    <button onclick="window.appActions.setTheme('neon')" id="themeBtn-neon" class="px-2 py-1 rounded-lg text-xs font-bold bg-pink-500/30 text-white transition">🎆 นีออน</button>
                     <button onclick="window.appActions.setTheme('gold')" id="themeBtn-gold" class="px-2 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">🥂 โกลด์</button>
                     <button onclick="window.appActions.setTheme('cyber')" id="themeBtn-cyber" class="px-2 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">🌸 ไซเบอร์</button>
                 </div>
-
-                <!-- Role Switcher Helper (Shows when inside a room so user can test Host TV vs Mobile Guest easily) -->
-                <button id="switchViewModeBtn" onclick="window.appActions.toggleHostGuestPreview()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/30 text-violet-200 text-xs font-semibold transition">
-                    <i class="ph ph-device-mobile-camera text-base"></i>
-                    <span id="switchViewModeLabel">สลับดูมุมมองมือถือ</span>
-                </button>
-
-                <!-- Leave / Back to Lobby Button -->
-                <button id="leaveRoomBtn" onclick="window.appActions.confirmGoLobby()" class="hidden items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 text-xs font-semibold transition">
-                    <i class="ph ph-sign-out text-sm"></i>
-                    <span>ออกห้อง</span>
-                </button>
             </div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT AREA -->
-    <main class="relative z-10 flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 flex flex-col">
+    <!-- MAIN CONTENT AREA (NO ROOM LOBBY - READY IMMEDIATELY!) -->
+    <main class="relative z-10 flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 flex flex-col">
 
         <!-- ========================================================= -->
-        <!-- VIEW 1: LANDING / LOBBY (เลือกเปิดจอหลักทีวี หรือ เข้าห้องเพื่อน) -->
+        <!-- VIEW 1: HOST BIG SCREEN (จอหลักทีวี + ค้นหาเพลงด่วน + QR + คิว) -->
         <!-- ========================================================= -->
-        <section id="lobbyView" class="flex-1 flex flex-col justify-center py-4">
-            <!-- Hero Banner -->
-            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-amber-500/20 border border-pink-400/30 text-amber-200 text-xs sm:text-sm font-medium mb-4">
-                    <span>🥂 ต้อนรับเทศกาลปาร์ตี้ปีใหม่</span>
-                    <span>•</span>
-                    <span id="livePartyClock">--:--:--</span>
-                </div>
-                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-                    เปลี่ยนจอทีวีให้เป็น <span class="gold-text-glow">ตู้คาราโอเกะปาร์ตี้</span><br class="hidden sm:inline" />
-                    ให้เพื่อนสแกนส่งเพลงขึ้นจอแบบสดๆ!
-                </h2>
-                <p class="text-sm sm:text-base text-slate-300/90 leading-relaxed">
-                    ไม่ต้องล็อกอิน ไม่ต้องติดตั้งแอป ไม่ต้องใช้ YouTube API Key เพียงเปิด <strong>จอหลัก (Host TV)</strong> บนทีวีหรือโน้ตบุ๊ก แล้วให้เพื่อนในงานใช้มือถือสแกน <strong>QR Code</strong> เพื่อวางลิงก์คาราโอเกะจาก YouTube ต่อคิวร้องเพลงร่วมกันได้เลย
-                </p>
-            </div>
+        <section id="hostView" class="flex-1 flex flex-col gap-4">
 
-            <!-- Two Main Cards: Host vs Guest -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto w-full">
-
-                <!-- Card A: Create / Open Host Big Screen -->
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-pink-500/30 relative overflow-hidden flex flex-col justify-between">
-                    <div class="absolute -top-12 -right-12 w-36 h-36 bg-pink-500/20 rounded-full blur-2xl pointer-events-none"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30 text-xs font-bold">
-                                📺 สำหรับทีวี / โน้ตบุ๊กต่อเครื่องเสียง
-                            </span>
-                            <i class="ph-duotone ph-television text-3xl text-pink-400"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-2">เปิดจอหลักคาราโอเกะ (Host)</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 mb-6">
-                            สร้างห้องปาร์ตี้ใหม่ หรือเปิดห้องเดิมด้วยรหัสดูแลห้อง เพื่อเล่นวิดีโออัตโนมัติตามคิว พร้อมแสดง QR Code ขนาดใหญ่บนหน้าจอ
-                        </p>
-
-                        <form id="createRoomForm" onsubmit="window.appActions.handleCreateOrClaimRoom(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">ชื่อห้องปาร์ตี้ปีใหม่</label>
-                                <input id="hostRoomNameInput" type="text" required maxlength="40" value="ปาร์ตี้เคาท์ดาวน์ปีใหม่ 🎉"
-                                    placeholder="เช่น บ้านสายไมค์ทองคำ 2027"
-                                    class="w-full px-4 py-3 rounded-2xl bg-slate-900/80 border border-white/15 focus:border-pink-500 focus:outline-none text-sm text-white placeholder-slate-500">
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">รหัสห้อง (ภาษาอังกฤษ/ตัวเลข)</label>
-                                    <div class="flex gap-1.5">
-                                        <input id="hostRoomCodeInput" type="text" required maxlength="12"
-                                            placeholder="เช่น NY2027"
-                                            class="w-full px-3.5 py-3 rounded-2xl bg-slate-900/80 border border-white/15 focus:border-pink-500 focus:outline-none text-sm font-mono uppercase text-amber-300">
-                                        <button type="button" onclick="window.appActions.randomizeRoomCode()" title="สุ่มรหัสห้อง"
-                                            class="px-3 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-200 transition">
-                                            <i class="ph ph-arrows-clockwise text-lg"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">รหัสผู้ดูแล (Admin PIN 4 หลัก)</label>
-                                    <input id="hostAdminPinInput" type="password" inputmode="numeric" required maxlength="8" value="2027"
-                                        placeholder="เช่น 2027"
-                                        class="w-full px-4 py-3 rounded-2xl bg-slate-900/80 border border-white/15 focus:border-pink-500 focus:outline-none text-sm text-white">
-                                </div>
-                            </div>
-
-                            <div class="flex items-center justify-between pt-1 text-xs text-slate-300">
-                                <label class="flex items-center gap-2 cursor-pointer select-none">
-                                    <input id="hostRequireGuestPin" type="checkbox" class="w-4 h-4 rounded accent-pink-500">
-                                    <span>ต้องใช้ PIN 4 หลักสำหรับผู้ร่วมงาน (ป้องกันคนนอกห้อง)</span>
-                                </label>
-                            </div>
-
-                            <button type="submit" class="w-full py-3.5 px-6 rounded-2xl neon-gradient-btn text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 mt-2">
-                                <i class="ph-fill ph-play-circle text-xl"></i>
-                                <span>เปิดห้องจอหลักคาราโอเกะ</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Card B: Join as Guest (Mobile Music Shooter) -->
-                <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-violet-500/30 relative overflow-hidden flex flex-col justify-between">
-                    <div class="absolute -top-12 -right-12 w-36 h-36 bg-violet-500/20 rounded-full blur-2xl pointer-events-none"></div>
-                    <div>
-                        <div class="flex items-center justify-between mb-5">
-                            <span class="px-3 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 text-xs font-bold">
-                                📱 สำหรับเพื่อนๆ ในงาน (มือถือ)
-                            </span>
-                            <i class="ph-duotone ph-qr-code text-3xl text-violet-400"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-2">เข้าร่วมห้องเพื่อส่งเพลงเข้าคิว</h3>
-                        <p class="text-xs sm:text-sm text-slate-300 mb-6">
-                            สแกน QR Code จากจอทีวีเพื่อเข้าห้องอัตโนมัติ หรือกรอกรหัสห้องด้านล่างเพื่อวางลิงก์ YouTube ต่อคิวเพลงและส่งสติกเกอร์เชียร์เพื่อนบนจอ!
-                        </p>
-
-                        <form id="joinRoomForm" onsubmit="window.appActions.handleJoinRoomForm(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">รหัสห้องปาร์ตี้ (ดูจากมุมจอทีวี)</label>
-                                <input id="guestRoomCodeInput" type="text" required maxlength="12"
-                                    placeholder="กรอกรหัสห้อง เช่น NY2027"
-                                    class="w-full px-4 py-3 rounded-2xl bg-slate-900/80 border border-white/15 focus:border-violet-400 focus:outline-none text-sm font-mono uppercase text-amber-300 placeholder-slate-500">
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div class="sm:col-span-2">
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">ชื่อเล่นของคุณในปาร์ตี้</label>
-                                    <input id="guestNicknameInput" type="text" required maxlength="24"
-                                        placeholder="เช่น น้องมายด์สายแดนซ์ 💃"
-                                        class="w-full px-4 py-3 rounded-2xl bg-slate-900/80 border border-white/15 focus:border-violet-400 focus:outline-none text-sm text-white placeholder-slate-500">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">PIN เข้าห้อง (ถ้ามี)</label>
-                                    <input id="guestPinInput" type="text" inputmode="numeric" maxlength="6"
-                                        placeholder="เว้นว่างได้"
-                                        class="w-full px-3.5 py-3 rounded-2xl bg-slate-900/80 border border-white/15 focus:border-violet-400 focus:outline-none text-sm font-mono text-white placeholder-slate-500">
-                                </div>
-                            </div>
-
-                            <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 shadow-lg shadow-violet-600/30 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition">
-                                <i class="ph-fill ph-rocket-launch text-xl"></i>
-                                <span>เข้าห้องไปจองคิวไมค์เลย!</span>
-                            </button>
-                        </form>
-
-                        <!-- Active Public Rooms Quick List -->
-                        <div class="mt-6 pt-5 border-t border-white/10">
-                            <div class="flex items-center justify-between mb-2.5">
-                                <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                    ห้องปาร์ตี้ที่กำลังเปิดอยู่ในขณะนี้
-                                </span>
-                                <span id="activeRoomsCount" class="text-[11px] text-slate-400">0 ห้อง</span>
-                            </div>
-                            <div id="activeRoomsList" class="flex flex-wrap gap-2 max-h-24 overflow-y-auto">
-                                <span class="text-xs text-slate-500 italic">ยังไม่มีห้องที่เปิดอยู่ สร้างห้องแรกด้านซ้ายได้เลย!</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Feature Highlights Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-5xl mx-auto w-full mt-8">
-                <div class="glass-panel rounded-2xl p-3.5 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-300 flex items-center justify-center shrink-0">
-                        <i class="ph-fill ph-qr-code text-xl"></i>
-                    </div>
-                    <div>
-                        <div class="text-xs font-bold text-white">สแกน QR เข้าทันที</div>
-                        <div class="text-[11px] text-slate-400">ไม่ต้องสมัครสมาชิก</div>
-                    </div>
-                </div>
-                <div class="glass-panel rounded-2xl p-3.5 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
-                        <i class="ph-fill ph-youtube-logo text-xl"></i>
-                    </div>
-                    <div>
-                        <div class="text-xs font-bold text-white">ไม่ใช้ YouTube API</div>
-                        <div class="text-[11px] text-slate-400">ดึงชื่อเพลงอัตโนมัติฟรี</div>
-                    </div>
-                </div>
-                <div class="glass-panel rounded-2xl p-3.5 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
-                        <i class="ph-fill ph-playlist text-xl"></i>
-                    </div>
-                    <div>
-                        <div class="text-xs font-bold text-white">รันคิวเพลงอัตโนมัติ</div>
-                        <div class="text-[11px] text-slate-400">ข้ามคลิปเล่นไม่ได้เอง</div>
-                    </div>
-                </div>
-                <div class="glass-panel rounded-2xl p-3.5 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
-                        <i class="ph-fill ph-sliders-horizontal text-xl"></i>
-                    </div>
-                    <div>
-                        <div class="text-xs font-bold text-white">รีโมทผู้ดูแลบนมือถือ</div>
-                        <div class="text-[11px] text-slate-400">ข้ามเพลง/จำกัดคิวต่อคน</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- VIEW 2: HOST BIG SCREEN (จอหลักทีวี + เครื่องเล่น + QR + คิวสด) -->
-        <!-- ========================================================= -->
-        <section id="hostView" class="hidden flex-1 flex-col gap-4">
-
-            <!-- Host Room Top Bar -->
-            <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    <span class="px-2.5 py-1 rounded-xl bg-pink-500/20 border border-pink-500/40 text-pink-300 text-xs font-bold shrink-0">
-                        📺 จอหลัก HOST
-                    </span>
-                    <h2 id="hostHeaderRoomName" class="text-base sm:text-xl font-bold text-white truncate">
-                        ปาร์ตี้เคาท์ดาวน์ปีใหม่
-                    </h2>
-                    <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 font-mono text-xs font-bold">
-                        ห้อง: <span id="hostHeaderRoomCode">----</span>
-                    </span>
-                    <span id="hostHeaderPinBadge" class="hidden px-2.5 py-1 rounded-lg bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">
-                        PIN: <span id="hostHeaderGuestPin">----</span>
-                    </span>
+            <!-- Host Quick Search & Toolbar Bar -->
+            <div class="glass-panel rounded-2xl px-3.5 py-3 flex flex-wrap items-center justify-between gap-3">
+                <!-- Direct In-Bar Search Button / Input Trigger on Big Screen -->
+                <div class="flex items-center gap-2 flex-1 min-w-[240px]">
+                    <button onclick="window.appActions.openHostQuickAddModal()"
+                        class="flex-1 max-w-xl px-4 py-2.5 rounded-2xl bg-slate-950/85 hover:bg-slate-900 border border-pink-500/40 hover:border-pink-400 text-left flex items-center justify-between gap-3 transition group">
+                        <span class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300 group-hover:text-white truncate">
+                            <i class="ph-bold ph-magnifying-glass text-pink-400 text-lg"></i>
+                            <span>พิมพ์ชื่อเพลง / ศิลปิน เพื่อค้นหาคาราโอเกะขึ้นจอทันที...</span>
+                        </span>
+                        <span class="px-2.5 py-1 rounded-xl neon-gradient-btn text-white text-xs font-bold shrink-0">
+                            + ค้นหาเพลง
+                        </span>
+                    </button>
                 </div>
 
                 <!-- Host Action Toolbar -->
@@ -444,12 +267,12 @@
 
                     <button onclick="window.appActions.openBigQrModal()" class="px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-1.5 transition">
                         <i class="ph-bold ph-qr-code text-base"></i>
-                        <span>ขยาย QR สแกน</span>
+                        <span>QR สแกนส่งเพลง</span>
                     </button>
 
-                    <button onclick="window.appActions.openHostSettingsModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                        <i class="ph-bold ph-gear text-base"></i>
-                        <span>จัดการห้อง</span>
+                    <button onclick="window.appActions.confirmClearQueue()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/25 border border-white/15 text-slate-200 hover:text-rose-200 text-xs font-semibold flex items-center gap-1 transition">
+                        <i class="ph-bold ph-broom text-sm"></i>
+                        <span>ล้างคิว</span>
                     </button>
 
                     <button onclick="window.appActions.toggleFullscreen()" title="เต็มจอทีวี" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">
@@ -473,18 +296,18 @@
                             <div class="w-20 h-20 rounded-3xl neon-gradient-btn flex items-center justify-center text-white mb-4 animate-bounce shadow-2xl">
                                 <i class="ph-fill ph-microphone-stage text-4xl"></i>
                             </div>
-                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">เวทีคาราโอเกะพร้อมแล้ว! 🎤</h3>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">พร้อมเปิดฟลอร์คาราโอเกะปีใหม่! 🎤</h3>
                             <p class="text-sm sm:text-base text-slate-300 max-w-md mb-5">
-                                สแกน <strong>QR Code ด้านขวา</strong> ด้วยมือถือ เพื่อส่งลิงก์เพลงคาราโอเกะจาก YouTube ขึ้นจอเพลงแรกกันเลย!
+                                กดปุ่ม <strong>ค้นหาเพลง</strong> ด้านล่างเพื่อพิมพ์ชื่อเพลงแล้วเลือกเข้าคิวได้เลย หรือใช้มือถือสแกน <strong>QR Code</strong> ด้านขวาเพื่อช่วยกันส่งเพลงขึ้นจอสดๆ!
                             </p>
-                            <div class="flex flex-wrap justify-center gap-2">
-                                <button onclick="window.appActions.openHostQuickAddModal()" class="px-5 py-2.5 rounded-2xl neon-gradient-btn text-white font-bold text-sm flex items-center gap-2">
-                                    <i class="ph-bold ph-plus-circle text-lg"></i>
-                                    <span>เพิ่มเพลงจากจอหลักทันที</span>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <button onclick="window.appActions.openHostQuickAddModal()" class="px-6 py-3 rounded-2xl neon-gradient-btn text-white font-bold text-sm sm:text-base flex items-center gap-2">
+                                    <i class="ph-bold ph-magnifying-glass text-lg"></i>
+                                    <span>พิมพ์ค้นหาเพลงคาราโอเกะเลย!</span>
                                 </button>
-                                <button onclick="window.appActions.addSampleNewYearSongs()" class="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-amber-200 font-semibold text-sm flex items-center gap-2 transition">
+                                <button onclick="window.appActions.switchMode('guest')" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-amber-200 font-semibold text-sm flex items-center gap-2 transition">
                                     <i class="ph-fill ph-sparkle text-lg"></i>
-                                    <span>เพิ่มเพลงเปิดงานตัวอย่าง</span>
+                                    <span>เลือกจากเพลงฮิตปาร์ตี้</span>
                                 </button>
                             </div>
                         </div>
@@ -543,9 +366,10 @@
                                 <i class="ph-fill ph-skip-forward text-lg"></i>
                                 <span>เพลงถัดไป</span>
                             </button>
-                            <button onclick="window.appActions.openHostQuickAddModal()" title="เพิ่มเพลงจากเครื่องหลัก"
-                                class="p-3 rounded-2xl bg-violet-500/25 hover:bg-violet-500/40 border border-violet-400/30 text-violet-200 transition">
-                                <i class="ph-bold ph-plus text-lg"></i>
+                            <button onclick="window.appActions.openHostQuickAddModal()" title="พิมพ์ค้นหาเพลงเพิ่มเข้าคิว"
+                                class="px-3.5 py-3 rounded-2xl bg-violet-500/25 hover:bg-violet-500/40 border border-violet-400/30 text-violet-100 font-bold text-sm flex items-center gap-1.5 transition">
+                                <i class="ph-bold ph-magnifying-glass-plus text-lg"></i>
+                                <span class="hidden sm:inline">เพิ่มเพลง</span>
                             </button>
                         </div>
                     </div>
@@ -554,10 +378,9 @@
                 <!-- RIGHT: Scannable QR Card + Real-time Song Queue -->
                 <div class="xl:col-span-4 flex flex-col gap-4">
 
-                    <!-- Giant Scannable QR Invite Box -->
+                    <!-- Giant Scannable QR Invite Box (Zero Room Code!) -->
                     <div class="glass-panel rounded-3xl p-4 border border-amber-400/30 bg-gradient-to-br from-slate-900/90 to-indigo-950/70">
                         <div class="flex items-center gap-4">
-                            <!-- Crisp Client-side SVG QR -->
                             <div onclick="window.appActions.openBigQrModal()" title="คลิกเพื่อขยายใหญ่"
                                 class="w-28 h-28 sm:w-32 sm:h-32 bg-white p-2 rounded-2xl shrink-0 cursor-pointer hover:scale-105 transition shadow-xl flex items-center justify-center"
                                 id="qrContainer">
@@ -565,32 +388,24 @@
 
                             <div class="min-w-0 flex-1">
                                 <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-0.5">
-                                    📱 สแกนส่งเพลงขึ้นจอ!
+                                    📱 สแกนค้นหาเพลงได้เลย!
                                 </div>
                                 <div class="text-sm font-bold text-white leading-snug mb-2">
-                                    เปิดกล้องมือถือสแกนเพื่อต่อคิวคาราโอเกะสดๆ
+                                    ไม่ต้องกรอกรหัสห้อง สแกนปุ๊บ พิมพ์ชื่อเพลงส่งเข้าคิวได้ทันที
                                 </div>
-                                <div class="flex flex-wrap gap-1.5 mb-2.5">
-                                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-xs font-mono text-amber-300 font-bold">
-                                        รหัส: <span id="qrCardRoomCode">----</span>
-                                    </span>
-                                    <span id="qrCardPinWrap" class="hidden px-2 py-0.5 rounded-md bg-emerald-500/20 text-xs font-mono text-emerald-300 font-bold">
-                                        PIN: <span id="qrCardPin">----</span>
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <button onclick="window.appActions.copyJoinLink()" class="px-2.5 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-400/30 text-pink-200 text-xs font-semibold flex items-center gap-1 transition">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <button onclick="window.appActions.copyJoinLink()" class="px-3 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-400/30 text-pink-200 text-xs font-semibold flex items-center gap-1 transition">
                                         <i class="ph-bold ph-copy"></i>
-                                        <span>คัดลอกลิงก์ชวนเพื่อน</span>
+                                        <span>คัดลอกลิงก์ส่งเพลง</span>
                                     </button>
-                                    <button onclick="window.appActions.openPublicUrlModal()" title="ตั้งค่าโดเมนลิงก์ Public (กรณีแชร์ข้ามเครื่อง)" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 text-xs transition">
+                                    <button onclick="window.appActions.openPublicUrlModal()" title="ตั้งค่าโดเมนลิงก์ Public" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 text-xs transition">
                                         <i class="ph-bold ph-link-simple-horizontal"></i>
                                     </button>
                                 </div>
                             </div>
                         </div>
                         <div id="previewUrlNotice" class="hidden mt-2.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-[11px] text-amber-200 flex items-center justify-between gap-2">
-                            <span>💡 กำลังรันในโหมด Preview — กดตั้งค่าลิงก์ Public เมื่อนำไปแชร์จริง</span>
+                            <span>💡 โหมด Preview — ตั้งค่าลิงก์ Public เมื่อนำไปเปิดให้เพื่อนสแกน</span>
                             <button onclick="window.appActions.openPublicUrlModal()" class="underline font-bold shrink-0">ตั้งค่า URL</button>
                         </div>
                     </div>
@@ -603,12 +418,9 @@
                                 <h3 class="font-bold text-white text-base">คิวเพลงถัดไป</h3>
                                 <span id="hostQueueCountBadge" class="px-2 py-0.5 rounded-full bg-pink-500/25 text-pink-200 text-xs font-bold">0</span>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span id="hostSongLimitBadge" class="text-[11px] text-slate-400">ไม่จำกัดเพลง/คน</span>
-                                <button onclick="window.appActions.openHostQuickAddModal()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
-                                    + เพิ่มเพลง
-                                </button>
-                            </div>
+                            <button onclick="window.appActions.openHostQuickAddModal()" class="px-3 py-1 rounded-xl neon-gradient-btn text-xs font-bold text-white transition">
+                                + พิมพ์ค้นหาเพลง
+                            </button>
                         </div>
 
                         <!-- Scrollable Queue Items -->
@@ -622,51 +434,44 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 3: GUEST MOBILE & ADMIN REMOTE (หน้าจอมือถือส่งเพลง)    -->
+        <!-- VIEW 2: MOBILE SEARCH & QUEUE SHOOTER (พิมพ์ค้นหาเพลงได้เลย) -->
         <!-- ========================================================= -->
-        <section id="guestView" class="hidden flex-1 max-w-xl mx-auto w-full flex-col gap-4">
+        <section id="guestView" class="hidden flex-1 max-w-2xl mx-auto w-full flex-col gap-4">
 
-            <!-- Guest Room Header Card -->
+            <!-- Mini Now Playing + Remote Control Strip -->
             <div class="glass-panel rounded-3xl p-4 border border-violet-500/30">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span class="text-[11px] font-bold text-emerald-300 uppercase">เชื่อมต่อห้องคาราโอเกะสด</span>
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-300 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-music-notes text-xl animate-bounce"></i>
                         </div>
-                        <h2 id="guestHeaderRoomName" class="text-lg font-extrabold text-white truncate">ปาร์ตี้ปีใหม่</h2>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[11px] text-pink-300 font-semibold truncate" id="guestNowPlayingMeta">
+                                กำลังเล่นบนจอหลัก
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold text-white truncate" id="guestNowPlayingTitle">
+                                รอเพลงแรกเข้าคิว...
+                            </div>
+                        </div>
                     </div>
 
+                    <!-- Quick Remote Buttons for Friends -->
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="window.appActions.openEditNicknameModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 flex items-center gap-1 transition">
-                            <i class="ph-fill ph-user-circle text-sm text-pink-400"></i>
-                            <span id="guestNicknameBadge" class="max-w-[90px] truncate">ผู้ร่วมงาน</span>
+                        <button onclick="window.appActions.sendRemoteCommand('togglePlay')" title="เล่น/พักเพลงบนจอหลัก"
+                            class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 transition">
+                            <i class="ph-fill ph-play-pause text-base"></i>
                         </button>
-                        <button onclick="window.appActions.toggleAdminModal()" id="guestAdminToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs font-bold flex items-center gap-1 transition">
-                            <i class="ph-fill ph-shield-star text-sm"></i>
-                            <span id="guestAdminBtnLabel">ผู้ดูแล</span>
+                        <button onclick="window.appActions.sendRemoteCommand('skip')" title="ข้ามไปเพลงถัดไป"
+                            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-pink-500/30 text-pink-200 text-xs font-bold flex items-center gap-1 transition">
+                            <i class="ph-fill ph-skip-forward text-sm"></i>
+                            <span>ข้าม</span>
                         </button>
-                    </div>
-                </div>
-
-                <!-- Mini Now Playing Banner on Mobile -->
-                <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-300 flex items-center justify-center shrink-0">
-                        <i class="ph-fill ph-music-notes text-xl animate-bounce"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="text-[11px] text-pink-300 font-semibold truncate" id="guestNowPlayingMeta">
-                            กำลังเล่นบนจอหลัก
-                        </div>
-                        <div class="text-xs sm:text-sm font-bold text-white truncate" id="guestNowPlayingTitle">
-                            รอเพลงแรกเข้าคิว...
-                        </div>
                     </div>
                 </div>
 
                 <!-- Live Emoji Reactions & Shoutout Shooter Bar -->
-                <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-1.5">
-                    <span class="text-[11px] text-slate-400 shrink-0">ยิงสติกเกอร์ขึ้นจอ:</span>
+                <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-1.5">
+                    <span class="text-[11px] text-slate-400 shrink-0">ส่งสติกเกอร์ขึ้นจอ:</span>
                     <div class="flex items-center gap-1 flex-wrap justify-end">
                         <button onclick="window.appActions.sendReaction('🎉', 'สวัสดีปีใหม่!')" class="px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/15 active:scale-90 text-base transition">🎉</button>
                         <button onclick="window.appActions.sendReaction('🥂', 'ชนแก้ววว!')" class="px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/15 active:scale-90 text-base transition">🥂</button>
@@ -678,126 +483,80 @@
                 </div>
             </div>
 
-            <!-- ADMIN REMOTE CONTROL BAR (Visible only when Admin PIN unlocked on mobile!) -->
-            <div id="mobileAdminRemotePanel" class="hidden glass-panel rounded-3xl p-4 border border-amber-400/50 bg-gradient-to-r from-amber-950/40 to-slate-900/80">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
-                        <i class="ph-fill ph-remote"></i>
-                        รีโมทผู้ดูแลห้อง (สั่งงานจอหลักแบบ Real-time)
-                    </span>
-                    <button onclick="window.appActions.logoutAdminRemote()" class="text-[11px] text-slate-400 hover:text-white underline">ซ่อนรีโมท</button>
-                </div>
-                <div class="grid grid-cols-4 gap-2 mb-2.5">
-                    <button onclick="window.appActions.sendAdminCommand('togglePlay')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex flex-col items-center gap-1">
-                        <i class="ph-fill ph-play-pause text-lg text-emerald-300"></i>
-                        <span>เล่น/พัก</span>
-                    </button>
-                    <button onclick="window.appActions.sendAdminCommand('skip')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex flex-col items-center gap-1">
-                        <i class="ph-fill ph-skip-forward text-lg text-pink-300"></i>
-                        <span>ข้ามเพลง</span>
-                    </button>
-                    <button onclick="window.appActions.sendAdminCommand('replay')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex flex-col items-center gap-1">
-                        <i class="ph-bold ph-arrow-counter-clockwise text-lg text-cyan-300"></i>
-                        <span>เริ่มใหม่</span>
-                    </button>
-                    <button onclick="window.appActions.sendAdminCommand('sfx', 'horn')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex flex-col items-center gap-1">
-                        <i class="ph-fill ph-megaphone text-lg text-amber-300"></i>
-                        <span>บีบแตร</span>
-                    </button>
-                </div>
-                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-slate-300">จำกัดคิวต่อคน:</span>
-                        <select id="adminRemoteLimitSelect" onchange="window.appActions.updateSongLimitFromAdmin(this.value)"
-                            class="px-2 py-1 rounded-lg bg-slate-900 border border-white/20 text-amber-300 text-xs">
-                            <option value="0">ไม่จำกัด</option>
-                            <option value="1">1 เพลง</option>
-                            <option value="2">2 เพลง</option>
-                            <option value="3">3 เพลง</option>
-                            <option value="5">5 เพลง</option>
-                        </select>
-                    </div>
-                    <button onclick="window.appActions.confirmClearQueue()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 font-semibold">
-                        ล้างคิวทั้งหมด
-                    </button>
-                </div>
-            </div>
-
-            <!-- ADD YOUTUBE LINK CARD (Music Shooter Input) -->
-            <div class="glass-panel rounded-3xl p-4 sm:p-5 border border-pink-500/30">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-base font-bold text-white flex items-center gap-2">
-                        <i class="ph-fill ph-youtube-logo text-red-500 text-xl"></i>
-                        <span>ส่งลิงก์เพลง YouTube เข้าคิว</span>
+            <!-- ALL-IN-ONE DIRECT SONG SEARCH & URL PASTE CARD -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-5 border border-pink-500/40">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                        <i class="ph-bold ph-magnifying-glass text-pink-400 text-xl"></i>
+                        <span>ค้นหาเพลงคาราโอเกะ หรือวางลิงก์ YouTube</span>
                     </h3>
-                    <span id="guestQuotaInfo" class="text-[11px] text-slate-400">ส่งได้ไม่จำกัด</span>
+                    <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs font-semibold cursor-pointer select-none">
+                        <input id="guestKaraokeModeToggle" type="checkbox" checked onchange="window.appActions.rerunSearch('guest')" class="accent-pink-500 rounded">
+                        <span>🎤 เน้นเวอร์ชันคาราโอเกะ</span>
+                    </label>
                 </div>
 
-                <!-- Helper Search on YouTube (No API needed!) -->
-                <div class="mb-3 p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <div class="text-[11px] text-slate-300 mb-1.5 flex items-center justify-between">
-                        <span>🔍 หาเพลงคาราโอเกะบน YouTube แล้วคัดลอกลิงก์มาวาง:</span>
-                    </div>
-                    <div class="flex gap-1.5">
-                        <input id="ytExternalSearchInput" type="text" placeholder="พิมพ์ชื่อเพลง เช่น ทรงอย่างแบด..."
-                            class="flex-1 px-3 py-2 rounded-xl bg-slate-950/80 border border-white/10 text-xs text-white focus:border-pink-400 focus:outline-none">
-                        <button type="button" onclick="window.appActions.openYouTubeKaraokeSearch()"
-                            class="px-3 py-2 rounded-xl bg-red-600/85 hover:bg-red-600 text-white text-xs font-bold flex items-center gap-1 shrink-0 transition">
-                            <i class="ph-bold ph-magnifying-glass"></i>
-                            <span>ค้นหาบนแอป YT ↗</span>
+                <!-- Optional Shoutout Note Before Tapping Add -->
+                <div class="mb-2.5">
+                    <input id="guestSongNoteInput" type="text" maxlength="45"
+                        placeholder="💬 ข้อความขึ้นจอทีวี (ไม่บังคับ) เช่น มอบให้คนโสดรับปีใหม่ 🥂"
+                        class="w-full px-3.5 py-2 rounded-xl bg-slate-950/60 border border-white/10 focus:border-pink-400 focus:outline-none text-xs text-amber-200 placeholder-slate-500">
+                </div>
+
+                <!-- Search / URL Input Form -->
+                <form onsubmit="window.appActions.handleUnifiedSearchSubmit(event, 'guest')" class="flex gap-2 mb-3">
+                    <div class="relative flex-1">
+                        <input id="guestUnifiedSearchInput" type="text"
+                            oninput="window.appActions.handleUnifiedInputTyping(this.value, 'guest')"
+                            placeholder="พิมพ์ชื่อเพลง / ศิลปิน เช่น ทรงอย่างแบด, ขอใจเธอแลกเบอร์โทร..."
+                            class="w-full pl-4 pr-9 py-3 rounded-2xl bg-slate-950/95 border border-white/15 focus:border-pink-500 focus:outline-none text-sm text-white placeholder-slate-500">
+                        <button type="button" onclick="window.appActions.clearSearchInput('guest')"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                            <i class="ph-bold ph-x-circle text-lg"></i>
                         </button>
                     </div>
-                </div>
-
-                <!-- Paste YouTube URL Form -->
-                <form id="guestAddSongForm" onsubmit="window.appActions.handleGuestAddSong(event)" class="space-y-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">วางลิงก์ YouTube (รองรับลิงก์แชร์จากมือถือ / Shorts / YT Music)</label>
-                        <div class="relative">
-                            <input id="guestYoutubeUrlInput" type="text" required
-                                oninput="window.appActions.handleUrlPreviewInput(this.value, 'guest')"
-                                placeholder="https://youtu.be/... หรือวางลิงก์ที่นี่"
-                                class="w-full pl-3.5 pr-10 py-3 rounded-2xl bg-slate-950/90 border border-white/15 focus:border-pink-500 focus:outline-none text-sm text-white placeholder-slate-500">
-                            <button type="button" onclick="window.appActions.clearUrlInput('guest')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
-                                <i class="ph-bold ph-x-circle text-lg"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Auto-Fetched oEmbed Preview Box -->
-                    <div id="guestSongPreviewBox" class="hidden rounded-2xl bg-slate-900/90 border border-pink-500/30 p-3 items-center gap-3">
-                        <img id="guestPreviewThumb" src="https://placehold.co/160x90/1e1b4b/f472b6?text=KARAOKE"
-                            onerror="this.src='https://placehold.co/160x90/1e1b4b/f472b6?text=KARAOKE'"
-                            alt="Thumbnail" class="w-20 h-12 object-cover rounded-xl shrink-0 border border-white/10">
-                        <div class="min-w-0 flex-1">
-                            <div id="guestPreviewTitle" class="text-xs font-bold text-white line-clamp-2">กำลังดึงชื่อเพลง...</div>
-                            <div id="guestPreviewAuthor" class="text-[11px] text-slate-400 truncate mt-0.5">YouTube</div>
-                        </div>
-                    </div>
-
-                    <!-- Optional Custom Song Name Override or Party Shoutout Note -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input id="guestCustomTitleInput" type="text" maxlength="70"
-                            placeholder="แก้ไขชื่อเพลง (เว้นว่างใช้ชื่อจาก YT)"
-                            class="px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 focus:border-pink-500 focus:outline-none text-xs text-white placeholder-slate-500">
-                        <input id="guestSongNoteInput" type="text" maxlength="45"
-                            placeholder="ข้อความขึ้นจอทีวี เช่น มอบให้คนโสด 🥂"
-                            class="px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 focus:border-pink-500 focus:outline-none text-xs text-white placeholder-slate-500">
-                    </div>
-
-                    <button type="submit" id="guestSubmitSongBtn" class="w-full py-3.5 rounded-2xl neon-gradient-btn text-white font-bold text-sm flex items-center justify-center gap-2">
-                        <i class="ph-fill ph-paper-plane-tilt text-lg"></i>
-                        <span>ส่งเพลงเข้าคิวคาราโอเกะ!</span>
+                    <button type="submit" class="px-4 sm:px-5 py-3 rounded-2xl neon-gradient-btn text-white font-bold text-sm flex items-center gap-1.5 shrink-0">
+                        <i class="ph-bold ph-magnifying-glass text-base"></i>
+                        <span>ค้นหา</span>
                     </button>
                 </form>
+
+                <!-- Quick Party Playlist Suggestion Chips -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 no-scrollbar">
+                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'popular')"
+                        class="px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/30 text-amber-200 text-xs font-semibold whitespace-nowrap transition">
+                        🔥 เพลงฮิตติดไมค์ปีใหม่
+                    </button>
+                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'เพลงลูกทุ่งโจ๊ะๆ มันส์ๆ')"
+                        class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-xs whitespace-nowrap transition">
+                        💃 สายโจ๊ะรถแห่
+                    </button>
+                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'เพลงฮิตยุค 90 ร้องตามได้')"
+                        class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-xs whitespace-nowrap transition">
+                        🎸 ยุค 90-2000
+                    </button>
+                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'เพลงป๊อปไทยฮิตติดชาร์ต')"
+                        class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-xs whitespace-nowrap transition">
+                        ✨ T-POP ฮิต
+                    </button>
+                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'New Year Party English Karaoke')"
+                        class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-xs whitespace-nowrap transition">
+                        🥂 สากลปาร์ตี้
+                    </button>
+                </div>
+
+                <!-- Live Search Results Container -->
+                <div id="guestSearchResultsBox" class="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                    <!-- Populated immediately with popular karaoke hits & live search results -->
+                </div>
             </div>
 
-            <!-- LIVE QUEUE ON MOBILE -->
+            <!-- LIVE SHARED QUEUE -->
             <div class="glass-panel rounded-3xl p-4 sm:p-5 flex-1 flex flex-col">
                 <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
                     <h3 class="text-sm font-bold text-white flex items-center gap-2">
                         <i class="ph-fill ph-list-numbers text-violet-400 text-lg"></i>
-                        <span>คิวเพลงในห้องตอนนี้</span>
+                        <span>คิวเพลงที่กำลังรอเล่น</span>
                     </h3>
                     <span id="guestQueueCountBadge" class="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 text-xs font-bold">0 เพลงรอคิว</span>
                 </div>
@@ -821,22 +580,14 @@
                 <i class="ph-bold ph-x"></i>
             </button>
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-2">
-                📱 สแกน QR Code เพื่อต่อคิวเพลง
+                📱 สแกน QR Code เพื่อค้นหาและส่งเพลง
             </div>
-            <h3 id="bigQrRoomTitle" class="text-xl font-extrabold text-white mb-4">ปาร์ตี้ปีใหม่</h3>
+            <h3 class="text-xl font-extrabold text-white mb-4">ไม่ต้องใช้รหัสห้อง สแกนแล้วพิมพ์ชื่อเพลงได้เลย!</h3>
             <div id="modalQrContainer" class="w-64 h-64 mx-auto bg-white p-3 rounded-3xl shadow-2xl mb-4 flex items-center justify-center"></div>
-            <div class="flex items-center justify-center gap-3 mb-3">
-                <div class="px-3.5 py-2 rounded-2xl bg-white/10 font-mono text-sm">
-                    รหัสห้อง: <strong id="bigQrCodeText" class="text-amber-300 text-base">----</strong>
-                </div>
-                <div id="bigQrPinBox" class="hidden px-3.5 py-2 rounded-2xl bg-emerald-500/20 font-mono text-sm">
-                    PIN: <strong id="bigQrPinText" class="text-emerald-300 text-base">----</strong>
-                </div>
-            </div>
             <p id="bigQrUrlDisplay" class="text-[11px] text-slate-400 break-all bg-slate-950/70 p-2.5 rounded-xl border border-white/10 mb-4"></p>
             <div class="flex gap-2">
                 <button onclick="window.appActions.copyJoinLink()" class="flex-1 py-2.5 rounded-xl neon-gradient-btn text-white text-xs font-bold">
-                    คัดลอกลิงก์เชิญเพื่อน
+                    คัดลอกลิงก์ให้เพื่อน
                 </button>
                 <button onclick="window.appActions.openPublicUrlModal()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold">
                     ตั้งค่า URL
@@ -844,96 +595,55 @@
             </div>
         </div>
 
-        <!-- 2. Host Quick-Add Song Modal -->
-        <div id="hostQuickAddModal" class="hidden glass-panel rounded-3xl max-w-lg w-full p-6 border border-pink-500/40 relative">
+        <!-- 2. Host Quick-Search & Add Song Modal (Full Search right on Big Screen!) -->
+        <div id="hostQuickAddModal" class="hidden glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-6 border border-pink-500/40 relative max-h-[90vh] flex flex-col">
             <button onclick="window.appActions.closeAllModals()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
                 <i class="ph-bold ph-x"></i>
             </button>
-            <h3 class="text-lg font-extrabold text-white mb-1 flex items-center gap-2">
-                <i class="ph-fill ph-plus-circle text-pink-400"></i>
-                <span>เพิ่มเพลงเข้าคิวจากจอหลัก</span>
-            </h3>
-            <p class="text-xs text-slate-400 mb-4">วางลิงก์วิดีโอคาราโอเกะจาก YouTube เพื่อเพิ่มเข้าคิวได้ทันที</p>
-
-            <form onsubmit="window.appActions.handleHostAddSong(event)" class="space-y-3">
-                <input id="hostYoutubeUrlInput" type="text" required
-                    oninput="window.appActions.handleUrlPreviewInput(this.value, 'host')"
-                    placeholder="วางลิงก์ YouTube เช่น https://www.youtube.com/watch?v=..."
-                    class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-white/15 focus:border-pink-500 focus:outline-none text-sm text-white">
-
-                <div id="hostSongPreviewBox" class="hidden rounded-2xl bg-slate-900 border border-pink-500/30 p-3 items-center gap-3">
-                    <img id="hostPreviewThumb" src="https://placehold.co/160x90/1e1b4b/f472b6?text=KARAOKE"
-                        onerror="this.src='https://placehold.co/160x90/1e1b4b/f472b6?text=KARAOKE'"
-                        alt="Thumb" class="w-20 h-12 object-cover rounded-xl shrink-0">
-                    <div class="min-w-0 flex-1">
-                        <div id="hostPreviewTitle" class="text-xs font-bold text-white line-clamp-2">กำลังโหลดชื่อเพลง...</div>
-                        <div id="hostPreviewAuthor" class="text-[11px] text-slate-400 truncate">YouTube</div>
-                    </div>
-                </div>
-
-                <input id="hostSongNoteInput" type="text" maxlength="45"
-                    placeholder="ข้อความขึ้นจอ (ไม่บังคับ) เช่น เพลงเปิดงานปีใหม่ 🎉"
-                    class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-xs text-white focus:outline-none">
-
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="window.appActions.closeAllModals()" class="px-4 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-slate-300">ยกเลิก</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl neon-gradient-btn text-xs font-bold text-white">เพิ่มเข้าคิวเลย</button>
-                </div>
-            </form>
-        </div>
-
-        <!-- 3. Host Room Settings Modal (Song Limit, Guest PIN, Clear Queue, Close Room) -->
-        <div id="hostSettingsModal" class="hidden glass-panel rounded-3xl max-w-md w-full p-6 border border-white/20 relative">
-            <button onclick="window.appActions.closeAllModals()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
-                <i class="ph-bold ph-x"></i>
-            </button>
-            <h3 class="text-lg font-extrabold text-white mb-4 flex items-center gap-2">
-                <i class="ph-fill ph-sliders text-amber-400"></i>
-                <span>ตั้งค่าและจัดการห้องคาราโอเกะ</span>
-            </h3>
-
-            <div class="space-y-4 text-sm">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">ชื่อห้องปาร์ตี้</label>
-                    <input id="settingsRoomNameInput" type="text" maxlength="40"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">จำกัดจำนวนเพลงรอคิวต่อผู้ร่วมงาน 1 คน (เพลงที่กำลังเล่นไม่นับ)</label>
-                    <select id="settingsSongLimitSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-amber-300">
-                        <option value="0">ไม่จำกัด (ทุกคนส่งได้เรื่อยๆ)</option>
-                        <option value="1">สูงสุด 1 เพลงต่อคน</option>
-                        <option value="2">สูงสุด 2 เพลงต่อคน</option>
-                        <option value="3">สูงสุด 3 เพลงต่อคน</option>
-                        <option value="5">สูงสุด 5 เพลงต่อคน</option>
-                    </select>
-                </div>
-
-                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <div>
-                        <div class="text-xs font-bold text-white">เปิดใช้รหัส PIN สำหรับคนเข้าห้อง</div>
-                        <div class="text-[11px] text-slate-400">รหัส PIN ปัจจุบัน: <span id="settingsCurrentGuestPin" class="font-mono text-emerald-300">----</span></div>
-                    </div>
-                    <input id="settingsRequirePinToggle" type="checkbox" class="w-5 h-5 accent-pink-500">
-                </div>
-
-                <button onclick="window.appActions.saveHostRoomSettings()" class="w-full py-3 rounded-2xl neon-gradient-btn text-white font-bold text-sm">
-                    บันทึกการตั้งค่าห้อง
-                </button>
-
-                <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                    <button onclick="window.appActions.confirmClearQueue()" class="flex-1 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 text-xs font-bold">
-                        🧹 ล้างคิวเพลงทั้งหมด
-                    </button>
-                    <button onclick="window.appActions.confirmCloseRoom()" class="flex-1 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/30 text-rose-300 text-xs font-bold">
-                        🔒 ปิดห้องถาวร
-                    </button>
-                </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pr-10 mb-3">
+                <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                    <i class="ph-bold ph-magnifying-glass-plus text-pink-400"></i>
+                    <span>พิมพ์ค้นหาเพลงคาราโอเกะ หรือวางลิงก์ YouTube</span>
+                </h3>
+                <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-pink-200 text-xs font-semibold cursor-pointer select-none">
+                    <input id="hostKaraokeModeToggle" type="checkbox" checked onchange="window.appActions.rerunSearch('host')" class="accent-pink-500 rounded">
+                    <span>🎤 เน้นคาราโอเกะ</span>
+                </label>
             </div>
+
+            <form onsubmit="window.appActions.handleUnifiedSearchSubmit(event, 'host')" class="flex gap-2 mb-2.5">
+                <div class="relative flex-1">
+                    <input id="hostUnifiedSearchInput" type="text"
+                        oninput="window.appActions.handleUnifiedInputTyping(this.value, 'host')"
+                        placeholder="พิมพ์ชื่อเพลง / ศิลปิน หรือวางลิงก์ YouTube..."
+                        class="w-full pl-4 pr-9 py-3 rounded-2xl bg-slate-950 border border-white/15 focus:border-pink-500 focus:outline-none text-sm text-white">
+                    <button type="button" onclick="window.appActions.clearSearchInput('host')"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                        <i class="ph-bold ph-x-circle text-lg"></i>
+                    </button>
+                </div>
+                <button type="submit" class="px-5 py-3 rounded-2xl neon-gradient-btn text-xs sm:text-sm font-bold text-white shrink-0">
+                    ค้นหาเพลง
+                </button>
+            </form>
+
+            <input id="hostSongNoteInput" type="text" maxlength="45"
+                placeholder="💬 ข้อความขึ้นจอ (ไม่บังคับ) เช่น เพลงเปิดงานปีใหม่ 🎉"
+                class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/10 text-xs text-amber-200 focus:outline-none mb-3">
+
+            <!-- Quick Tags in Modal -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2">
+                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'popular')" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-semibold whitespace-nowrap">🔥 ฮิตปาร์ตี้ปีใหม่</button>
+                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'เพลงลูกทุ่งหมอลำโจ๊ะๆ')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">💃 สายโจ๊ะรถแห่</button>
+                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'เพลงร็อคยุค 90 ร้องตาม')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">🎸 ยุค 90-2000</button>
+                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'เพลงสากลปาร์ตี้ Karaoke')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">🥂 สากลปาร์ตี้</button>
+            </div>
+
+            <!-- Modal Search Results -->
+            <div id="hostSearchResultsBox" class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[240px]"></div>
         </div>
 
-        <!-- 4. Custom Public Join URL Modal (Inspired by WATERMUSIC_PUBLIC_URL) -->
+        <!-- 3. Custom Public Join URL Modal -->
         <div id="publicUrlModal" class="hidden glass-panel rounded-3xl max-w-md w-full p-6 border border-cyan-400/40 relative">
             <button onclick="window.appActions.closeAllModals()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
                 <i class="ph-bold ph-x"></i>
@@ -943,7 +653,7 @@
                 <span>ตั้งค่าลิงก์ Public สำหรับสร้าง QR Code</span>
             </h3>
             <p class="text-xs text-slate-300 mb-4 leading-relaxed">
-                ระบบจะตรวจจับ URL ของเว็บอัตโนมัติ แต่หากคุณเปิดทดสอบในหน้าต่าง Preview แล้วมีลิงก์ Public ที่แชร์ออกไปให้เพื่อน สามารถวางลิงก์หลักของเว็บที่นี่เพื่อให้ QR Code ชี้ไปยังลิงก์ Public โดยตรงได้ครับ
+                ระบบตรวจจับ URL ของเว็บให้อัตโนมัติ แต่หากคุณทดสอบในหน้าต่าง Preview แล้วมีลิงก์ Public ที่แชร์ให้เพื่อน สามารถวางลิงก์หลักที่นี่เพื่อให้ QR Code ชี้ไปยังหน้าค้นหาเพลงได้โดยตรงครับ
             </p>
             <input id="customPublicUrlInput" type="url" placeholder="เช่น https://your-party-site.example.com"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-xs text-white mb-4 focus:border-cyan-400 focus:outline-none">
@@ -953,26 +663,12 @@
             </div>
         </div>
 
-        <!-- 5. Admin Remote Login Modal (for Guests tapping Admin) -->
-        <div id="adminLoginModal" class="hidden glass-panel rounded-3xl max-w-sm w-full p-6 border border-amber-400/40 relative">
-            <button onclick="window.appActions.closeAllModals()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
-                <i class="ph-bold ph-x"></i>
-            </button>
-            <h3 class="text-lg font-extrabold text-white mb-1">🔐 เข้าโหมดรีโมทผู้ดูแลห้อง</h3>
-            <p class="text-xs text-slate-400 mb-4">กรอกรหัสผู้ดูแล (Admin PIN) ที่ตั้งไว้ตอนเปิดห้อง เพื่อใช้มือถือควบคุมเพลงและจัดลำดับคิว</p>
-            <form onsubmit="window.appActions.handleAdminRemoteLogin(event)" class="space-y-3">
-                <input id="adminRemotePinInput" type="password" inputmode="numeric" required placeholder="กรอก Admin PIN"
-                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/15 text-center font-mono text-lg text-amber-300 focus:border-amber-400 focus:outline-none">
-                <button type="submit" class="w-full py-3 rounded-xl neon-gradient-btn text-white font-bold text-sm">ปลดล็อกรีโมทผู้ดูแล</button>
-            </form>
-        </div>
-
-        <!-- 6. Edit Guest Nickname Modal -->
+        <!-- 4. Edit Guest Nickname Modal -->
         <div id="editNicknameModal" class="hidden glass-panel rounded-3xl max-w-sm w-full p-6 border border-pink-400/40 relative">
             <button onclick="window.appActions.closeAllModals()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">
                 <i class="ph-bold ph-x"></i>
             </button>
-            <h3 class="text-lg font-extrabold text-white mb-3">🎤 เปลี่ยนชื่อเล่นในปาร์ตี้</h3>
+            <h3 class="text-lg font-extrabold text-white mb-3">🎤 ตั้งชื่อเล่นผู้ขอเพลง</h3>
             <form onsubmit="window.appActions.saveGuestNickname(event)" class="space-y-3">
                 <input id="editNicknameModalInput" type="text" required maxlength="24"
                     class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/15 text-sm text-white focus:border-pink-400 focus:outline-none">
@@ -980,7 +676,7 @@
             </form>
         </div>
 
-        <!-- 7. Generic Custom Confirmation Modal (Replaces window.confirm) -->
+        <!-- 5. Generic Custom Confirmation Modal -->
         <div id="customConfirmModal" class="hidden glass-panel rounded-3xl max-w-sm w-full p-6 border border-rose-500/40 text-center">
             <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-300 flex items-center justify-center mx-auto mb-3">
                 <i class="ph-fill ph-question text-2xl"></i>
@@ -1022,45 +718,56 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // -------------------------------------------------------------
-        // 1. GLOBAL APPLICATION STATE (In-Memory + Cloud Firestore)
+        // 1. GLOBAL ROOMLESS PARTY STATE (Single Shared Stage)
         // -------------------------------------------------------------
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'newyear-karaoke-watermusic';
+        const GLOBAL_STAGE_ID = 'main_newyear_stage';
+
         let db = null;
         let auth = null;
         let currentUser = null;
         let isCloudMode = false;
 
-        // Fallback in-memory database when running standalone outside cloud environment
-        const localMemoryRooms = new Map();
+        // In-memory stage fallback when running standalone locally
+        let localStageMemory = {
+            currentSong: null,
+            queue: [],
+            updatedAt: Date.now()
+        };
+
+        // Built-in Instant Party Karaoke Picks (Zero-latency suggestions & offline fallback)
+        const CURATED_PARTY_PICKS = [
+            { videoId: 'c91b6_6B6yU', title: 'ทรงอย่างแบด (Bad Boy) - Paper Planes [คาราโอเกะ]', author: 'Karaoke Party Hit', duration: '3:32' },
+            { videoId: 'Q6bd9x8Q2g8', title: 'ขอใจเธอแลกเบอร์โทร - หญิงลี ศรีจุมพล [คาราโอเกะ]', author: 'Grammy Karaoke Hit', duration: '4:35' },
+            { videoId: '6ZfuNTqbHE8', title: 'คุกกี้เสี่ยงทาย Koisuru Fortune Cookie [Karaoke]', author: 'Party Dance Hit', duration: '4:40' },
+            { videoId: 'jfKfPfyJRdk', title: 'เพลงบรรยากาศปาร์ตี้ปีใหม่ Lofi Chill Beats', author: 'Lofi Girl', duration: 'LIVE' },
+            { videoId: '4xDzrJKXOOY', title: 'Synthwave Neon Countdown Party Mix 🎆', author: 'Synthwave Radio', duration: 'LIVE' }
+        ];
 
         const state = {
-            view: 'lobby',           // 'lobby' | 'host' | 'guest'
-            actualOwnerRole: null,   // 'host' | 'guest' (allows host to toggle previewing guest UI)
-            roomCode: null,
-            nickname: 'สายไมค์ปีใหม่ 🎤',
-            isAdminUnlocked: false,
+            view: 'host', // 'host' (TV Player) | 'guest' (Mobile Song Searcher)
+            nickname: `สายไมค์ #${Math.floor(100 + Math.random() * 900)}`,
             customPublicBaseUrl: '',
-            roomData: null,
-            roomUnsubscribe: null,
-            lobbyUnsubscribe: null,
+            stageData: null,
+            stageUnsubscribe: null,
             ytPlayer: null,
             ytApiReady: false,
             loadedVideoId: null,
             lastProcessedCmdId: null,
             lastProcessedReactionId: null,
             skipTimer: null,
-            previewCache: {
-                guest: null,
-                host: null
+            searchResultsCache: {
+                guest: [],
+                host: []
             },
             confirmCallback: null
         };
 
         // -------------------------------------------------------------
-        // 2. UTILITY HELPERS (Toast, Confirm, YouTube Parser, oEmbed)
+        // 2. UTILITY HELPERS (Toast, YouTube Parser, No-API Search!)
         // -------------------------------------------------------------
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
@@ -1098,19 +805,6 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#039;');
-        }
-
-        function generateRandomCode(len = 6) {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let out = '';
-            for (let i = 0; i < len; i++) {
-                out += chars[Math.floor(Math.random() * chars.length)];
-            }
-            return out;
-        }
-
-        function generateNumericPin() {
-            return String(Math.floor(1000 + Math.random() * 9000));
         }
 
         // Extract 11-char YouTube Video ID from any URL format
@@ -1202,6 +896,167 @@
         }
 
         // -------------------------------------------------------------
+        // 2.5 IN-APP YOUTUBE SEARCH WITHOUT YOUTUBE DATA API
+        // Uses parallel public JSON/CORS search gateways + HTML ytInitialData parser
+        // -------------------------------------------------------------
+        function parseYtInitialDataFromHtml(htmlText) {
+            if (!htmlText) return [];
+            const results = [];
+            const seen = new Set();
+
+            // Try structured ytInitialData JSON parse first
+            const match = htmlText.match(/var ytInitialData\s*=\s*(\{.+?\});<\/script>/s) ||
+                          htmlText.match(/ytInitialData"\s*:\s*(\{.+?\})\s*[,}]/s);
+            if (match && match[1]) {
+                try {
+                    const data = JSON.parse(match[1]);
+                    const contents = data?.contents?.twoColumnSearchResultsRenderer?.primaryContents?.sectionListRenderer?.contents || [];
+                    for (const section of contents) {
+                        const items = section?.itemSectionRenderer?.contents || [];
+                        for (const item of items) {
+                            const vr = item?.videoRenderer;
+                            if (vr && vr.videoId && !seen.has(vr.videoId)) {
+                                seen.add(vr.videoId);
+                                const title = vr.title?.runs?.map(r => r.text).join('') || vr.title?.simpleText || '';
+                                const author = vr.ownerText?.runs?.[0]?.text || vr.longBylineText?.runs?.[0]?.text || 'YouTube';
+                                const duration = vr.lengthText?.simpleText || '';
+                                if (title) {
+                                    results.push({
+                                        videoId: vr.videoId,
+                                        title,
+                                        author,
+                                        duration,
+                                        thumbnail: `https://i.ytimg.com/vi/${vr.videoId}/hqdefault.jpg`
+                                    });
+                                }
+                            }
+                            if (results.length >= 12) break;
+                        }
+                    }
+                } catch (_) { /* Fallback to regex extraction */ }
+            }
+
+            // Regex fallback on videoRenderer blocks
+            if (results.length === 0) {
+                const regex = /"videoRenderer":\{"videoId":"([a-zA-Z0-9_-]{11})".+?"title":\{"runs":\[\{"text":"([^"]+)"\}/g;
+                let m;
+                while ((m = regex.exec(htmlText)) !== null && results.length < 12) {
+                    const vid = m[1];
+                    if (seen.has(vid)) continue;
+                    seen.add(vid);
+                    let decodedTitle = m[2];
+                    try { decodedTitle = JSON.parse(`"${m[2]}"`); } catch (_) {}
+                    results.push({
+                        videoId: vid,
+                        title: decodedTitle,
+                        author: 'YouTube',
+                        duration: '',
+                        thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+                    });
+                }
+            }
+            return results;
+        }
+
+        async function fetchWithTimeout(url, timeoutMs = 4500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: controller.signal });
+                clearTimeout(timer);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res;
+            } catch (e) {
+                clearTimeout(timer);
+                throw e;
+            }
+        }
+
+        async function searchYouTubeNoApi(rawQuery, preferKaraoke = true) {
+            const cleanQ = rawQuery.trim();
+            if (!cleanQ) return [];
+
+            // Automatically append "คาราโอเกะ" if toggle is enabled and user hasn't typed it
+            const hasKaraokeWord = /คาราโอเกะ|karaoke|instrumental|backing track/i.test(cleanQ);
+            const finalQuery = (preferKaraoke && !hasKaraokeWord) ? `${cleanQ} คาราโอเกะ` : cleanQ;
+            const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(finalQuery)}&hl=th`;
+
+            // Provider 1: Piped API instances (Pure JSON, CORS enabled, no API key)
+            const fetchPiped = async (baseUrl) => {
+                const res = await fetchWithTimeout(`${baseUrl}/search?q=${encodeURIComponent(finalQuery)}&filter=videos`, 4200);
+                const data = await res.json();
+                const items = Array.isArray(data?.items) ? data.items : [];
+                const mapped = items
+                    .filter(it => it.url && it.url.includes('v='))
+                    .slice(0, 12)
+                    .map(it => {
+                        const vid = extractYouTubeId('https://youtube.com' + it.url);
+                        const mins = it.duration > 0 ? `${Math.floor(it.duration / 60)}:${String(it.duration % 60).padStart(2, '0')}` : '';
+                        return {
+                            videoId: vid,
+                            title: it.title || 'เพลงคาราโอเกะ',
+                            author: it.uploaderName || 'YouTube',
+                            duration: mins,
+                            thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+                        };
+                    })
+                    .filter(it => Boolean(it.videoId));
+                if (mapped.length === 0) throw new Error('Empty Piped results');
+                return mapped;
+            };
+
+            // Provider 2: Invidious API instances (Pure JSON, CORS enabled, no API key)
+            const fetchInvidious = async (baseUrl) => {
+                const res = await fetchWithTimeout(`${baseUrl}/api/v1/search?q=${encodeURIComponent(finalQuery)}&type=video`, 4200);
+                const items = await res.json();
+                if (!Array.isArray(items) || items.length === 0) throw new Error('Empty Invidious');
+                return items.slice(0, 12).map(it => {
+                    const mins = it.lengthSeconds > 0 ? `${Math.floor(it.lengthSeconds / 60)}:${String(it.lengthSeconds % 60).padStart(2, '0')}` : '';
+                    return {
+                        videoId: it.videoId,
+                        title: it.title || 'เพลงคาราโอเกะ',
+                        author: it.author || 'YouTube',
+                        duration: mins,
+                        thumbnail: `https://i.ytimg.com/vi/${it.videoId}/hqdefault.jpg`
+                    };
+                }).filter(it => Boolean(it.videoId));
+            };
+
+            // Provider 3: Direct YouTube Search Page scrape via public CORS gateways
+            const fetchViaAllOrigins = async () => {
+                const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(ytSearchUrl)}`, 5000);
+                const json = await res.json();
+                const parsed = parseYtInitialDataFromHtml(json?.contents || '');
+                if (parsed.length === 0) throw new Error('Empty AllOrigins parse');
+                return parsed;
+            };
+
+            const fetchViaCodeTabs = async () => {
+                const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ytSearchUrl)}`, 5000);
+                const html = await res.text();
+                const parsed = parseYtInitialDataFromHtml(html);
+                if (parsed.length === 0) throw new Error('Empty CodeTabs parse');
+                return parsed;
+            };
+
+            try {
+                // Race fastest working public search gateway!
+                const results = await Promise.any([
+                    fetchViaAllOrigins(),
+                    fetchViaCodeTabs(),
+                    fetchPiped('https://pipedapi.kavin.rocks'),
+                    fetchPiped('https://api.piped.private.coffee'),
+                    fetchInvidious('https://inv.nadeko.net'),
+                    fetchInvidious('https://yewtu.be')
+                ]);
+                return results;
+            } catch (err) {
+                console.warn('All live search gateways timed out, filtering local hits:', err);
+                return CURATED_PARTY_PICKS.filter(s => s.title.toLowerCase().includes(cleanQ.toLowerCase()));
+            }
+        }
+
+        // -------------------------------------------------------------
         // 3. SYNTHESIZED PARTY SOUND EFFECTS (Tone.js - Zero External MP3)
         // -------------------------------------------------------------
         async function triggerSynthesizedSfx(type) {
@@ -1270,8 +1125,8 @@
             }
             window.onYouTubeIframeAPIReady = () => {
                 state.ytApiReady = true;
-                if (state.view === 'host' && state.roomData?.currentSong) {
-                    ensureHostPlayerLoaded(state.roomData.currentSong.videoId);
+                if (state.view === 'host' && state.stageData?.currentSong) {
+                    ensureHostPlayerLoaded(state.stageData.currentSong.videoId);
                 }
             };
             const tag = document.createElement('script');
@@ -1364,7 +1219,7 @@
         }
 
         // -------------------------------------------------------------
-        // 5. QR CODE & PUBLIC JOIN LINK BUILDER
+        // 5. QR CODE & PUBLIC JOIN LINK BUILDER (NO ROOM CODE NEEDED!)
         // -------------------------------------------------------------
         function getJoinBaseUrl() {
             if (state.customPublicBaseUrl) {
@@ -1377,26 +1232,17 @@
                 cleanUrl.hash = '';
                 return cleanUrl.toString();
             }
-            // Preview srcdoc/blob fallback placeholder
             return 'https://party-karaoke.web.app';
         }
 
         function buildGuestJoinUrl() {
-            if (!state.roomData) return getJoinBaseUrl();
             const base = getJoinBaseUrl();
             const sep = base.includes('?') ? '&' : '?';
-            let joinUrl = `${base}${sep}room=${encodeURIComponent(state.roomData.roomCode)}`;
-            if (state.roomData.requirePin && state.roomData.guestPin) {
-                joinUrl += `&pin=${encodeURIComponent(state.roomData.guestPin)}`;
-            }
-            return joinUrl;
+            return `${base}${sep}mode=guest`;
         }
 
         function renderQrCodes() {
-            if (!state.roomData) return;
             const joinUrl = buildGuestJoinUrl();
-
-            // Check if running inside preview iframe (about:srcdoc or blob:) without custom URL
             const isIframeSrcdoc = !(window.location.href.startsWith('http://') || window.location.href.startsWith('https://'));
             const noticeEl = document.getElementById('previewUrlNotice');
             if (noticeEl) {
@@ -1428,11 +1274,11 @@
         }
 
         // -------------------------------------------------------------
-        // 6. FIRESTORE REAL-TIME STORAGE (STRICTLY FOLLOWING RULES 1-3)
+        // 6. FIRESTORE GLOBAL STAGE SYNC (STRICTLY FOLLOWING RULES 1-3)
         // -------------------------------------------------------------
-        function getRoomDocRef(code) {
+        function getGlobalStageDocRef() {
             // RULE 1: /artifacts/{appId}/public/data/{collectionName}/{documentId}
-            return doc(db, 'artifacts', appId, 'public', 'data', 'karaoke_rooms', code.toUpperCase());
+            return doc(db, 'artifacts', appId, 'public', 'data', 'karaoke_party', GLOBAL_STAGE_ID);
         }
 
         function getUserSessionDocRef() {
@@ -1440,166 +1286,99 @@
             return doc(db, 'artifacts', appId, 'users', currentUser.uid, 'karaoke_profile', 'session');
         }
 
-        async function readRoomSnapshotOnce(code) {
-            const upperCode = code.toUpperCase();
-            if (!isCloudMode) {
-                return localMemoryRooms.get(upperCode) || null;
-            }
+        async function readGlobalStageOnce() {
+            if (!isCloudMode) return localStageMemory;
             if (!currentUser) return null; // RULE 3 guard
-            const snap = await getDoc(getRoomDocRef(upperCode));
+            const snap = await getDoc(getGlobalStageDocRef());
             return snap.exists() ? snap.data() : null;
         }
 
-        async function writeRoomData(code, data, merge = true) {
-            const upperCode = code.toUpperCase();
+        async function writeGlobalStage(data, merge = true) {
             if (!isCloudMode) {
-                const existing = localMemoryRooms.get(upperCode) || {};
-                const updated = merge ? { ...existing, ...data } : data;
-                localMemoryRooms.set(upperCode, updated);
-                if (state.roomCode === upperCode) {
-                    handleRoomRealtimeUpdate(updated);
-                }
+                localStageMemory = merge ? { ...localStageMemory, ...data } : data;
+                handleStageRealtimeUpdate(localStageMemory);
                 return;
             }
             if (!currentUser) return; // RULE 3 guard
-            await setDoc(getRoomDocRef(upperCode), data, { merge });
+            await setDoc(getGlobalStageDocRef(), data, { merge });
         }
 
-        async function saveUserSessionProfile(extra = {}) {
+        async function saveUserSessionProfile() {
             if (!isCloudMode || !currentUser) return;
             try {
                 await setDoc(getUserSessionDocRef(), {
                     nickname: state.nickname,
                     customPublicBaseUrl: state.customPublicBaseUrl,
-                    updatedAt: Date.now(),
-                    ...extra
+                    updatedAt: Date.now()
                 }, { merge: true });
-            } catch (e) {
-                console.warn('Session profile save skipped:', e);
-            }
+            } catch (_) {}
         }
 
-        function subscribeToActiveLobbyRooms() {
-            if (!isCloudMode || !currentUser) return;
-            if (state.lobbyUnsubscribe) state.lobbyUnsubscribe();
-
-            // RULE 1 & RULE 2: Simple collection() query with NO orderBy/where/limit + error callback
-            const roomsCol = collection(db, 'artifacts', appId, 'public', 'data', 'karaoke_rooms');
-            state.lobbyUnsubscribe = onSnapshot(
-                roomsCol,
-                (snapshot) => {
-                    const rooms = [];
-                    snapshot.forEach((docSnap) => {
-                        const d = docSnap.data();
-                        if (d && !d.isClosed && d.roomCode) {
-                            rooms.push(d);
-                        }
-                    });
-                    // Sort in JS memory (RULE 2)
-                    rooms.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-                    renderLobbyRoomsList(rooms);
-                },
-                (err) => {
-                    console.error('Lobby rooms listener error:', err);
-                }
-            );
-        }
-
-        function renderLobbyRoomsList(rooms) {
-            const listEl = document.getElementById('activeRoomsList');
-            const countEl = document.getElementById('activeRoomsCount');
-            if (!listEl || !countEl) return;
-
-            countEl.textContent = `${rooms.length} ห้อง`;
-            if (rooms.length === 0) {
-                listEl.innerHTML = `<span class="text-xs text-slate-500 italic">ยังไม่มีห้องที่เปิดอยู่ สร้างห้องแรกด้านซ้ายได้เลย!</span>`;
-                return;
-            }
-
-            listEl.innerHTML = rooms.slice(0, 8).map((r) => {
-                const qLen = Array.isArray(r.queue) ? r.queue.length : 0;
-                const lockIcon = r.requirePin ? '🔒 ' : '🎤 ';
-                return `
-                    <button type="button" onclick="window.appActions.prefillGuestJoin('${escapeHtml(r.roomCode)}')"
-                        class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-violet-500/30 border border-white/15 hover:border-violet-400/50 text-xs text-white flex items-center gap-2 transition">
-                        <span>${lockIcon}<strong>${escapeHtml(r.roomName)}</strong></span>
-                        <span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono text-[10px]">${escapeHtml(r.roomCode)}</span>
-                        <span class="text-[10px] text-slate-400">(${qLen} คิว)</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function subscribeToRoom(code) {
-            const upperCode = code.toUpperCase();
-            if (state.roomUnsubscribe) {
-                state.roomUnsubscribe();
-                state.roomUnsubscribe = null;
-            }
-
+        async function connectToGlobalStage() {
             if (!isCloudMode) {
-                const localRoom = localMemoryRooms.get(upperCode);
-                if (localRoom) handleRoomRealtimeUpdate(localRoom);
+                handleStageRealtimeUpdate(localStageMemory);
                 return;
             }
             if (!currentUser) return;
 
-            state.roomUnsubscribe = onSnapshot(
-                getRoomDocRef(upperCode),
+            // Ensure global stage document exists
+            try {
+                const snap = await getDoc(getGlobalStageDocRef());
+                if (!snap.exists()) {
+                    await setDoc(getGlobalStageDocRef(), {
+                        currentSong: null,
+                        queue: [],
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                    });
+                }
+            } catch (e) {
+                console.warn('Init global stage check:', e);
+            }
+
+            if (state.stageUnsubscribe) state.stageUnsubscribe();
+            state.stageUnsubscribe = onSnapshot(
+                getGlobalStageDocRef(),
                 (docSnap) => {
-                    if (!docSnap.exists()) {
-                        showToast('ห้องปาร์ตี้นี้ถูกปิดแล้ว', 'warn');
-                        returnToLobby();
-                        return;
-                    }
-                    const data = docSnap.data();
-                    if (data.isClosed) {
-                        showToast('เจ้าของห้องได้ปิดห้องคาราโอเกะแล้ว ขอบคุณที่ร่วมสนุก!', 'warn');
-                        returnToLobby();
-                        return;
-                    }
-                    handleRoomRealtimeUpdate(data);
+                    if (!docSnap.exists()) return;
+                    handleStageRealtimeUpdate(docSnap.data());
                 },
                 (err) => {
-                    console.error('Room snapshot error:', err);
-                    showToast('การเชื่อมต่อข้อมูลห้องขัดข้อง กำลังลองใหม่...', 'error');
+                    console.error('Global stage snapshot error:', err);
                 }
             );
         }
 
         // -------------------------------------------------------------
-        // 7. REAL-TIME ROOM UPDATE HANDLER (Syncs Player, Queue, Reactions)
+        // 7. REAL-TIME UPDATE HANDLER
         // -------------------------------------------------------------
-        function handleRoomRealtimeUpdate(room) {
-            const isFirstLoadForRoom = !state.roomData || state.roomData.roomCode !== room.roomCode;
-            state.roomData = room;
+        function handleStageRealtimeUpdate(stage) {
+            const isFirstLoad = !state.stageData;
+            state.stageData = stage;
 
-            // Initialize command/reaction pointers on first join so historical actions don't replay
-            if (isFirstLoadForRoom) {
-                state.lastProcessedCmdId = room.lastCommand?.id || null;
-                state.lastProcessedReactionId = room.lastReaction?.id || null;
+            if (isFirstLoad) {
+                state.lastProcessedCmdId = stage.lastCommand?.id || null;
+                state.lastProcessedReactionId = stage.lastReaction?.id || null;
             }
 
             // 1. Live Floating Party Reaction Overlay
-            if (room.lastReaction && room.lastReaction.id !== state.lastProcessedReactionId) {
-                state.lastProcessedReactionId = room.lastReaction.id;
-                spawnFloatingReaction(room.lastReaction);
+            if (stage.lastReaction && stage.lastReaction.id !== state.lastProcessedReactionId) {
+                state.lastProcessedReactionId = stage.lastReaction.id;
+                spawnFloatingReaction(stage.lastReaction);
             }
 
             // 2. Host Big Screen Automation & Remote Command Execution
-            if (state.actualOwnerRole === 'host') {
-                // Auto-promote first queued song if nothing is currently playing!
-                const queue = Array.isArray(room.queue) ? room.queue : [];
-                if (!room.currentSong && queue.length > 0) {
+            if (state.view === 'host') {
+                const queue = Array.isArray(stage.queue) ? stage.queue : [];
+                if (!stage.currentSong && queue.length > 0) {
                     advanceToNextSongInQueue();
                     return;
                 }
 
-                // Sync YouTube Player
                 const idleOverlay = document.getElementById('playerIdleOverlay');
-                if (room.currentSong && room.currentSong.videoId) {
+                if (stage.currentSong && stage.currentSong.videoId) {
                     idleOverlay?.classList.add('hidden');
-                    ensureHostPlayerLoaded(room.currentSong.videoId);
+                    ensureHostPlayerLoaded(stage.currentSong.videoId);
                 } else {
                     idleOverlay?.classList.remove('hidden');
                     state.loadedVideoId = null;
@@ -1608,17 +1387,15 @@
                     }
                 }
 
-                // Execute Remote Admin Commands sent from mobile phones
-                if (room.lastCommand && room.lastCommand.id !== state.lastProcessedCmdId) {
-                    state.lastProcessedCmdId = room.lastCommand.id;
-                    executeHostRemoteCommand(room.lastCommand);
+                if (stage.lastCommand && stage.lastCommand.id !== state.lastProcessedCmdId) {
+                    state.lastProcessedCmdId = stage.lastCommand.id;
+                    executeHostRemoteCommand(stage.lastCommand);
                 }
             }
 
-            // 3. Render Host & Guest UI Panels
-            renderHostUI(room);
-            renderGuestUI(room);
-            renderQrCodes();
+            // 3. Render UI
+            renderHostUI(stage);
+            renderGuestUI(stage);
         }
 
         function executeHostRemoteCommand(cmd) {
@@ -1638,12 +1415,12 @@
         }
 
         async function advanceToNextSongInQueue() {
-            if (!state.roomData || !state.roomCode) return;
+            if (!state.stageData) return;
             clearSkipTimer();
-            const queue = Array.isArray(state.roomData.queue) ? [...state.roomData.queue] : [];
+            const queue = Array.isArray(state.stageData.queue) ? [...state.stageData.queue] : [];
             const nextSong = queue.length > 0 ? queue.shift() : null;
 
-            await writeRoomData(state.roomCode, {
+            await writeGlobalStage({
                 currentSong: nextSong ? { ...nextSong, startedAt: Date.now() } : null,
                 queue,
                 updatedAt: Date.now()
@@ -1674,83 +1451,91 @@
         }
 
         // -------------------------------------------------------------
-        // 8. UI RENDERING (Host Big Screen & Mobile Guest Views)
+        // 8. UI RENDERING (Search Results, Host TV & Guest Mobile)
         // -------------------------------------------------------------
-        function switchActiveView(targetView) {
-            state.view = targetView;
-            const lobby = document.getElementById('lobbyView');
-            const host = document.getElementById('hostView');
-            const guest = document.getElementById('guestView');
-            const leaveBtn = document.getElementById('leaveRoomBtn');
-            const switchModeBtn = document.getElementById('switchViewModeBtn');
-            const switchModeLbl = document.getElementById('switchViewModeLabel');
+        function applyModeTabsUI(targetMode) {
+            state.view = targetMode;
+            const hostEl = document.getElementById('hostView');
+            const guestEl = document.getElementById('guestView');
+            const tabHost = document.getElementById('modeTabHost');
+            const tabGuest = document.getElementById('modeTabGuest');
 
-            lobby.classList.add('hidden');
-            host.classList.add('hidden');
-            host.classList.remove('flex');
-            guest.classList.add('hidden');
-            guest.classList.remove('flex');
+            if (targetMode === 'host') {
+                hostEl.classList.remove('hidden');
+                hostEl.classList.add('flex');
+                guestEl.classList.add('hidden');
+                guestEl.classList.remove('flex');
 
-            if (targetView === 'lobby') {
-                lobby.classList.remove('hidden');
-                leaveBtn.classList.add('hidden');
-                leaveBtn.classList.remove('flex');
-                switchModeBtn.classList.add('hidden');
-                switchModeBtn.classList.remove('flex');
-            } else if (targetView === 'host') {
-                host.classList.remove('hidden');
-                host.classList.add('flex');
-                leaveBtn.classList.remove('hidden');
-                leaveBtn.classList.add('flex');
-                if (state.actualOwnerRole === 'host') {
-                    switchModeBtn.classList.remove('hidden');
-                    switchModeBtn.classList.add('flex');
-                    switchModeLbl.textContent = 'จำลองมุมมองมือถือเพื่อน';
+                tabHost.className = 'px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-pink-500 text-white shadow transition';
+                tabGuest.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-300 hover:text-white transition';
+
+                // Resume or initialize player if a song is active
+                if (state.stageData) {
+                    handleStageRealtimeUpdate(state.stageData);
                 }
-            } else if (targetView === 'guest') {
-                guest.classList.remove('hidden');
-                guest.classList.add('flex');
-                leaveBtn.classList.remove('hidden');
-                leaveBtn.classList.add('flex');
-                if (state.actualOwnerRole === 'host') {
-                    switchModeBtn.classList.remove('hidden');
-                    switchModeBtn.classList.add('flex');
-                    switchModeLbl.textContent = 'กลับสู่จอหลักทีวี (Host)';
-                } else {
-                    switchModeBtn.classList.add('hidden');
-                    switchModeBtn.classList.remove('flex');
+            } else {
+                guestEl.classList.remove('hidden');
+                guestEl.classList.add('flex');
+                hostEl.classList.add('hidden');
+                hostEl.classList.remove('flex');
+
+                tabGuest.className = 'px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-pink-500 text-white shadow transition';
+                tabHost.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-300 hover:text-white transition';
+
+                // Pause local video player when switching to mobile song-sender mode on the same device
+                if (state.ytPlayer && typeof state.ytPlayer.pauseVideo === 'function') {
+                    try { state.ytPlayer.pauseVideo(); } catch (_) {}
                 }
             }
         }
 
-        function renderHostUI(room) {
-            if (!room) return;
-            document.getElementById('hostHeaderRoomName').textContent = room.roomName || 'ปาร์ตี้ปีใหม่';
-            document.getElementById('hostHeaderRoomCode').textContent = room.roomCode;
-            document.getElementById('qrCardRoomCode').textContent = room.roomCode;
-            document.getElementById('bigQrRoomTitle').textContent = room.roomName || 'ปาร์ตี้ปีใหม่';
-            document.getElementById('bigQrCodeText').textContent = room.roomCode;
+        function renderSearchResultsList(mode, items, headingLabel = '') {
+            const container = document.getElementById(mode === 'host' ? 'hostSearchResultsBox' : 'guestSearchResultsBox');
+            if (!container) return;
+            state.searchResultsCache[mode] = items;
 
-            const pinBadge = document.getElementById('hostHeaderPinBadge');
-            const qrPinWrap = document.getElementById('qrCardPinWrap');
-            const bigQrPinBox = document.getElementById('bigQrPinBox');
-
-            if (room.requirePin && room.guestPin) {
-                pinBadge.classList.remove('hidden');
-                qrPinWrap.classList.remove('hidden');
-                bigQrPinBox.classList.remove('hidden');
-                document.getElementById('hostHeaderGuestPin').textContent = room.guestPin;
-                document.getElementById('qrCardPin').textContent = room.guestPin;
-                document.getElementById('bigQrPinText').textContent = room.guestPin;
-            } else {
-                pinBadge.classList.add('hidden');
-                qrPinWrap.classList.add('hidden');
-                bigQrPinBox.classList.add('hidden');
+            if (!items || items.length === 0) {
+                container.innerHTML = `
+                    <div class="py-6 px-4 text-center rounded-2xl bg-white/5 border border-white/10 text-slate-400 text-xs">
+                        ไม่พบผลลัพธ์จากคำค้นหานี้ ลองพิมพ์ชื่อเพลงสั้นลง หรือวางลิงก์จาก YouTube ได้เลยครับ
+                    </div>
+                `;
+                return;
             }
 
-            // Current Song Banner
-            const cur = room.currentSong;
-            const queue = Array.isArray(room.queue) ? room.queue : [];
+            const headerHtml = headingLabel
+                ? `<div class="text-[11px] font-bold text-amber-300 px-1 pb-1 flex items-center gap-1.5">
+                       <i class="ph-fill ph-sparkle"></i><span>${escapeHtml(headingLabel)}</span>
+                   </div>`
+                : '';
+
+            container.innerHTML = headerHtml + items.map((item, idx) => `
+                <div class="glass-card-hover rounded-2xl p-2.5 bg-slate-950/75 border border-white/10 flex items-center gap-3">
+                    <div class="relative shrink-0">
+                        <img src="${escapeHtml(item.thumbnail || `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`)}"
+                            onerror="this.src='https://placehold.co/160x90/1e1b4b/f472b6?text=KARAOKE'"
+                            class="w-20 h-12 rounded-xl object-cover border border-white/10" alt="thumb">
+                        ${item.duration ? `<span class="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-black/80 text-[10px] font-mono text-white">${escapeHtml(item.duration)}</span>` : ''}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">${escapeHtml(item.title)}</div>
+                        <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(item.author || 'YouTube')}</div>
+                    </div>
+                    <button type="button" onclick="window.appActions.addSearchResultByIndex('${mode}', ${idx})"
+                        class="px-3 py-2 rounded-xl neon-gradient-btn text-white text-xs font-bold flex items-center gap-1 shrink-0">
+                        <i class="ph-bold ph-plus"></i>
+                        <span>ต่อคิว</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderHostUI(stage) {
+            if (!stage) return;
+            document.getElementById('headerNicknameBadge').textContent = state.nickname;
+
+            const cur = stage.currentSong;
+            const queue = Array.isArray(stage.queue) ? stage.queue : [];
             const titleEl = document.getElementById('nowPlayingTitle');
             const singerEl = document.getElementById('nowPlayingSinger');
             const noteEl = document.getElementById('nowPlayingNote');
@@ -1758,7 +1543,7 @@
 
             if (cur) {
                 titleEl.textContent = cur.title;
-                singerEl.textContent = `🎤 ร้องโดย: ${cur.addedBy}`;
+                singerEl.textContent = `🎤 ขอเพลงโดย: ${cur.addedBy}`;
                 if (cur.note) {
                     noteEl.textContent = `💬 "${cur.note}"`;
                     noteEl.classList.remove('hidden');
@@ -1767,29 +1552,25 @@
                 }
             } else {
                 titleEl.textContent = 'ยังไม่มีเพลงที่กำลังเล่น';
-                singerEl.textContent = 'สแกน QR Code เพื่อส่งเพลงแรก!';
+                singerEl.textContent = 'กดค้นหาเพลงหรือสแกน QR เพื่อเปิดฟลอร์!';
                 noteEl.classList.add('hidden');
             }
 
             if (queue.length > 0) {
-                nextHintEl.textContent = `⏭ เพลงถัดไป: ${queue[0].title} (จองโดย ${queue[0].addedBy})`;
+                nextHintEl.textContent = `⏭ เพลงถัดไป: ${queue[0].title} (โดย ${queue[0].addedBy})`;
             } else {
-                nextHintEl.textContent = 'เพลงถัดไป: ว่างอยู่ ส่งลิงก์มาต่อคิวได้เลย!';
+                nextHintEl.textContent = 'เพลงถัดไป: ว่างอยู่ พิมพ์ค้นหาเพลงต่อคิวได้เลย!';
             }
 
-            // Queue Badges
             document.getElementById('hostQueueCountBadge').textContent = String(queue.length);
-            const limit = Number(room.songLimitPerUser || 0);
-            document.getElementById('hostSongLimitBadge').textContent = limit > 0 ? `จำกัด ${limit} เพลง/คน` : 'ไม่จำกัดเพลง/คน';
 
-            // Queue List on Big Screen
             const listContainer = document.getElementById('hostQueueList');
             if (queue.length === 0) {
                 listContainer.innerHTML = `
                     <div class="h-44 flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-dashed border-white/15 text-slate-400">
-                        <i class="ph-duotone ph-music-notes-plus text-3xl text-pink-400 mb-2"></i>
+                        <i class="ph-duotone ph-magnifying-glass text-3xl text-pink-400 mb-2"></i>
                         <p class="text-xs font-semibold text-slate-300">ยังไม่มีเพลงรอในคิว</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">สแกน QR ด้านบนเพื่อยิงเพลงจากมือถือเข้าคิวได้เลย</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">กด "+ พิมพ์ค้นหาเพลง" หรือสแกน QR ด้านบนได้เลย</p>
                     </div>
                 `;
             } else {
@@ -1813,7 +1594,7 @@
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 ${idx > 0 ? `
-                                    <button onclick="window.appActions.moveQueueItem('${song.id}', 'top')" title="ลัดคิวขึ้นเพลงถัดไป"
+                                    <button onclick="window.appActions.moveQueueItem('${song.id}', 'top')" title="ลัดคิวขึ้นเป็นเพลงถัดไป"
                                         class="p-1.5 rounded-lg bg-white/5 hover:bg-amber-400/25 text-slate-300 hover:text-amber-300 transition">
                                         <i class="ph-bold ph-arrow-line-up text-xs"></i>
                                     </button>
@@ -1829,46 +1610,21 @@
             }
         }
 
-        function renderGuestUI(room) {
-            if (!room) return;
-            document.getElementById('guestHeaderRoomName').textContent = `${room.roomName} (${room.roomCode})`;
-            document.getElementById('guestNicknameBadge').textContent = state.nickname;
+        function renderGuestUI(stage) {
+            if (!stage) return;
+            document.getElementById('headerNicknameBadge').textContent = state.nickname;
 
-            // Now playing mini card
-            const cur = room.currentSong;
+            const cur = stage.currentSong;
             if (cur) {
-                document.getElementById('guestNowPlayingMeta').textContent = `🎤 กำลังร้องโดย ${cur.addedBy}`;
+                document.getElementById('guestNowPlayingMeta').textContent = `🎤 กำลังเล่นบนจอหลัก • ขอโดย ${cur.addedBy}`;
                 document.getElementById('guestNowPlayingTitle').textContent = cur.title;
             } else {
                 document.getElementById('guestNowPlayingMeta').textContent = 'เวทีว่างอยู่!';
-                document.getElementById('guestNowPlayingTitle').textContent = 'ส่งเพลงแรกของคุณขึ้นจอทีวีได้เลย';
+                document.getElementById('guestNowPlayingTitle').textContent = 'พิมพ์ชื่อเพลงด้านล่างเพื่อเปิดเพลงแรกเลย';
             }
 
-            // Song Limit Quota info
-            const queue = Array.isArray(room.queue) ? room.queue : [];
-            const limit = Number(room.songLimitPerUser || 0);
+            const queue = Array.isArray(stage.queue) ? stage.queue : [];
             const myUid = currentUser?.uid || 'local-user';
-            const myWaitingCount = queue.filter(s => s.addedByUid === myUid).length;
-            const quotaEl = document.getElementById('guestQuotaInfo');
-            if (limit > 0) {
-                quotaEl.textContent = `คิวของคุณ: ${myWaitingCount}/${limit} เพลง`;
-            } else {
-                quotaEl.textContent = myWaitingCount > 0 ? `คุณมี ${myWaitingCount} เพลงในคิว` : 'ส่งได้ไม่จำกัด';
-            }
-
-            // Sync Admin Remote Panel if unlocked
-            const adminPanel = document.getElementById('mobileAdminRemotePanel');
-            const adminLimitSelect = document.getElementById('adminRemoteLimitSelect');
-            if (state.isAdminUnlocked || state.actualOwnerRole === 'host') {
-                adminPanel.classList.remove('hidden');
-                document.getElementById('guestAdminBtnLabel').textContent = 'รีโมทเปิดอยู่';
-                if (adminLimitSelect) adminLimitSelect.value = String(limit);
-            } else {
-                adminPanel.classList.add('hidden');
-                document.getElementById('guestAdminBtnLabel').textContent = 'ผู้ดูแล';
-            }
-
-            // Guest Queue List
             document.getElementById('guestQueueCountBadge').textContent = `${queue.length} เพลงรอคิว`;
             const guestListEl = document.getElementById('guestQueueList');
 
@@ -1876,11 +1632,10 @@
                 guestListEl.innerHTML = `
                     <div class="py-8 text-center text-slate-400 border border-dashed border-white/10 rounded-2xl">
                         <p class="text-xs font-semibold">ยังไม่มีเพลงรอคิว</p>
-                        <p class="text-[11px] text-slate-500 mt-1">วางลิงก์ YouTube ด้านบนเพื่อเปิดฟลอร์คนแรก!</p>
+                        <p class="text-[11px] text-slate-500 mt-1">พิมพ์ชื่อเพลงด้านบนแล้วกด "+ ต่อคิว" ได้เลย!</p>
                     </div>
                 `;
             } else {
-                const canManageAll = state.isAdminUnlocked || state.actualOwnerRole === 'host';
                 guestListEl.innerHTML = queue.map((song, idx) => {
                     const isMine = song.addedByUid === myUid;
                     const votes = Array.isArray(song.votes) ? song.votes : [];
@@ -1902,26 +1657,21 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
-                                <!-- Cheer / Vote Fire Button -->
                                 <button onclick="window.appActions.toggleVoteSong('${song.id}')"
                                     class="px-2 py-1 rounded-xl text-xs font-bold flex items-center gap-1 transition ${hasVoted ? 'bg-amber-400/30 text-amber-200 border border-amber-400/40' : 'bg-white/5 text-slate-400 hover:bg-white/10'}">
                                     <span>🔥</span>
                                     <span>${votes.length || ''}</span>
                                 </button>
-
-                                ${canManageAll && idx > 0 ? `
+                                ${idx > 0 ? `
                                     <button onclick="window.appActions.moveQueueItem('${song.id}', 'top')" title="ดันขึ้นคิวแรก"
-                                        class="p-1.5 rounded-xl bg-amber-400/15 text-amber-300">
+                                        class="p-1.5 rounded-xl bg-white/5 hover:bg-amber-400/20 text-amber-300">
                                         <i class="ph-bold ph-arrow-line-up text-xs"></i>
                                     </button>
                                 ` : ''}
-
-                                ${(isMine || canManageAll) ? `
-                                    <button onclick="window.appActions.removeQueueItem('${song.id}')" title="ลบเพลงนี้"
-                                        class="p-1.5 rounded-xl bg-rose-500/20 text-rose-300 hover:bg-rose-500/35">
-                                        <i class="ph-bold ph-trash text-xs"></i>
-                                    </button>
-                                ` : ''}
+                                <button onclick="window.appActions.removeQueueItem('${song.id}')" title="ลบเพลงนี้"
+                                    class="p-1.5 rounded-xl bg-rose-500/15 text-rose-300 hover:bg-rose-500/35">
+                                    <i class="ph-bold ph-trash text-xs"></i>
+                                </button>
                             </div>
                         </div>
                     `;
@@ -1929,24 +1679,8 @@
             }
         }
 
-        function returnToLobby() {
-            if (state.roomUnsubscribe) {
-                state.roomUnsubscribe();
-                state.roomUnsubscribe = null;
-            }
-            clearSkipTimer();
-            if (state.ytPlayer && typeof state.ytPlayer.stopVideo === 'function') {
-                try { state.ytPlayer.stopVideo(); } catch (_) {}
-            }
-            state.roomCode = null;
-            state.roomData = null;
-            state.actualOwnerRole = null;
-            state.isAdminUnlocked = false;
-            switchActiveView('lobby');
-        }
-
         // -------------------------------------------------------------
-        // 9. MODAL MANAGEMENT (Replaces all browser alerts/confirms)
+        // 9. MODAL MANAGEMENT
         // -------------------------------------------------------------
         function showModalById(modalId) {
             const backdrop = document.getElementById('modalBackdrop');
@@ -1981,11 +1715,90 @@
         }
 
         // -------------------------------------------------------------
-        // 10. EXPOSED USER ACTIONS (window.appActions)
+        // 10. UNIFIED SEARCH & QUEUE ACTIONS (window.appActions)
         // -------------------------------------------------------------
-        let previewDebounceTimer = null;
+        let searchTypingTimer = null;
+
+        async function executeUnifiedSearchOrLink(queryText, mode) {
+            const boxId = mode === 'host' ? 'hostSearchResultsBox' : 'guestSearchResultsBox';
+            const container = document.getElementById(boxId);
+            const trimmed = (queryText || '').trim();
+
+            if (!trimmed) {
+                renderSearchResultsList(mode, CURATED_PARTY_PICKS, 'เพลงฮิตติดไมค์แนะนำ (กดต่อคิวได้ทันที)');
+                return;
+            }
+
+            // Case 1: User pasted a direct YouTube URL or Video ID!
+            const directVid = extractYouTubeId(trimmed);
+            if (directVid) {
+                if (container) {
+                    container.innerHTML = `
+                        <div class="py-6 text-center text-xs text-pink-300 flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-spinner animate-spin text-lg"></i>
+                            <span>กำลังดึงข้อมูลเพลงจากลิงก์ YouTube...</span>
+                        </div>
+                    `;
+                }
+                const meta = await fetchYouTubeMetadataNoApi(directVid);
+                renderSearchResultsList(mode, [{ ...meta, duration: 'ลิงก์ตรง' }], 'ตรวจพบวิดีโอจากลิงก์ YouTube');
+                return;
+            }
+
+            // Case 2: User typed a song name or artist -> Live In-App Search!
+            const karaokeToggle = document.getElementById(mode === 'host' ? 'hostKaraokeModeToggle' : 'guestKaraokeModeToggle');
+            const preferKaraoke = karaokeToggle ? karaokeToggle.checked : true;
+
+            if (container) {
+                container.innerHTML = `
+                    <div class="py-8 text-center text-xs text-pink-300 flex flex-col items-center justify-center gap-2">
+                        <i class="ph-bold ph-spinner animate-spin text-2xl"></i>
+                        <span>กำลังค้นหา "${escapeHtml(trimmed)}${preferKaraoke ? ' คาราโอเกะ' : ''}" ...</span>
+                    </div>
+                `;
+            }
+
+            const results = await searchYouTubeNoApi(trimmed, preferKaraoke);
+            renderSearchResultsList(mode, results, `ผลการค้นหาสำหรับ "${trimmed}"`);
+        }
+
+        async function enqueueSongObject(songMeta, mode) {
+            const noteInput = document.getElementById(mode === 'host' ? 'hostSongNoteInput' : 'guestSongNoteInput');
+            const noteVal = noteInput ? noteInput.value.trim() : '';
+            const myUid = currentUser?.uid || 'local-user';
+
+            const songItem = {
+                id: crypto.randomUUID ? crypto.randomUUID() : ('song_' + Date.now() + Math.random().toString(36).slice(2, 7)),
+                videoId: songMeta.videoId,
+                title: songMeta.title,
+                author: songMeta.author || 'YouTube',
+                thumbnail: songMeta.thumbnail || `https://i.ytimg.com/vi/${songMeta.videoId}/hqdefault.jpg`,
+                addedBy: state.nickname,
+                addedByUid: myUid,
+                note: noteVal,
+                votes: [],
+                addedAt: Date.now()
+            };
+
+            const freshStage = await readGlobalStageOnce() || state.stageData || localStageMemory;
+            const freshQueue = Array.isArray(freshStage.queue) ? [...freshStage.queue] : [];
+            freshQueue.push(songItem);
+
+            await writeGlobalStage({
+                queue: freshQueue,
+                updatedAt: Date.now()
+            });
+
+            if (noteInput) noteInput.value = '';
+            if (mode === 'host') closeAllModals();
+            showToast(`🚀 เพิ่ม "${songMeta.title}" เข้าคิวลำดับที่ ${freshQueue.length} แล้ว!`, 'success');
+        }
 
         window.appActions = {
+            switchMode(targetMode) {
+                applyModeTabsUI(targetMode);
+            },
+
             setTheme(theme) {
                 document.documentElement.setAttribute('data-theme', theme);
                 ['neon', 'gold', 'cyber'].forEach(t => {
@@ -1999,370 +1812,100 @@
                 });
             },
 
-            randomizeRoomCode() {
-                const input = document.getElementById('hostRoomCodeInput');
-                if (input) input.value = 'NY' + generateRandomCode(4);
-            },
-
-            prefillGuestJoin(code) {
-                const input = document.getElementById('guestRoomCodeInput');
-                if (input) {
-                    input.value = code;
-                    document.getElementById('guestNicknameInput')?.focus();
-                }
-            },
-
-            async handleCreateOrClaimRoom(event) {
-                event.preventDefault();
-                const roomName = document.getElementById('hostRoomNameInput').value.trim() || 'ปาร์ตี้ปีใหม่ 🎉';
-                const rawCode = document.getElementById('hostRoomCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-                const adminPin = document.getElementById('hostAdminPinInput').value.trim();
-                const requirePin = document.getElementById('hostRequireGuestPin').checked;
-
-                if (rawCode.length < 3) {
-                    showToast('กรุณาตั้งรหัสห้องอย่างน้อย 3 ตัวอักษร (A-Z, 0-9)', 'warn');
+            handleUnifiedInputTyping(val, mode) {
+                clearTimeout(searchTypingTimer);
+                if (!val.trim()) {
+                    renderSearchResultsList(mode, CURATED_PARTY_PICKS, 'เพลงฮิตติดไมค์แนะนำ (กดต่อคิวได้ทันที)');
                     return;
                 }
-
-                try {
-                    const existing = await readRoomSnapshotOnce(rawCode);
-                    if (existing && !existing.isClosed) {
-                        // Claiming existing room requires matching Admin PIN (WaterMusic Host Takeover flow!)
-                        if (existing.adminPin && existing.adminPin !== adminPin) {
-                            showToast('รหัสห้องนี้มีอยู่แล้ว และรหัสผู้ดูแล (Admin PIN) ไม่ตรงกับเจ้าของห้องเดิม', 'error');
-                            return;
-                        }
-                        await writeRoomData(rawCode, {
-                            roomName,
-                            requirePin,
-                            hostUid: currentUser?.uid || 'local-host',
-                            updatedAt: Date.now()
-                        });
-                        showToast(`กลับเข้าควบคุมจอหลักห้อง ${rawCode} สำเร็จ!`, 'success');
-                    } else {
-                        const newRoom = {
-                            roomCode: rawCode,
-                            roomName,
-                            adminPin,
-                            guestPin: generateNumericPin(),
-                            requirePin,
-                            songLimitPerUser: 0,
-                            hostUid: currentUser?.uid || 'local-host',
-                            currentSong: null,
-                            queue: [],
-                            isClosed: false,
-                            createdAt: Date.now(),
-                            updatedAt: Date.now()
-                        };
-                        await writeRoomData(rawCode, newRoom, false);
-                        showToast(`เปิดห้องคาราโอเกะ "${roomName}" พร้อมสแกน QR แล้ว!`, 'success');
-                    }
-
-                    state.roomCode = rawCode;
-                    state.actualOwnerRole = 'host';
-                    state.isAdminUnlocked = true;
-                    switchActiveView('host');
-                    subscribeToRoom(rawCode);
-                } catch (err) {
-                    console.error('Create room error:', err);
-                    showToast('ไม่สามารถสร้างห้องได้ กรุณาลองอีกครั้ง', 'error');
-                }
+                // Auto-search as user pauses typing (550ms debounce)
+                searchTypingTimer = setTimeout(() => {
+                    executeUnifiedSearchOrLink(val, mode);
+                }, 550);
             },
 
-            async handleJoinRoomForm(event) {
+            handleUnifiedSearchSubmit(event, mode) {
                 event.preventDefault();
-                const rawCode = document.getElementById('guestRoomCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-                const nickname = document.getElementById('guestNicknameInput').value.trim() || 'สายไมค์ปีใหม่ 🎤';
-                const enteredPin = document.getElementById('guestPinInput').value.trim();
-
-                await joinRoomAsGuest(rawCode, nickname, enteredPin);
+                clearTimeout(searchTypingTimer);
+                const input = document.getElementById(mode === 'host' ? 'hostUnifiedSearchInput' : 'guestUnifiedSearchInput');
+                executeUnifiedSearchOrLink(input?.value || '', mode);
             },
 
-            toggleHostGuestPreview() {
-                if (state.actualOwnerRole !== 'host') return;
-                if (state.view === 'host') {
-                    switchActiveView('guest');
-                    showToast('สลับมาโหมดจำลองหน้าจอมือถือเพื่อน (เพลงบนจอหลักยังเล่นต่อเบื้องหลัง)', 'info');
-                } else {
-                    switchActiveView('host');
+            rerunSearch(mode) {
+                const input = document.getElementById(mode === 'host' ? 'hostUnifiedSearchInput' : 'guestUnifiedSearchInput');
+                if (input && input.value.trim()) {
+                    executeUnifiedSearchOrLink(input.value, mode);
                 }
             },
 
-            confirmGoLobby() {
-                if (state.view === 'lobby') return;
-                const msg = state.actualOwnerRole === 'host'
-                    ? 'หากออกจากหน้าจอหลัก เพลงจะหยุดเล่นบนเครื่องนี้ (คิวเพลงในห้องยังคงอยู่ สามารถกลับเข้ามาเปิดต่อได้)'
-                    : 'ต้องการออกจากห้องคาราโอเกะนี้กลับไปหน้าแรกใช่หรือไม่?';
-                openCustomConfirm('ออกจากห้องปาร์ตี้?', msg, () => {
-                    returnToLobby();
-                });
-            },
-
-            handleUrlPreviewInput(val, mode) {
-                clearTimeout(previewDebounceTimer);
-                const boxId = mode === 'host' ? 'hostSongPreviewBox' : 'guestSongPreviewBox';
-                const thumbId = mode === 'host' ? 'hostPreviewThumb' : 'guestPreviewThumb';
-                const titleId = mode === 'host' ? 'hostPreviewTitle' : 'guestPreviewTitle';
-                const authorId = mode === 'host' ? 'hostPreviewAuthor' : 'guestPreviewAuthor';
-
-                const videoId = extractYouTubeId(val);
-                const box = document.getElementById(boxId);
-                if (!videoId) {
-                    box?.classList.add('hidden');
-                    box?.classList.remove('flex');
-                    state.previewCache[mode] = null;
-                    return;
-                }
-
-                box?.classList.remove('hidden');
-                box?.classList.add('flex');
-                document.getElementById(thumbId).src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-                document.getElementById(titleId).textContent = 'กำลังดึงชื่อเพลงจาก YouTube...';
-                document.getElementById(authorId).textContent = `Video ID: ${videoId}`;
-
-                previewDebounceTimer = setTimeout(async () => {
-                    const meta = await fetchYouTubeMetadataNoApi(videoId);
-                    state.previewCache[mode] = meta;
-                    document.getElementById(thumbId).src = meta.thumbnail;
-                    document.getElementById(titleId).textContent = meta.title;
-                    document.getElementById(authorId).textContent = meta.author;
-                }, 280);
-            },
-
-            clearUrlInput(mode) {
-                const input = document.getElementById(mode === 'host' ? 'hostYoutubeUrlInput' : 'guestYoutubeUrlInput');
+            clearSearchInput(mode) {
+                const input = document.getElementById(mode === 'host' ? 'hostUnifiedSearchInput' : 'guestUnifiedSearchInput');
                 if (input) {
                     input.value = '';
-                    this.handleUrlPreviewInput('', mode);
                     input.focus();
                 }
+                renderSearchResultsList(mode, CURATED_PARTY_PICKS, 'เพลงฮิตติดไมค์แนะนำ (กดต่อคิวได้ทันที)');
             },
 
-            openYouTubeKaraokeSearch() {
-                const qInput = document.getElementById('ytExternalSearchInput');
-                const queryText = (qInput?.value.trim() || 'เพลงฮิตปาร์ตี้ปีใหม่') + ' คาราโอเกะ';
-                const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(queryText)}`;
-                window.open(searchUrl, '_blank', 'noopener,noreferrer');
-                showToast('เปิดค้นหาคาราโอเกะบน YouTube แล้ว กด "แชร์ > คัดลอกลิงก์" มาวางในช่องด้านล่างได้เลย!', 'info');
-            },
-
-            async handleGuestAddSong(event) {
-                event.preventDefault();
-                if (!state.roomData || !state.roomCode) return;
-
-                const urlInput = document.getElementById('guestYoutubeUrlInput');
-                const customTitleInput = document.getElementById('guestCustomTitleInput');
-                const noteInput = document.getElementById('guestSongNoteInput');
-                const submitBtn = document.getElementById('guestSubmitSongBtn');
-
-                const videoId = extractYouTubeId(urlInput.value);
-                if (!videoId) {
-                    showToast('ลิงก์ YouTube ไม่ถูกต้อง กรุณาคัดลอกลิงก์วิดีโอจาก YouTube มาวางอีกครั้ง', 'error');
+            quickCategorySearch(mode, categoryQuery) {
+                const input = document.getElementById(mode === 'host' ? 'hostUnifiedSearchInput' : 'guestUnifiedSearchInput');
+                if (categoryQuery === 'popular') {
+                    if (input) input.value = '';
+                    renderSearchResultsList(mode, CURATED_PARTY_PICKS, '🔥 เพลงฮิตติดไมค์ปาร์ตี้ปีใหม่');
                     return;
                 }
+                if (input) input.value = categoryQuery;
+                executeUnifiedSearchOrLink(categoryQuery, mode);
+            },
 
-                // Check Song Limit per Guest (WaterMusic limit rule)
-                const queue = Array.isArray(state.roomData.queue) ? state.roomData.queue : [];
-                const limit = Number(state.roomData.songLimitPerUser || 0);
-                const myUid = currentUser?.uid || 'local-user';
-                const isStaff = state.isAdminUnlocked || state.actualOwnerRole === 'host';
-
-                if (!isStaff && limit > 0) {
-                    const myWaiting = queue.filter(s => s.addedByUid === myUid).length;
-                    if (myWaiting >= limit) {
-                        showToast(`ห้องนี้จำกัดคิวรอสูงสุด ${limit} เพลงต่อคน รอเพลงของคุณขึ้นเล่นก่อนแล้วส่งเพิ่มได้ครับ!`, 'warn');
-                        return;
-                    }
-                }
-
-                submitBtn.disabled = true;
-                submitBtn.style.opacity = '0.6';
-
-                try {
-                    const meta = (state.previewCache.guest && state.previewCache.guest.videoId === videoId)
-                        ? state.previewCache.guest
-                        : await fetchYouTubeMetadataNoApi(videoId);
-
-                    const finalTitle = customTitleInput.value.trim() || meta.title;
-                    const songItem = {
-                        id: crypto.randomUUID ? crypto.randomUUID() : ('song_' + Date.now() + Math.random().toString(36).slice(2, 7)),
-                        videoId,
-                        title: finalTitle,
-                        author: meta.author,
-                        thumbnail: meta.thumbnail,
-                        addedBy: state.nickname,
-                        addedByUid: myUid,
-                        note: noteInput.value.trim(),
-                        votes: [],
-                        addedAt: Date.now()
-                    };
-
-                    // Re-read fresh room state to avoid concurrent overwrite
-                    const freshRoom = await readRoomSnapshotOnce(state.roomCode) || state.roomData;
-                    const freshQueue = Array.isArray(freshRoom.queue) ? [...freshRoom.queue] : [];
-                    freshQueue.push(songItem);
-
-                    await writeRoomData(state.roomCode, {
-                        queue: freshQueue,
-                        updatedAt: Date.now()
-                    });
-
-                    urlInput.value = '';
-                    customTitleInput.value = '';
-                    noteInput.value = '';
-                    this.handleUrlPreviewInput('', 'guest');
-                    showToast(`🚀 ส่งเพลง "${finalTitle}" เข้าคิวลำดับที่ ${freshQueue.length} สำเร็จ!`, 'success');
-                } catch (err) {
-                    console.error('Add song error:', err);
-                    showToast('ส่งเพลงไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error');
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.style.opacity = '1';
-                }
+            async addSearchResultByIndex(mode, idx) {
+                const list = state.searchResultsCache[mode] || [];
+                const picked = list[idx];
+                if (!picked || !picked.videoId) return;
+                await enqueueSongObject(picked, mode);
             },
 
             openHostQuickAddModal() {
-                document.getElementById('hostYoutubeUrlInput').value = '';
-                document.getElementById('hostSongNoteInput').value = '';
-                this.handleUrlPreviewInput('', 'host');
                 showModalById('hostQuickAddModal');
-            },
-
-            async handleHostAddSong(event) {
-                event.preventDefault();
-                if (!state.roomCode) return;
-                const urlVal = document.getElementById('hostYoutubeUrlInput').value;
-                const noteVal = document.getElementById('hostSongNoteInput').value.trim();
-                const videoId = extractYouTubeId(urlVal);
-
-                if (!videoId) {
-                    showToast('กรุณาวางลิงก์ YouTube ที่ถูกต้อง', 'error');
-                    return;
+                const input = document.getElementById('hostUnifiedSearchInput');
+                if (!input.value.trim()) {
+                    renderSearchResultsList('host', CURATED_PARTY_PICKS, 'เพลงฮิตติดไมค์แนะนำ (กดต่อคิวได้ทันที)');
                 }
-
-                const meta = (state.previewCache.host && state.previewCache.host.videoId === videoId)
-                    ? state.previewCache.host
-                    : await fetchYouTubeMetadataNoApi(videoId);
-
-                const songItem = {
-                    id: crypto.randomUUID ? crypto.randomUUID() : ('song_' + Date.now()),
-                    videoId,
-                    title: meta.title,
-                    author: meta.author,
-                    thumbnail: meta.thumbnail,
-                    addedBy: 'จอหลัก (Host) 👑',
-                    addedByUid: currentUser?.uid || 'host',
-                    note: noteVal,
-                    votes: [],
-                    addedAt: Date.now()
-                };
-
-                const freshRoom = await readRoomSnapshotOnce(state.roomCode) || state.roomData;
-                const freshQueue = Array.isArray(freshRoom.queue) ? [...freshRoom.queue] : [];
-                freshQueue.push(songItem);
-
-                await writeRoomData(state.roomCode, {
-                    queue: freshQueue,
-                    updatedAt: Date.now()
-                });
-                closeAllModals();
-                showToast(`เพิ่มเพลง "${meta.title}" เข้าคิวเรียบร้อย!`, 'success');
-            },
-
-            async addSampleNewYearSongs() {
-                if (!state.roomCode) return;
-                // Embed-friendly festive background / karaoke Countdown ambient tracks for quick testing
-                const samples = [
-                    {
-                        videoId: 'jfKfPfyJRdk',
-                        title: 'เพลงบรรยากาศเปิดงานปาร์ตี้ปีใหม่ (Lofi Beats Chill Party)',
-                        author: 'Lofi Girl',
-                        note: 'เพลงอุ่นเครื่องรอเพื่อนสแกน QR 🥂'
-                    },
-                    {
-                        videoId: '4xDzrJKXOOY',
-                        title: 'Synthwave Neon Countdown Party Mix 🎆',
-                        author: 'Synthwave Radio',
-                        note: 'สวัสดีปีใหม่ทุกคน!'
-                    }
-                ];
-
-                const freshRoom = await readRoomSnapshotOnce(state.roomCode) || state.roomData;
-                const freshQueue = Array.isArray(freshRoom.queue) ? [...freshRoom.queue] : [];
-
-                samples.forEach((s) => {
-                    freshQueue.push({
-                        id: crypto.randomUUID ? crypto.randomUUID() : ('sample_' + Math.random()),
-                        videoId: s.videoId,
-                        title: s.title,
-                        author: s.author,
-                        thumbnail: `https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`,
-                        addedBy: 'ดีเจปีใหม่ 🎧',
-                        addedByUid: currentUser?.uid || 'host',
-                        note: s.note,
-                        votes: [],
-                        addedAt: Date.now()
-                    });
-                });
-
-                await writeRoomData(state.roomCode, {
-                    queue: freshQueue,
-                    updatedAt: Date.now()
-                });
-                showToast('เพิ่มเพลงตัวอย่างเปิดฟลอร์เรียบร้อย!', 'success');
+                setTimeout(() => input?.focus(), 120);
             },
 
             async removeQueueItem(songId) {
-                if (!state.roomCode) return;
-                const freshRoom = await readRoomSnapshotOnce(state.roomCode) || state.roomData;
-                if (!freshRoom) return;
-                const queue = Array.isArray(freshRoom.queue) ? freshRoom.queue : [];
+                const freshStage = await readGlobalStageOnce() || state.stageData;
+                if (!freshStage) return;
+                const queue = Array.isArray(freshStage.queue) ? freshStage.queue : [];
                 const target = queue.find(s => s.id === songId);
                 if (!target) return;
 
-                const myUid = currentUser?.uid || 'local-user';
-                const canDelete = target.addedByUid === myUid || state.isAdminUnlocked || state.actualOwnerRole === 'host';
-                if (!canDelete) {
-                    showToast('ลบได้เฉพาะเพลงที่คุณเป็นคนส่งเข้าคิวเท่านั้น', 'warn');
-                    return;
-                }
-
                 const updatedQueue = queue.filter(s => s.id !== songId);
-                await writeRoomData(state.roomCode, {
-                    queue: updatedQueue,
-                    updatedAt: Date.now()
-                });
+                await writeGlobalStage({ queue: updatedQueue, updatedAt: Date.now() });
                 showToast(`ลบเพลง "${target.title}" ออกจากคิวแล้ว`, 'info');
             },
 
             async moveQueueItem(songId, direction) {
-                if (!state.roomCode) return;
-                const freshRoom = await readRoomSnapshotOnce(state.roomCode) || state.roomData;
-                if (!freshRoom) return;
-                const queue = Array.isArray(freshRoom.queue) ? [...freshRoom.queue] : [];
+                const freshStage = await readGlobalStageOnce() || state.stageData;
+                if (!freshStage) return;
+                const queue = Array.isArray(freshStage.queue) ? [...freshStage.queue] : [];
                 const idx = queue.findIndex(s => s.id === songId);
                 if (idx <= 0) return;
 
                 const [item] = queue.splice(idx, 1);
-                if (direction === 'top') {
-                    queue.unshift(item);
-                } else {
-                    queue.splice(idx - 1, 0, item);
-                }
+                if (direction === 'top') queue.unshift(item);
+                else queue.splice(idx - 1, 0, item);
 
-                await writeRoomData(state.roomCode, {
-                    queue,
-                    updatedAt: Date.now()
-                });
+                await writeGlobalStage({ queue, updatedAt: Date.now() });
                 showToast(`ดันเพลง "${item.title}" ขึ้นเป็นคิวถัดไปแล้ว!`, 'success');
             },
 
             async toggleVoteSong(songId) {
-                if (!state.roomCode) return;
                 const myUid = currentUser?.uid || 'local-user';
-                const freshRoom = await readRoomSnapshotOnce(state.roomCode) || state.roomData;
-                if (!freshRoom) return;
-                const queue = Array.isArray(freshRoom.queue) ? [...freshRoom.queue] : [];
+                const freshStage = await readGlobalStageOnce() || state.stageData;
+                if (!freshStage) return;
+                const queue = Array.isArray(freshStage.queue) ? [...freshStage.queue] : [];
                 const idx = queue.findIndex(s => s.id === songId);
                 if (idx === -1) return;
 
@@ -2372,12 +1915,11 @@
                 else votes.push(myUid);
 
                 queue[idx] = { ...queue[idx], votes };
-                await writeRoomData(state.roomCode, { queue, updatedAt: Date.now() });
+                await writeGlobalStage({ queue, updatedAt: Date.now() });
             },
 
             async sendReaction(emoji, text) {
-                if (!state.roomCode) return;
-                await writeRoomData(state.roomCode, {
+                await writeGlobalStage({
                     lastReaction: {
                         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
                         emoji,
@@ -2389,7 +1931,18 @@
                 showToast(`ส่ง ${emoji} "${text}" ขึ้นจอทีวีแล้ว!`, 'info');
             },
 
-            // Host Direct Player Controls
+            async sendRemoteCommand(type, payload = null) {
+                await writeGlobalStage({
+                    lastCommand: {
+                        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+                        type,
+                        payload,
+                        timestamp: Date.now()
+                    }
+                });
+                showToast('ส่งคำสั่งไปยังจอหลักแล้ว!', 'info');
+            },
+
             hostTogglePlayPause() {
                 if (!state.ytPlayer) return;
                 const pState = state.ytPlayer.getPlayerState?.();
@@ -2434,7 +1987,6 @@
                 }
             },
 
-            // QR & Public URL Modals
             openBigQrModal() {
                 renderQrCodes();
                 showModalById('bigQrModal');
@@ -2472,39 +2024,11 @@
                 tempInput.select();
                 try {
                     document.execCommand('copy');
-                    showToast('คัดลอกลิงก์ชวนเพื่อนเข้าห้องแล้ว ส่งใน LINE / แชทกลุ่มได้เลย!', 'success');
+                    showToast('คัดลอกลิงก์ส่งเพลงแล้ว ส่งในแชทกลุ่มให้เพื่อนกดค้นหาเพลงได้เลย!', 'success');
                 } catch (_) {
-                    showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกรหัสห้องแทน', 'warn');
+                    showToast('ไม่สามารถคัดลอกอัตโนมัติได้', 'warn');
                 }
                 document.body.removeChild(tempInput);
-            },
-
-            // Host Settings Modal
-            openHostSettingsModal() {
-                if (!state.roomData) return;
-                document.getElementById('settingsRoomNameInput').value = state.roomData.roomName || '';
-                document.getElementById('settingsSongLimitSelect').value = String(state.roomData.songLimitPerUser || 0);
-                document.getElementById('settingsCurrentGuestPin').textContent = state.roomData.guestPin || '----';
-                document.getElementById('settingsRequirePinToggle').checked = Boolean(state.roomData.requirePin);
-                showModalById('hostSettingsModal');
-            },
-
-            async saveHostRoomSettings() {
-                if (!state.roomCode) return;
-                const roomName = document.getElementById('settingsRoomNameInput').value.trim() || 'ปาร์ตี้ปีใหม่';
-                const songLimitPerUser = Number(document.getElementById('settingsSongLimitSelect').value || 0);
-                const requirePin = document.getElementById('settingsRequirePinToggle').checked;
-                const guestPin = state.roomData?.guestPin || generateNumericPin();
-
-                await writeRoomData(state.roomCode, {
-                    roomName,
-                    songLimitPerUser,
-                    requirePin,
-                    guestPin,
-                    updatedAt: Date.now()
-                });
-                closeAllModals();
-                showToast('บันทึกการตั้งค่าห้องเรียบร้อย!', 'success');
             },
 
             confirmClearQueue() {
@@ -2512,31 +2036,12 @@
                     'ล้างคิวเพลงที่รอทั้งหมด?',
                     'เพลงที่รออยู่ในคิวทั้งหมดจะถูกลบออก (เพลงที่กำลังร้องอยู่จะยังเล่นต่อ)',
                     async () => {
-                        if (!state.roomCode) return;
-                        await writeRoomData(state.roomCode, { queue: [], updatedAt: Date.now() });
+                        await writeGlobalStage({ queue: [], updatedAt: Date.now() });
                         showToast('ล้างคิวเพลงทั้งหมดเรียบร้อย', 'info');
                     }
                 );
             },
 
-            confirmCloseRoom() {
-                openCustomConfirm(
-                    'ปิดห้องคาราโอเกะถาวร?',
-                    'ผู้ร่วมงานทุกคนจะถูกส่งกลับสู่หน้าแรก และห้องนี้จะถูกปิดการใช้งาน',
-                    async () => {
-                        if (!state.roomCode) return;
-                        if (isCloudMode && currentUser) {
-                            await deleteDoc(getRoomDocRef(state.roomCode));
-                        } else {
-                            localMemoryRooms.delete(state.roomCode);
-                        }
-                        returnToLobby();
-                        showToast('ปิดห้องปาร์ตี้เรียบร้อย ขอบคุณที่ใช้งานครับ!', 'success');
-                    }
-                );
-            },
-
-            // Guest Nickname & Admin Remote Actions
             openEditNicknameModal() {
                 document.getElementById('editNicknameModalInput').value = state.nickname;
                 showModalById('editNicknameModal');
@@ -2547,100 +2052,14 @@
                 const newName = document.getElementById('editNicknameModalInput').value.trim();
                 if (!newName) return;
                 state.nickname = newName;
-                document.getElementById('guestNicknameBadge').textContent = newName;
+                document.getElementById('headerNicknameBadge').textContent = newName;
                 await saveUserSessionProfile();
                 closeAllModals();
                 showToast(`เปลี่ยนชื่อเล่นเป็น "${newName}" แล้ว!`, 'success');
             },
 
-            toggleAdminModal() {
-                if (state.isAdminUnlocked) {
-                    const panel = document.getElementById('mobileAdminRemotePanel');
-                    panel.classList.toggle('hidden');
-                    return;
-                }
-                document.getElementById('adminRemotePinInput').value = '';
-                showModalById('adminLoginModal');
-            },
-
-            handleAdminRemoteLogin(event) {
-                event.preventDefault();
-                const pin = document.getElementById('adminRemotePinInput').value.trim();
-                if (state.roomData && pin === state.roomData.adminPin) {
-                    state.isAdminUnlocked = true;
-                    closeAllModals();
-                    renderGuestUI(state.roomData);
-                    showToast('ปลดล็อกรีโมทผู้ดูแลสำเร็จ! สั่งข้ามเพลงและจัดคิวจากมือถือได้เลย', 'success');
-                } else {
-                    showToast('รหัส Admin PIN ไม่ถูกต้อง', 'error');
-                }
-            },
-
-            logoutAdminRemote() {
-                state.isAdminUnlocked = false;
-                if (state.roomData) renderGuestUI(state.roomData);
-            },
-
-            async sendAdminCommand(type, payload = null) {
-                if (!state.roomCode) return;
-                await writeRoomData(state.roomCode, {
-                    lastCommand: {
-                        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-                        type,
-                        payload,
-                        timestamp: Date.now()
-                    }
-                });
-                showToast('ส่งคำสั่งรีโมทไปยังจอหลักแล้ว!', 'info');
-            },
-
-            async updateSongLimitFromAdmin(val) {
-                if (!state.roomCode) return;
-                await writeRoomData(state.roomCode, {
-                    songLimitPerUser: Number(val || 0),
-                    updatedAt: Date.now()
-                });
-                showToast('อัปเดตจำนวนจำกัดคิวเพลงต่อคนแล้ว', 'success');
-            },
-
             closeAllModals
         };
-
-        // Helper to join a room as guest (from Lobby form or QR URL parameters)
-        async function joinRoomAsGuest(rawCode, nickname, enteredPin = '') {
-            if (!rawCode) {
-                showToast('กรุณากรอกรหัสห้องปาร์ตี้', 'warn');
-                return;
-            }
-
-            try {
-                const room = await readRoomSnapshotOnce(rawCode);
-                if (!room || room.isClosed) {
-                    showToast(`ไม่พบห้องรหัส "${rawCode}" กรุณาตรวจสอบรหัสบนจอทีวีอีกครั้ง`, 'error');
-                    return;
-                }
-
-                if (room.requirePin && room.guestPin && enteredPin !== room.guestPin) {
-                    showToast('ห้องนี้ต้องใช้รหัส PIN 4 หลักบนจอทีวีเพื่อเข้าร่วม', 'warn');
-                    document.getElementById('guestRoomCodeInput').value = rawCode;
-                    document.getElementById('guestPinInput').focus();
-                    return;
-                }
-
-                state.nickname = nickname || state.nickname;
-                state.roomCode = rawCode;
-                state.actualOwnerRole = 'guest';
-                state.isAdminUnlocked = false;
-
-                await saveUserSessionProfile({ lastJoinedRoom: rawCode });
-                switchActiveView('guest');
-                subscribeToRoom(rawCode);
-                showToast(`ยินดีต้อนรับ "${state.nickname}" เข้าสู่ห้อง ${room.roomName}!`, 'success');
-            } catch (err) {
-                console.error('Join room error:', err);
-                showToast('ไม่สามารถเข้าร่วมห้องได้ กรุณาลองอีกครั้ง', 'error');
-            }
-        }
 
         // -------------------------------------------------------------
         // 11. BACKGROUND FESTIVE FIREWORK & BOKEH SPARKLES ANIMATION
@@ -2692,28 +2111,26 @@
             draw();
         }
 
-        // Live Party Clock in Lobby
-        function startLiveClock() {
-            const el = document.getElementById('livePartyClock');
-            const tick = () => {
-                if (!el) return;
-                const now = new Date();
-                el.textContent = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            };
-            tick();
-            setInterval(tick, 1000);
-        }
-
         // -------------------------------------------------------------
-        // 12. BOOTSTRAP AUTHENTICATION & URL QR AUTO-JOIN
+        // 12. BOOTSTRAP AUTHENTICATION & AUTO-MODE DETECTION
         // -------------------------------------------------------------
         async function bootstrapApp() {
             initFestiveCanvas();
-            startLiveClock();
             initYouTubeIframeApi();
 
-            // Pre-populate random room code for Host convenience
-            window.appActions.randomizeRoomCode();
+            // Pre-populate curated party songs into search boxes immediately
+            renderSearchResultsList('guest', CURATED_PARTY_PICKS, 'เพลงฮิตติดไมค์แนะนำ (กดต่อคิวได้ทันที)');
+            renderSearchResultsList('host', CURATED_PARTY_PICKS, 'เพลงฮิตติดไมค์แนะนำ (กดต่อคิวได้ทันที)');
+
+            // Auto-detect screen / QR mode: mobile phones or ?mode=guest open Search Shooter directly!
+            const params = new URLSearchParams(window.location.search);
+            const urlMode = params.get('mode');
+            const isMobileScreen = window.innerWidth < 900;
+            if (urlMode === 'guest' || (urlMode !== 'host' && isMobileScreen)) {
+                applyModeTabsUI('guest');
+            } else {
+                applyModeTabsUI('host');
+            }
 
             const syncDot = document.getElementById('syncDot');
             const syncText = document.getElementById('syncText');
@@ -2735,10 +2152,7 @@
 
                     onAuthStateChanged(auth, (user) => {
                         currentUser = user;
-                        if (user && footerUid) {
-                            // Display complete userId (not substring) for multi-user discoverability
-                            footerUid.textContent = user.uid;
-                        }
+                        if (user && footerUid) footerUid.textContent = user.uid;
                     });
 
                     currentUser = auth.currentUser;
@@ -2750,49 +2164,29 @@
             }
 
             if (isCloudMode && currentUser) {
-                syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                syncText.textContent = 'Real-time Cloud พร้อมใช้งาน';
-                footerUid.textContent = currentUser.uid;
+                if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                if (syncText) syncText.textContent = 'ซิงก์คิวสดออนไลน์';
+                if (footerUid) footerUid.textContent = currentUser.uid;
 
-                // Restore saved nickname & public URL preference from Firestore private profile
                 try {
                     const profSnap = await getDoc(getUserSessionDocRef());
                     if (profSnap.exists()) {
                         const p = profSnap.data();
-                        if (p.nickname) {
-                            state.nickname = p.nickname;
-                            document.getElementById('guestNicknameInput').value = p.nickname;
-                        }
-                        if (p.customPublicBaseUrl) {
-                            state.customPublicBaseUrl = p.customPublicBaseUrl;
-                        }
+                        if (p.nickname) state.nickname = p.nickname;
+                        if (p.customPublicBaseUrl) state.customPublicBaseUrl = p.customPublicBaseUrl;
                     }
                 } catch (_) {}
-
-                subscribeToActiveLobbyRooms();
             } else {
                 const localId = 'local-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now());
                 currentUser = { uid: localId };
-                syncDot.className = 'w-2 h-2 rounded-full bg-cyan-400';
-                syncText.textContent = 'โหมดจำลองในเครื่อง';
-                footerUid.textContent = localId;
+                if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-cyan-400';
+                if (syncText) syncText.textContent = 'โหมดพร้อมเล่นทันที';
+                if (footerUid) footerUid.textContent = localId;
             }
 
-            // Check if opened via Scanned QR Code URL (?room=XXXX&pin=YYYY)
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const qrRoom = params.get('room');
-                const qrPin = params.get('pin') || '';
-                if (qrRoom) {
-                    const cleanCode = qrRoom.trim().toUpperCase();
-                    document.getElementById('guestRoomCodeInput').value = cleanCode;
-                    if (qrPin) document.getElementById('guestPinInput').value = qrPin;
-
-                    const defaultNick = state.nickname || `สายไมค์ #${Math.floor(100 + Math.random() * 900)}`;
-                    document.getElementById('guestNicknameInput').value = defaultNick;
-                    await joinRoomAsGuest(cleanCode, defaultNick, qrPin);
-                }
-            } catch (_) {}
+            document.getElementById('headerNicknameBadge').textContent = state.nickname;
+            renderQrCodes();
+            await connectToGlobalStage();
         }
 
         window.addEventListener('load', bootstrapApp);
