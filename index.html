@@ -863,32 +863,31 @@
                                         class="px-2 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-[11px] font-semibold text-slate-300 transition" title="ขยาย QR ใหญ่">
                                         <i class="ph-bold ph-magnifying-glass-plus"></i>
                                     </button>
-                <!-- Currently Playing on TV Mini Banner + Mobile Vocal On/Off Remote Button -->
-                <div class="mt-2.5 px-3 py-2 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <i class="ph-fill ph-speaker-high text-pink-400 text-sm shrink-0"></i>
-                        <span class="text-[11px] text-slate-400 shrink-0">กำลังเล่น:</span>
-                        <span id="guestNowPlayingTitle" class="text-xs font-bold text-amber-200 truncate">รอเพลงแรกขึ้นเวที...</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <button type="button" onclick="window.appActions.requestToggleVocalFromGuest()" id="guestVocalToggleBtn"
-                        class="px-2.5 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 shrink-0 flex items-center gap-1 active:scale-95 transition">
-                        <i class="ph-fill ph-microphone"></i>
-                        <span>ปิด/เปิด เสียงร้อง</span>
-                    </button>
-                </div>
 
-                <!-- Optional Unlocked Mobile Admin Remote Panel -->
-                <div id="guestAdminRemoteBar" class="hidden mt-3 p-3 rounded-2xl bg-amber-400/10 border border-amber-400/30 space-y-2">
-                    <div class="flex items-center justify-between text-xs">
-                        <span class="font-extrabold text-amber-200">👑 รีโมทควบคุมจอทีวี</span>
-                        <button onclick="window.appActions.openRoomSettingsModal()" class="text-[11px] font-bold text-cyan-300 underline">ตั้งค่าห้อง</button>
-                    </div>
-                    <div class="grid grid-cols-5 gap-1.5">
-                        <button onclick="window.appActions.sendRemoteCommand('playPause')" class="py-2 rounded-xl bg-white/10 text-white text-[11px] font-bold">⏯ เล่น/พัก</button>
-                        <button onclick="window.appActions.sendRemoteCommand('toggleVocal')" class="py-2 rounded-xl bg-emerald-500/25 text-emerald-100 text-[11px] font-bold">🎤 เสียงร้อง</button>
-                        <button onclick="window.appActions.sendRemoteCommand('skip')" class="py-2 rounded-xl bg-pink-500/30 text-pink-100 text-[11px] font-bold">⏭ ข้าม</button>
-                        <button onclick="window.appActions.sendRemoteCommand('fireworks')" class="py-2 rounded-xl bg-amber-400/25 text-amber-100 text-[11px] font-bold">🎆 พลุ</button>
-                        <button onclick="window.appActions.sendRemoteCommand('countdown')" class="py-2 rounded-xl bg-cyan-500/25 text-cyan-100 text-[11px] font-bold">⏱ นับถอยหลัง</button>
+                    <!-- Host Live Interactive Queue Panel -->
+                    <div class="glass-panel rounded-3xl p-4 border border-white/15 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i class="ph-fill ph-queue text-pink-400 text-lg shrink-0"></i>
+                                <h3 class="text-sm font-extrabold text-white truncate">คิวเพลงถัดไป</h3>
+                                <span id="hostQueueCountBadge" class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 text-xs font-black">0</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" id="hostAcceptToggleMiniBtn" onclick="window.appActions.toggleRoomAcceptingQuick()"
+                                    class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 transition">
+                                    เปิดรับเพลง
+                                </button>
+                                <button type="button" onclick="window.appActions.confirmClearQueue()" title="ล้างคิวทั้งหมด"
+                                    class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-200 text-xs transition">
+                                    <i class="ph-bold ph-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="hostQueueListBox" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
                     </div>
                 </div>
             </div>
@@ -936,11 +935,18 @@
                     <span id="guestCurrentNicknameText" class="hidden">สายไมค์ปีใหม่</span>
                 </div>
 
-                <!-- Currently Playing on TV Mini Banner -->
-                <div class="mt-2.5 px-3 py-2 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-2">
-                    <i class="ph-fill ph-speaker-high text-pink-400 text-sm shrink-0"></i>
-                    <span class="text-[11px] text-slate-400 shrink-0">กำลังเล่น:</span>
-                    <span id="guestNowPlayingTitle" class="text-xs font-bold text-amber-200 truncate">รอเพลงแรกขึ้นเวที...</span>
+                <!-- Currently Playing on TV Mini Banner + Mobile Vocal On/Off Remote Button -->
+                <div class="mt-2.5 px-3 py-2 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="ph-fill ph-speaker-high text-pink-400 text-sm shrink-0"></i>
+                        <span class="text-[11px] text-slate-400 shrink-0">กำลังเล่น:</span>
+                        <span id="guestNowPlayingTitle" class="text-xs font-bold text-amber-200 truncate">รอเพลงแรกขึ้นเวที...</span>
+                    </div>
+                    <button type="button" onclick="window.appActions.requestToggleVocalFromGuest()" id="guestVocalToggleBtn"
+                        class="px-2.5 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 shrink-0 flex items-center gap-1 active:scale-95 transition">
+                        <i class="ph-fill ph-microphone"></i>
+                        <span>ปิด/เปิด เสียงร้อง</span>
+                    </button>
                 </div>
 
                 <!-- Optional Unlocked Mobile Admin Remote Panel -->
@@ -949,11 +955,12 @@
                         <span class="font-extrabold text-amber-200">👑 รีโมทควบคุมจอทีวี</span>
                         <button onclick="window.appActions.openRoomSettingsModal()" class="text-[11px] font-bold text-cyan-300 underline">ตั้งค่าห้อง</button>
                     </div>
-                    <div class="grid grid-cols-4 gap-1.5">
-                        <button onclick="window.appActions.sendRemoteCommand('playPause')" class="py-2 rounded-xl bg-white/10 text-white text-xs font-bold">⏯ เล่น/พัก</button>
-                        <button onclick="window.appActions.sendRemoteCommand('skip')" class="py-2 rounded-xl bg-pink-500/30 text-pink-100 text-xs font-bold">⏭ ข้าม</button>
-                        <button onclick="window.appActions.sendRemoteCommand('fireworks')" class="py-2 rounded-xl bg-amber-400/25 text-amber-100 text-xs font-bold">🎆 พลุ</button>
-                        <button onclick="window.appActions.sendRemoteCommand('countdown')" class="py-2 rounded-xl bg-cyan-500/25 text-cyan-100 text-xs font-bold">⏱ นับถอยหลัง</button>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button onclick="window.appActions.sendRemoteCommand('playPause')" class="py-2 rounded-xl bg-white/10 text-white text-[11px] font-bold">⏯ เล่น/พัก</button>
+                        <button onclick="window.appActions.sendRemoteCommand('toggleVocal')" class="py-2 rounded-xl bg-emerald-500/25 text-emerald-100 text-[11px] font-bold">🎤 เสียงร้อง</button>
+                        <button onclick="window.appActions.sendRemoteCommand('skip')" class="py-2 rounded-xl bg-pink-500/30 text-pink-100 text-[11px] font-bold">⏭ ข้าม</button>
+                        <button onclick="window.appActions.sendRemoteCommand('fireworks')" class="py-2 rounded-xl bg-amber-400/25 text-amber-100 text-[11px] font-bold">🎆 พลุ</button>
+                        <button onclick="window.appActions.sendRemoteCommand('countdown')" class="py-2 rounded-xl bg-cyan-500/25 text-cyan-100 text-[11px] font-bold">⏱ นับถอยหลัง</button>
                     </div>
                 </div>
             </div>
@@ -1495,6 +1502,453 @@
                     hostBtn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 flex items-center gap-1 transition';
                 }
             }
+        }
+
+        /* ========================================================================
+           3. IN-MEMORY ROOM STORE, MODALS, TOASTS & CLIPBOARD / QR HELPERS
+           ======================================================================== */
+        const memoryRoomsStore = {};
+
+        function createProvisionalRoomObject(roomKey, pinHint = '') {
+            const cleanPin = String(pinHint || roomKey || DEFAULT_ROOM_PIN).replace(/^rm_/i, '') || DEFAULT_ROOM_PIN;
+            const normKey = roomKey && String(roomKey).startsWith('rm_') ? roomKey : `rm_${cleanPin}`;
+            return {
+                roomKey: normKey,
+                pin: cleanPin,
+                roomName: `ปาร์ตี้ปีใหม่ #${cleanPin} 🎉`,
+                tagline: 'สแกน QR Code ขอเพลงคาราโอเกะได้เลย!',
+                adminPass: '2027',
+                maxSongsPerUser: 0,
+                acceptingRequests: true,
+                preventDuplicates: true,
+                isClosed: false,
+                currentSong: null,
+                queue: [],
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+            };
+        }
+
+        function showToast(message, type = 'info') {
+            const box = document.getElementById('toastContainer');
+            if (!box) return;
+            const colors = {
+                success: 'border-emerald-400/50 bg-slate-950/90 text-emerald-200',
+                warn: 'border-amber-400/50 bg-slate-950/90 text-amber-200',
+                error: 'border-rose-400/50 bg-slate-950/90 text-rose-200',
+                info: 'border-pink-400/40 bg-slate-950/90 text-slate-100'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-2xl text-xs sm:text-sm font-bold transition-all duration-300 ${colors[type] || colors.info}`;
+            el.textContent = message;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                setTimeout(() => el.remove(), 280);
+            }, 3400);
+        }
+
+        const ALL_MODAL_IDS = [
+            'hostAddSongModal',
+            'roomSettingsModal',
+            'stylePickerModal',
+            'publicUrlModal',
+            'qrZoomModal',
+            'nicknameModal',
+            'adminAuthModal',
+            'customConfirmModal',
+            'howToPlayModal'
+        ];
+
+        function closeAllModals() {
+            const backdrop = document.getElementById('modalBackdrop');
+            if (backdrop) {
+                backdrop.classList.add('hidden');
+                backdrop.classList.remove('flex');
+            }
+            ALL_MODAL_IDS.forEach(id => {
+                const m = document.getElementById(id);
+                if (m) {
+                    m.classList.add('hidden');
+                    m.classList.remove('flex');
+                }
+            });
+        }
+
+        function showModalById(modalId) {
+            closeAllModals();
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById(modalId);
+            if (!backdrop || !modal) return;
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+            modal.classList.remove('hidden');
+            if (modalId === 'hostAddSongModal') {
+                modal.classList.add('flex');
+            }
+        }
+
+        function openConfirmDialog(title, desc, onAccept) {
+            document.getElementById('confirmModalTitle').textContent = title || 'ยืนยันการทำรายการ';
+            document.getElementById('confirmModalDesc').textContent = desc || '';
+            const btn = document.getElementById('confirmModalAcceptBtn');
+            btn.onclick = async () => {
+                closeAllModals();
+                if (typeof onAccept === 'function') await onAccept();
+            };
+            showModalById('customConfirmModal');
+        }
+
+        function getEffectiveBaseUrl() {
+            if (state.publicBaseUrl) return state.publicBaseUrl.replace(/\/+$/, '');
+            try {
+                const loc = window.location;
+                if (loc.protocol === 'blob:' || loc.protocol === 'about:' || loc.protocol === 'data:') {
+                    return 'https://siri.party/sirimusic';
+                }
+                return `${loc.origin}${loc.pathname}`.replace(/\/+$/, '');
+            } catch (_) {
+                return 'https://siri.party/sirimusic';
+            }
+        }
+
+        function updatePublicUrlBadges() {
+            const base = getEffectiveBaseUrl();
+            const lobbyPrev = document.getElementById('lobbyPublicLinkPreview');
+            const footerSlug = document.getElementById('footerPublicSlugText');
+            if (lobbyPrev) lobbyPrev.textContent = base.endsWith('/sirimusic') ? base : `${base} (/sirimusic)`;
+            if (footerSlug) footerSlug.textContent = '/sirimusic';
+        }
+
+        function buildRoomInviteUrl(roomKey, pin) {
+            const base = getEffectiveBaseUrl();
+            const sep = base.includes('?') ? '&' : '?';
+            const cleanPin = encodeURIComponent(pin || String(roomKey || '').replace(/^rm_/i, ''));
+            const cleanKey = encodeURIComponent(roomKey || `rm_${cleanPin}`);
+            return `${base}${sep}room=${cleanKey}&pin=${cleanPin}#room=${cleanKey}&pin=${cleanPin}`;
+        }
+
+        function renderCrispQrSvg(containerId, urlText) {
+            const box = document.getElementById(containerId);
+            if (!box || typeof window.qrcode !== 'function') return;
+            try {
+                const qr = window.qrcode(0, 'M');
+                qr.addData(urlText);
+                qr.make();
+                box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+            } catch (e) {
+                box.innerHTML = `<div class="text-[10px] text-slate-800 font-bold p-2 text-center">PIN: ${escapeHtml(state.roomData?.pin || '2027')}</div>`;
+            }
+        }
+
+        function copyTextToClipboard(text, successMsg = 'คัดลอกลิงก์เรียบร้อยแล้ว!') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (_) {
+                showToast('คัดลอกไม่สำเร็จ กรุณาคัดลอกจากช่อง URL', 'warn');
+            }
+            ta.remove();
+        }
+
+        /* ========================================================================
+           4. SYNTHESIZED PARTY AUDIO SFX, FIREWORKS, COUNTDOWN & SCORE CEREMONY
+           ======================================================================== */
+        let sharedAudioCtx = null;
+        function getAudioCtx() {
+            if (!sharedAudioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) sharedAudioCtx = new AC();
+            }
+            if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume().catch(() => {});
+            }
+            return sharedAudioCtx;
+        }
+
+        function triggerSynthesizedSfx(type) {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            if (type === 'horn') {
+                [380, 475, 570].forEach((freq) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + 0.42);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                    osc.connect(gain).connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                });
+            } else if (type === 'clap') {
+                for (let i = 0; i < 6; i++) {
+                    const t = now + i * 0.065;
+                    const bufSize = ctx.sampleRate * 0.06;
+                    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+                    const data = buf.getChannelData(0);
+                    for (let j = 0; j < bufSize; j++) data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufSize * 0.3));
+                    const src = ctx.createBufferSource();
+                    src.buffer = buf;
+                    const gain = ctx.createGain();
+                    gain.gain.setValueAtTime(0.18, t);
+                    src.connect(gain).connect(ctx.destination);
+                    src.start(t);
+                }
+            } else if (type === 'drum') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(175, now);
+                osc.frequency.exponentialRampToValueAtTime(52, now + 0.22);
+                gain.gain.setValueAtTime(0.28, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                osc.connect(gain).connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.26);
+
+                const hi = ctx.createOscillator();
+                const hiG = ctx.createGain();
+                hi.type = 'sine';
+                hi.frequency.setValueAtTime(660, now + 0.25);
+                hiG.gain.setValueAtTime(0.12, now + 0.25);
+                hiG.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                hi.connect(hiG).connect(ctx.destination);
+                hi.start(now + 0.25);
+                hi.stop(now + 0.56);
+            }
+        }
+
+        const fwParticles = [];
+        function initFireworksAnimation() {
+            const canvas = document.getElementById('fireworksCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            resize();
+            window.addEventListener('resize', resize);
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = fwParticles.length - 1; i >= 0; i--) {
+                    const p = fwParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.05;
+                    p.alpha -= 0.014;
+                    if (p.alpha <= 0) {
+                        fwParticles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+        }
+
+        function launchCelebrationFireworks() {
+            const colors = ['#f472b6', '#22d3ee', '#fbbf24', '#a78bfa', '#34d399', '#fb7185'];
+            for (let b = 0; b < 5; b++) {
+                setTimeout(() => {
+                    const cx = window.innerWidth * (0.18 + Math.random() * 0.64);
+                    const cy = window.innerHeight * (0.16 + Math.random() * 0.42);
+                    for (let i = 0; i < 36; i++) {
+                        const angle = (Math.PI * 2 * i) / 36;
+                        const speed = 1.8 + Math.random() * 4.4;
+                        fwParticles.push({
+                            x: cx,
+                            y: cy,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            alpha: 1,
+                            size: 2 + Math.random() * 2.5,
+                            color: colors[Math.floor(Math.random() * colors.length)]
+                        });
+                    }
+                }, b * 240);
+            }
+        }
+
+        function spawnFloatingReactionOnScreen(emoji = '🎉', text = '', sender = '') {
+            const layer = document.getElementById('floatingReactionsLayer');
+            if (!layer) return;
+            const pill = document.createElement('div');
+            pill.className = 'floating-reaction-pill absolute bottom-10 px-4 py-2 rounded-full bg-slate-950/85 border border-pink-400/45 shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white';
+            pill.style.left = `${Math.floor(10 + Math.random() * 68)}%`;
+            pill.innerHTML = `<span class="text-lg sm:text-2xl">${escapeHtml(emoji)}</span><span>${escapeHtml(text || '')}</span>${sender ? `<span class="text-[10px] text-amber-300">• ${escapeHtml(sender)}</span>` : ''}`;
+            layer.appendChild(pill);
+            setTimeout(() => pill.remove(), 4300);
+        }
+
+        let activeCountdownInterval = null;
+        function runTenSecondCountdown() {
+            const overlay = document.getElementById('countdownOverlay');
+            const numEl = document.getElementById('countdownNumberText');
+            const subEl = document.getElementById('countdownSubText');
+            if (!overlay || !numEl) return;
+            if (activeCountdownInterval) clearInterval(activeCountdownInterval);
+
+            let sec = 10;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            numEl.textContent = String(sec);
+            if (subEl) subEl.textContent = 'เตรียมนับถอยหลังต้อนรับปีใหม่ไปด้วยกัน!';
+
+            activeCountdownInterval = setInterval(() => {
+                sec -= 1;
+                if (sec > 0) {
+                    numEl.textContent = String(sec);
+                    triggerSynthesizedSfx('drum');
+                } else {
+                    clearInterval(activeCountdownInterval);
+                    activeCountdownInterval = null;
+                    numEl.textContent = '🎉 HAPPY NEW YEAR!';
+                    if (subEl) subEl.textContent = 'สวัสดีปีใหม่ ขอให้มีความสุข ร้องเพลงให้สุดเหวี่ยงตลอดคืน! 🥂🎆';
+                    triggerSynthesizedSfx('horn');
+                    launchCelebrationFireworks();
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        overlay.classList.remove('flex');
+                    }, 3600);
+                }
+            }, 1000);
+        }
+
+        function showVocalScoreCeremony(singerName, songTitle, onDone) {
+            const overlay = document.getElementById('scoreCeremonyOverlay');
+            if (!overlay) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            const ranks = [
+                '🌟 เทพเจ้าไมค์ทองคำ ลูกคอ 18 ชั้น!',
+                '🔥 ตัวตึงหน้าเวที ค่ายเพลงต้องรีบเซ็นสัญญา!',
+                '🥂 เสียงสวรรค์สะกดทั้งปาร์ตี้ เอาไปเลย 10 กะโหลก!',
+                '💃 เอนเตอร์เทนเนอร์แห่งปี ร้องปังเต้นสับ!',
+                '🎤 นักร้องเสียงเพชร อินเนอร์ทะลุจอทีวี!'
+            ];
+            const finalScore = Math.floor(88 + Math.random() * 13);
+            document.getElementById('scoreSingerNameText').textContent = `🎤 นักร้อง: ${singerName || 'สายไมค์ปีใหม่'}`;
+            document.getElementById('scoreSongTitleText').textContent = songTitle || 'โชว์พลังเสียงสดหน้าเวที';
+            document.getElementById('scoreBigNumberText').textContent = String(finalScore);
+            document.getElementById('scoreRankBadgeText').textContent = ranks[Math.floor(Math.random() * ranks.length)];
+
+            overlay._onDone = onDone || null;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            triggerSynthesizedSfx('horn');
+            launchCelebrationFireworks();
+
+            if (state.scoreCeremonyTimer) clearTimeout(state.scoreCeremonyTimer);
+            state.scoreCeremonyTimer = setTimeout(() => {
+                window.appActions.closeScoreCeremony();
+            }, 5200);
+        }
+
+        /* ========================================================================
+           5. IMMERSIVE AUTO-HIDE HUD & YOUTUBE LINK / SEARCH HELPERS
+           ======================================================================== */
+        function scheduleStageHudAutoHide(delayMs = 3600) {
+            if (state.hudAutoHideTimer) clearTimeout(state.hudAutoHideTimer);
+            if (state.currentView !== 'host') return;
+            document.body.classList.add('host-immersive');
+            state.hudAutoHideTimer = setTimeout(() => {
+                if (state.currentView === 'host') {
+                    document.body.classList.add('host-immersive', 'hud-hidden');
+                    const pill = document.getElementById('floatingHudRevealPill');
+                    if (pill) {
+                        pill.classList.remove('hidden');
+                        pill.classList.add('flex');
+                    }
+                }
+            }, delayMs);
+        }
+
+        function wakeUpStageHudInternal(keepLonger = false) {
+            if (state.currentView !== 'host') return;
+            document.body.classList.add('host-immersive');
+            document.body.classList.remove('hud-hidden');
+            const pill = document.getElementById('floatingHudRevealPill');
+            if (pill) {
+                pill.classList.add('hidden');
+                pill.classList.remove('flex');
+            }
+            scheduleStageHudAutoHide(keepLonger ? 7500 : 4000);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            if (state.currentView === 'host' && e.clientY <= 68) {
+                wakeUpStageHudInternal(false);
+            }
+        });
+
+        async function fetchWithTimeout(url, timeoutMs = 5500) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: ctrl.signal });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function extractYouTubeVideoId(rawInput) {
+            const str = String(rawInput || '').trim();
+            if (!str) return null;
+            if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/i,
+                /[?&]v=([a-zA-Z0-9_-]{11})/i
+            ];
+            for (const reg of patterns) {
+                const m = str.match(reg);
+                if (m && m[1]) return m[1];
+            }
+            return null;
+        }
+
+        async function fetchYouTubeMetadataOEmbed(videoId) {
+            const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+            try {
+                const res = await fetchWithTimeout(`https://noembed.com/embed?url=${encodeURIComponent(watchUrl)}`, 4500);
+                const data = await res.json();
+                if (data && data.title) {
+                    return {
+                        videoId,
+                        title: data.title,
+                        author: data.author_name || 'YouTube',
+                        duration: 'KARAOKE'
+                    };
+                }
+            } catch (_) {}
+            return {
+                videoId,
+                title: `เพลงคาราโอเกะ YouTube (${videoId})`,
+                author: 'YouTube Karaoke',
+                duration: 'KARAOKE'
+            };
         }
 
         function parseYtInitialDataFromHtml(html) {
