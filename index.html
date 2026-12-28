@@ -389,8 +389,8 @@
                                         </div>
                                     </div>
                                     <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-                                        <input id="createRoomSeedSongsCheckbox" type="checkbox" checked class="rounded accent-pink-500 w-4 h-4">
-                                        <span>ใส่เพลงเปิดเวทีปาร์ตี้ให้เลย 1 เพลง</span>
+                                        <input id="createRoomSeedSongsCheckbox" type="checkbox" class="rounded accent-pink-500 w-4 h-4">
+                                        <span>สุ่มเพลงคาราโอเกะเปิดเวทีให้ทันที 1 เพลง</span>
                                     </label>
                                 </div>
                             </details>
@@ -779,10 +779,11 @@
 
                 <!-- Quick 1-Tap Mood Filters + Open YouTube App Button -->
                 <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2">
-                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'popular')" class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-extrabold whitespace-nowrap">🔥 ฮิตปีใหม่</button>
-                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'รถแห่โจ๊ะๆ')" class="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 text-xs font-semibold whitespace-nowrap">💃 รถแห่สายโจ๊ะ</button>
-                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'ยุค90')" class="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 text-xs font-semibold whitespace-nowrap">🎸 ยุค 90</button>
-                    <button type="button" onclick="window.appActions.quickCategorySearch('guest', 'tpop')" class="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 text-xs font-semibold whitespace-nowrap">✨ T-POP</button>
+                    <button type="button" onclick="window.appActions.quickKeywordSearch('guest', 'ทรงอย่างแบด คาราโอเกะ')" class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-extrabold whitespace-nowrap">🔥 ทรงอย่างแบด</button>
+                    <button type="button" onclick="window.appActions.quickKeywordSearch('guest', 'ขอใจเธอแลกเบอร์โทร คาราโอเกะ')" class="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 text-xs font-semibold whitespace-nowrap">💃 ขอใจเธอแลกเบอร์โทร</button>
+                    <button type="button" onclick="window.appActions.quickKeywordSearch('guest', 'เมร่อน คาราโอเกะ')" class="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 text-xs font-semibold whitespace-nowrap">🪩 เมร่อน</button>
+                    <button type="button" onclick="window.appActions.quickKeywordSearch('guest', 'เลือดกรุ๊ปบี คาราโอเกะ')" class="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 text-xs font-semibold whitespace-nowrap">✨ เลือดกรุ๊ปบี</button>
+                    <button type="button" onclick="window.appActions.quickKeywordSearch('guest', 'เพลงฮิตยุค 90 คาราโอเกะ')" class="px-3 py-1.5 rounded-full bg-white/10 text-slate-100 text-xs font-semibold whitespace-nowrap">🎸 ยุค 90</button>
                     <button type="button" onclick="window.appActions.openExternalYouTubeSearch('guest')" class="px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/35 text-rose-200 text-xs font-extrabold whitespace-nowrap flex items-center gap-1">
                         <i class="ph-fill ph-youtube-logo text-rose-400"></i> เปิดแอป YouTube
                     </button>
@@ -893,11 +894,11 @@
             </div>
 
             <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2">
-                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'popular')" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold whitespace-nowrap">🔥 ฮิตปาร์ตี้ปีใหม่</button>
-                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'รถแห่โจ๊ะๆ')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">💃 สายโจ๊ะรถแห่</button>
-                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'ยุค90')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">🎸 ยุค 90-2000</button>
-                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'tpop')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">✨ T-POP ฮิต</button>
-                <button type="button" onclick="window.appActions.quickCategorySearch('host', 'inter')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">🥂 สากลปาร์ตี้</button>
+                <button type="button" onclick="window.appActions.quickKeywordSearch('host', 'เพลงปาร์ตี้ปีใหม่สนุกๆ คาราโอเกะ')" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold whitespace-nowrap">🔥 ฮิตปาร์ตี้ปีใหม่</button>
+                <button type="button" onclick="window.appActions.quickKeywordSearch('host', 'ลูกทุ่งรถแห่สายโจ๊ะ คาราโอเกะ')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">💃 สายโจ๊ะรถแห่</button>
+                <button type="button" onclick="window.appActions.quickKeywordSearch('host', 'เพลงฮิตยุค 90 คาราโอเกะ')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">🎸 ยุค 90-2000</button>
+                <button type="button" onclick="window.appActions.quickKeywordSearch('host', 'เพลง T-POP ฮิต คาราโอเกะ')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">✨ T-POP ฮิต</button>
+                <button type="button" onclick="window.appActions.quickKeywordSearch('host', 'Karaoke Party Sing Along Hits')" class="px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs whitespace-nowrap">🥂 สากลปาร์ตี้</button>
             </div>
 
             <div id="hostSearchResultsBox" class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[250px]"></div>
@@ -1157,23 +1158,34 @@
          ========================================================================== -->
     <script src="https://www.youtube.com/iframe_api"></script>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+    <script>
         /* ========================================================================
-           1. CURATED NEW YEAR PARTY KARAOKE CATALOG (Instant Zero-Latency Picks)
+           1. SAFE HTML ESCAPER & VERIFIED STARTER CATALOG
            ======================================================================== */
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Verified embeddable fallback tracks + live search suggestions
         const CURATED_PARTY_SONGS = [
-            { videoId: 'c91b6_6B6yU', category: 'popular', title: 'ทรงอย่างแบด (Bad Boy) - Paper Planes [คาราโอเกะ]', author: 'Thai Rock Karaoke', duration: '3:32' },
-            { videoId: 'Q6bd9x8Q2g8', category: 'รถแห่โจ๊ะๆ', title: 'ขอใจเธอแลกเบอร์โทร - หญิงลี ศรีจุมพล [คาราโอเกะ]', author: 'Party Lukthung Hit', duration: '4:35' },
-            { videoId: '6ZfuNTqbHE8', category: 'tpop', title: 'คุกกี้เสี่ยงทาย Koisuru Fortune Cookie [Karaoke]', author: 'T-POP Party Hit', duration: '4:40' },
-            { videoId: '9bZkp7q19f0', category: 'inter', title: 'GANGNAM STYLE - PSY [New Year Dance Party]', author: 'officialpsy', duration: '4:12' },
-            { videoId: 'fJ9rUzIMcZQ', category: 'inter', title: 'Bohemian Rhapsody - Queen [Sing-Along Lyrics]', author: 'Queen Official', duration: '5:59' },
-            { videoId: 'kJQP7kiw5Fk', category: 'รถแห่โจ๊ะๆ', title: 'จังหวะปาร์ตี้สายแดนซ์ สนุกสุดเหวี่ยงต้อนรับปีใหม่', author: 'Party Groove Mix', duration: '4:41' },
-            { videoId: '4xDzrJKXOOY', category: 'ยุค90', title: 'Synthwave Retro 80s/90s New Year Party Mix 🎆', author: 'Retro Party Stage', duration: 'LIVE' },
-            { videoId: 'jfKfPfyJRdk', category: 'popular', title: 'ดนตรีคลอปาร์ตี้ปีใหม่ Chill Beats ระหว่างรอเพื่อนจับไมค์', author: 'Lofi Party Radio', duration: 'LIVE' }
+            { videoId: '9bZkp7q19f0', category: 'popular', title: 'PSY - GANGNAM STYLE (เพลงแดนซ์ปาร์ตี้ปีใหม่สุดมันส์)', author: 'officialpsy', duration: '4:12' },
+            { videoId: 'fJ9rUzIMcZQ', category: 'inter', title: 'Queen - Bohemian Rhapsody [Sing-Along Party]', author: 'Queen Official', duration: '5:59' },
+            { videoId: 'jfKfPfyJRdk', category: 'popular', title: 'ดนตรีคลอปาร์ตี้ปีใหม่ Lofi Chill Beats (เปิดคลอระหว่างรอคิว)', author: 'Lofi Girl', duration: 'LIVE' },
+            { videoId: '4xDzrJKXOOY', category: 'ยุค90', title: 'Synthwave Retro New Year Countdown Party Mix 🎆', author: 'Synthwave Radio', duration: 'LIVE' }
+        ];
+
+        const QUICK_THAI_KARAOKE_KEYWORDS = [
+            { label: '🎤 ทรงอย่างแบด - Paper Planes (คาราโอเกะ)', query: 'ทรงอย่างแบด คาราโอเกะ' },
+            { label: '💃 ขอใจเธอแลกเบอร์โทร - หญิงลี (คาราโอเกะ)', query: 'ขอใจเธอแลกเบอร์โทร คาราโอเกะ' },
+            { label: '🪩 เมร่อน - เอ๊ะ จิรากร / จ๊ะ นงผณี (คาราโอเกะ)', query: 'เมร่อน คาราโอเกะ' },
+            { label: '✨ เลือดกรุ๊ปบี - Chrrissa (คาราโอเกะ)', query: 'เลือดกรุ๊ปบี คาราโอเกะ' },
+            { label: '🎸 ซมซาน - LOSO (คาราโอเกะ)', query: 'ซมซาน โลโซ คาราโอเกะ' },
+            { label: '🥂 แฟนใหม่หน้าคุ้น - MAIYARAP (คาราโอเกะ)', query: 'แฟนใหม่หน้าคุ้น คาราโอเกะ' }
         ];
 
         const FUN_DEFAULT_NICKNAMES = [
@@ -1186,15 +1198,19 @@
         const DEFAULT_ROOM_PIN = '2027';
         const DEFAULT_ROOM_KEY = 'rm_2027';
 
+        // Optional Firebase SDK handles loaded dynamically so UI never blocks
+        let fbOps = null;
+
         const state = {
             appId: typeof __app_id !== 'undefined' ? __app_id : 'sirimusic-newyear-karaoke',
             db: null,
             auth: null,
             user: null,
             isCloudReady: false,
-            authReadyPromise: null,
+            authReadyPromise: Promise.resolve(),
 
-            // MQTT WebSocket Cross-Device Fallback (when hosted outside cloud config)
+            // Triple-Layer Sync: Firestore Cloud + BroadcastChannel (Same Browser Tabs) + MQTT WSS (Cross-Device 4G/Wi-Fi)
+            bcChannel: typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('sirimusic_realtime_bus') : null,
             mqttClient: null,
             mqttConnected: false,
             mqttSubscribedRoom: null,
@@ -1211,7 +1227,7 @@
             isAdminUnlocked: false,
 
             // YouTube Player State
-            ytApiReady: false,
+            ytApiReady: Boolean(window.YT && window.YT.Player),
             ytPlayer: null,
             loadedVideoId: null,
             loadedSongUid: null,
@@ -1221,17 +1237,16 @@
             roomUnsubscribe: null,
             lobbyUnsubscribe: null,
             processedReactionIds: new Set(),
-            processedMqttActionIds: new Set(),
+            processedActionIds: new Set(),
             lastProcessedCmdId: null,
             fireworksBurstCount: 0
         };
 
-        // Fallback In-Memory Room Store
         const memoryRoomsStore = {};
 
         function createProvisionalRoomObject(roomKey, pinHint = '') {
             const cleanPin = String(pinHint || roomKey || DEFAULT_ROOM_PIN).replace(/^rm_/i, '') || DEFAULT_ROOM_PIN;
-            const normKey = roomKey && roomKey.startsWith('rm_') ? roomKey : `rm_${cleanPin}`;
+            const normKey = roomKey && String(roomKey).startsWith('rm_') ? roomKey : `rm_${cleanPin}`;
             return {
                 roomKey: normKey,
                 pin: cleanPin,
@@ -1249,6 +1264,9 @@
             };
         }
 
+        /* ========================================================================
+           3. UI HELPERS: TOASTS, MODALS & CLIPBOARD (NO alert() OR confirm())
+           ======================================================================== */
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
             if (!container) return;
@@ -1334,7 +1352,7 @@
             if (state.publicBaseUrl && state.publicBaseUrl.trim()) {
                 return state.publicBaseUrl.trim().split('?')[0].split('#')[0];
             }
-            const rawHref = window.location.href;
+            const rawHref = window.location.href || '';
             if (rawHref.startsWith('about:') || rawHref.startsWith('data:') || rawHref.startsWith('blob:')) {
                 if (document.referrer && document.referrer.startsWith('http')) {
                     return document.referrer.split('?')[0].split('#')[0];
@@ -1348,14 +1366,7 @@
             const cleanPin = String(pin || roomKey || DEFAULT_ROOM_PIN).replace(/^rm_/i, '');
             const normKey = roomKey || `rm_${cleanPin}`;
             const sep = base.includes('?') ? '&' : '?';
-            // Include room key in BOTH query string AND hash so no web proxy/host can strip it!
             return `${base}${sep}room=${encodeURIComponent(normKey)}&pin=${encodeURIComponent(cleanPin)}&mode=guest#room=${encodeURIComponent(normKey)}&pin=${encodeURIComponent(cleanPin)}&mode=guest`;
-        }
-
-        function buildRoomInviteUrl(roomKey, pin) {
-            const base = getEffectiveBaseUrl();
-            const sep = base.includes('?') ? '&' : '?';
-            return `${base}${sep}room=${encodeURIComponent(roomKey)}&pin=${encodeURIComponent(pin || '')}&mode=guest`;
         }
 
         function updatePublicUrlBadges() {
@@ -1382,7 +1393,6 @@
             } catch (err) {
                 console.warn('Inline QR fallback triggered:', err);
             }
-            // Fallback image QR if library unavailable
             const encoded = encodeURIComponent(targetUrl);
             box.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encoded}" alt="QR Code" class="w-full h-full object-contain rounded-xl" onerror="this.outerHTML='<div class=\\'text-slate-900 text-xs font-bold p-2\\'>สแกนผ่านลิงก์</div>'">`;
         }
@@ -1409,7 +1419,6 @@
                 const now = ctx.currentTime;
 
                 if (type === 'horn') {
-                    // Festive Dual-Tone Party Air Horn
                     [392, 493.88, 587.33].forEach((freq) => {
                         const osc = ctx.createOscillator();
                         const gain = ctx.createGain();
@@ -1424,7 +1433,6 @@
                         osc.stop(now + 0.6);
                     });
                 } else if (type === 'clap') {
-                    // Burst Crowd Applause Claps
                     for (let i = 0; i < 5; i++) {
                         const offset = i * 0.065;
                         const bufferSize = ctx.sampleRate * 0.08;
@@ -1444,7 +1452,6 @@
                         noise.start(now + offset);
                     }
                 } else if (type === 'drum') {
-                    // Ba-Dum-Tss Comedy Rimshot
                     const playTom = (startOffset, fStart, fEnd) => {
                         const osc = ctx.createOscillator();
                         const gain = ctx.createGain();
@@ -1459,7 +1466,6 @@
                     };
                     playTom(0, 190, 95);
                     playTom(0.14, 240, 110);
-                    // Cymbal splash
                     const bufSize = ctx.sampleRate * 0.35;
                     const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
                     const ch = buf.getChannelData(0);
@@ -1525,7 +1531,7 @@
                     const p = particles[i];
                     p.x += p.vx;
                     p.y += p.vy;
-                    p.vy += 0.055; // gentle gravity
+                    p.vy += 0.055;
                     p.alpha -= 0.016;
                     if (p.alpha <= 0) {
                         particles.splice(i, 1);
@@ -1603,19 +1609,21 @@
         function extractYouTubeVideoId(input) {
             const raw = (input || '').trim();
             if (!raw) return null;
-            // Direct 11-char ID only if it looks like a URL or explicit ID
             const patterns = [
                 /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/,
-                /[?&]v=([a-zA-Z0-9_-]{11})/
+                /[?&]v=([a-zA-Z0-9_-]{11})/,
+                /^([a-zA-Z0-9_-]{11})$/
             ];
-            for (const regex of patterns) {
-                const match = raw.match(regex);
+            // Only match bare 11-char ID if it has no spaces and looks like an ID
+            for (let i = 0; i < patterns.length; i++) {
+                if (i === 2 && (!/[-_0-9A-Z]/.test(raw) || /[\u0E00-\u0E7F\s]/.test(raw))) continue;
+                const match = raw.match(patterns[i]);
                 if (match && match[1]) return match[1];
             }
             return null;
         }
 
-        async function fetchWithTimeout(url, timeoutMs = 5000) {
+        async function fetchWithTimeout(url, timeoutMs = 5500) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
@@ -1629,7 +1637,6 @@
             }
         }
 
-        // Fetch real song metadata for any pasted YouTube URL without API key using oEmbed
         async function fetchYouTubeMetadataOEmbed(videoId) {
             const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
             try {
@@ -1704,12 +1711,11 @@
             }
         }
 
-        // Keyless Multi-Proxy YouTube Search (No YouTube Data API v3 Key Required!)
         async function searchYouTubeKeyless(queryText) {
             const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(queryText)}`;
 
             const viaAllOriginsJson = async () => {
-                const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(ytSearchUrl)}`, 5500);
+                const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(ytSearchUrl)}`, 6000);
                 const json = await res.json();
                 const list = parseYtInitialDataFromHtml(json?.contents || '');
                 if (!list.length) throw new Error('Empty AllOrigins');
@@ -1717,7 +1723,7 @@
             };
 
             const viaAllOriginsRaw = async () => {
-                const res = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(ytSearchUrl)}`, 5500);
+                const res = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(ytSearchUrl)}`, 6000);
                 const html = await res.text();
                 const list = parseYtInitialDataFromHtml(html);
                 if (!list.length) throw new Error('Empty AllOrigins Raw');
@@ -1725,15 +1731,23 @@
             };
 
             const viaCodeTabs = async () => {
-                const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ytSearchUrl)}`, 5500);
+                const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ytSearchUrl)}`, 6000);
                 const html = await res.text();
                 const list = parseYtInitialDataFromHtml(html);
                 if (!list.length) throw new Error('Empty CodeTabs');
                 return list;
             };
 
+            const viaCorsProxyIo = async () => {
+                const res = await fetchWithTimeout(`https://corsproxy.io/?${encodeURIComponent(ytSearchUrl)}`, 6000);
+                const html = await res.text();
+                const list = parseYtInitialDataFromHtml(html);
+                if (!list.length) throw new Error('Empty CorsProxy');
+                return list;
+            };
+
             const viaPiped = async (baseUrl) => {
-                const res = await fetchWithTimeout(`${baseUrl}/search?q=${encodeURIComponent(queryText)}&filter=videos`, 5000);
+                const res = await fetchWithTimeout(`${baseUrl}/search?q=${encodeURIComponent(queryText)}&filter=videos`, 5500);
                 const json = await res.json();
                 const items = (json?.items || []).filter(i => i.url && i.url.includes('v=')).slice(0, 12).map(i => {
                     const vid = extractYouTubeVideoId('https://youtube.com' + i.url);
@@ -1750,7 +1764,7 @@
             };
 
             const viaInvidious = async (baseUrl) => {
-                const res = await fetchWithTimeout(`${baseUrl}/api/v1/search?q=${encodeURIComponent(queryText)}&type=video`, 5000);
+                const res = await fetchWithTimeout(`${baseUrl}/api/v1/search?q=${encodeURIComponent(queryText)}&type=video`, 5500);
                 const arr = await res.json();
                 const items = (Array.isArray(arr) ? arr : []).filter(i => i.videoId).slice(0, 12).map(i => {
                     const mins = i.lengthSeconds > 0 ? `${Math.floor(i.lengthSeconds / 60)}:${String(i.lengthSeconds % 60).padStart(2, '0')}` : 'KARAOKE';
@@ -1770,19 +1784,62 @@
                     viaAllOriginsJson(),
                     viaAllOriginsRaw(),
                     viaCodeTabs(),
+                    viaCorsProxyIo(),
                     viaPiped('https://pipedapi.kavin.rocks'),
                     viaPiped('https://api.piped.private.coffee'),
                     viaInvidious('https://inv.nadeko.net'),
-                    viaInvidious('https://yewtu.be')
+                    viaInvidious('https://invidious.nerdvpn.de')
                 ]);
             } catch (err) {
-                // Smart fallback filter from curated catalog + helpful YouTube direct link tip
-                const lower = queryText.toLowerCase();
-                const filtered = CURATED_PARTY_SONGS.filter(s =>
-                    s.title.toLowerCase().includes(lower) || s.author.toLowerCase().includes(lower)
-                );
-                return filtered.length > 0 ? filtered : CURATED_PARTY_SONGS;
+                return null;
             }
+        }
+
+        function renderStarterSuggestionsBox(mode) {
+            const container = document.getElementById(mode === 'host' ? 'hostSearchResultsBox' : 'guestSearchResultsBox');
+            if (!container) return;
+
+            const quickChipsHtml = `
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="text-xs font-extrabold text-amber-200">⚡ แตะชื่อเพลงฮิตเพื่อค้นหาคาราโอเกะจาก YouTube ทันที:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${QUICK_THAI_KARAOKE_KEYWORDS.map(item => `
+                            <button type="button" onclick="window.appActions.quickKeywordSearch('${mode}', '${escapeHtml(item.query)}')"
+                                class="px-3 py-2 rounded-xl bg-slate-950/75 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/40 text-left text-xs font-bold text-slate-100 flex items-center justify-between gap-2 transition">
+                                <span class="truncate">${escapeHtml(item.label)}</span>
+                                <i class="ph-bold ph-magnifying-glass text-pink-300 shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            const sampleCardsHtml = CURATED_PARTY_SONGS.map(song => {
+                const thumb = `https://i.ytimg.com/vi/${encodeURIComponent(song.videoId)}/mqdefault.jpg`;
+                const safePayload = encodeURIComponent(JSON.stringify(song));
+                return `
+                    <div class="p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-3 transition">
+                        <img src="${thumb}" alt="thumb"
+                            onerror="this.src='https://placehold.co/160x90/1e293b/f472b6?text=Karaoke'"
+                            class="w-20 sm:w-24 aspect-video rounded-xl object-cover shrink-0 bg-slate-900">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">${escapeHtml(song.title)}</div>
+                            <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
+                                <span class="truncate">${escapeHtml(song.author || 'YouTube')}</span>
+                                <span>•</span>
+                                <span class="font-mono text-amber-300">${escapeHtml(song.duration || 'PARTY')}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="window.appActions.enqueueEncodedSong('${safePayload}')"
+                            class="px-3.5 py-2.5 rounded-xl brand-gradient-btn text-white font-black text-xs shrink-0 flex items-center gap-1 shadow-md active:scale-95">
+                            <i class="ph-bold ph-plus-circle text-sm"></i>
+                            <span>เพิ่มเพลง</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = quickChipsHtml + `<div class="text-[11px] font-bold text-slate-400 px-1 pt-2">🎶 เพลงและดนตรีปาร์ตี้พร้อมเปิดทดสอบเวทีทันที:</div>` + sampleCardsHtml;
         }
 
         function renderSearchResultsList(mode, songs, headingLabel = '') {
@@ -1790,12 +1847,21 @@
             if (!container) return;
 
             if (!songs || songs.length === 0) {
-                container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">ไม่พบรายการเพลง ลองค้นหาด้วยคำอื่น หรือวางลิงก์จากแอป YouTube ได้เลยครับ</div>`;
+                container.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-white/5 border border-white/10 text-center space-y-3">
+                        <p class="text-xs sm:text-sm font-bold text-amber-200">เครือข่ายของคุณบล็อกการค้นหาตรงชั่วคราว — กดปุ่มด้านล่างเพื่อเปิดแอป YouTube แล้วคัดลอกลิงก์มาวางได้เลยครับ!</p>
+                        <button type="button" onclick="window.appActions.openExternalYouTubeSearch('${mode}')"
+                            class="px-4 py-2.5 rounded-xl bg-rose-500/25 border border-rose-400/40 text-rose-100 font-extrabold text-xs inline-flex items-center gap-1.5">
+                            <i class="ph-fill ph-youtube-logo text-base text-rose-400"></i>
+                            <span>เปิดค้นหาเพลงนี้ในแอป YouTube</span>
+                        </button>
+                    </div>
+                `;
                 return;
             }
 
             const headerHtml = headingLabel
-                ? `<div class="text-[11px] font-bold text-slate-400 px-1 pb-1">${escapeHtml(headingLabel)}</div>`
+                ? `<div class="text-[11px] font-bold text-emerald-300 px-1 pb-1">✅ ${escapeHtml(headingLabel)} (แตะ + เพิ่มเพลง เข้าคิวได้เลย)</div>`
                 : '';
 
             container.innerHTML = headerHtml + songs.map(song => {
@@ -1835,7 +1901,8 @@
         };
 
         function ensureHostYouTubePlayer(initialVideoId) {
-            if (!state.ytApiReady || typeof window.YT === 'undefined' || !window.YT.Player) return;
+            if (typeof window.YT === 'undefined' || !window.YT.Player) return;
+            state.ytApiReady = true;
             if (state.ytPlayer) return;
 
             state.ytPlayer = new window.YT.Player('ytPlayerMount', {
@@ -1863,12 +1930,10 @@
                                 banner.classList.remove('flex');
                             }
                         } else if (e.data === window.YT.PlayerState.ENDED) {
-                            // Automatically advance to the next song in the queue!
                             advanceQueueToNextSong();
                         }
                     },
-                    onError: (e) => {
-                        // Video owner disabled embedding (101 / 150) -> auto-skip gracefully!
+                    onError: () => {
                         showToast('คลิปนี้เจ้าของช่องปิดการเล่นฝังเว็บ ระบบข้ามไปคิวถัดไปให้อัตโนมัติครับ', 'warn');
                         setTimeout(() => advanceQueueToNextSong(), 1200);
                     }
@@ -1896,7 +1961,6 @@
             const queue = Array.isArray(state.roomData.queue) ? state.roomData.queue : [];
             const idleOverlay = document.getElementById('hostIdleOverlay');
 
-            // If nothing is playing right now, but there is a song waiting in queue -> auto-pop and start!
             if (!current && queue.length > 0) {
                 advanceQueueToNextSong();
                 return;
@@ -1932,34 +1996,55 @@
         }
 
         /* ========================================================================
-           9. REAL-TIME ROOM STORAGE & SYNC (FIRESTORE + MQTT WSS RELAY FALLBACK)
+           9. TRIPLE-LAYER REAL-TIME SYNC: FIRESTORE + BROADCASTCHANNEL + MQTT WSS
            ======================================================================== */
         function getRoomsCollectionRef() {
-            return collection(state.db, 'artifacts', state.appId, 'public', 'data', 'sirimusic_rooms');
+            return fbOps.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'sirimusic_rooms');
         }
 
         function getRoomDocRef(roomKey) {
-            return doc(state.db, 'artifacts', state.appId, 'public', 'data', 'sirimusic_rooms', roomKey);
+            return fbOps.doc(state.db, 'artifacts', state.appId, 'public', 'data', 'sirimusic_rooms', roomKey);
         }
 
         function getMqttStateTopic(roomKey) {
-            return `sirimusic/v2/${state.appId}/state/${roomKey}`;
+            return `sirimusic/v3/${state.appId}/state/${roomKey}`;
         }
 
         function getMqttActionTopic(roomKey) {
-            return `sirimusic/v2/${state.appId}/action/${roomKey}`;
+            return `sirimusic/v3/${state.appId}/action/${roomKey}`;
         }
 
         function getMqttDirectoryTopic() {
-            return `sirimusic/v2/${state.appId}/directory/+`;
+            return `sirimusic/v3/${state.appId}/directory/+`;
         }
 
         function getMqttDirectoryRoomTopic(roomKey) {
-            return `sirimusic/v2/${state.appId}/directory/${roomKey}`;
+            return `sirimusic/v3/${state.appId}/directory/${roomKey}`;
+        }
+
+        // Instant Same-Browser Multi-Tab Sync via BroadcastChannel
+        if (state.bcChannel) {
+            state.bcChannel.onmessage = (ev) => {
+                const msg = ev.data;
+                if (!msg) return;
+                if (msg.type === 'ROOM_UPDATE' && msg.room) {
+                    memoryRoomsStore[msg.room.roomKey] = msg.room;
+                    const list = Object.values(memoryRoomsStore).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                    state.allRoomsList = list;
+                    renderLobbyRoomsDirectory(list);
+                    if (state.activeRoomKey === msg.room.roomKey) {
+                        handleRoomSnapshotUpdate(msg.room);
+                    }
+                } else if (msg.type === 'WHO_IS_LIVE') {
+                    Object.values(memoryRoomsStore).forEach(rm => {
+                        state.bcChannel.postMessage({ type: 'ROOM_UPDATE', room: rm });
+                    });
+                }
+            };
         }
 
         function initMqttRelayFallback() {
-            if (state.isCloudReady || typeof window.mqtt === 'undefined' || state.mqttClient) return;
+            if (typeof window.mqtt === 'undefined' || state.mqttClient) return;
             try {
                 const client = window.mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
                     clientId: 'siri_' + Math.random().toString(36).substring(2, 10),
@@ -2000,15 +2085,16 @@
 
                         if (state.activeRoomKey && topic === getMqttStateTopic(state.activeRoomKey)) {
                             memoryRoomsStore[state.activeRoomKey] = payload;
-                            handleRoomSnapshotUpdate(payload);
+                            if (!state.isCloudReady) {
+                                handleRoomSnapshotUpdate(payload);
+                            }
                             return;
                         }
 
-                        // Host processes incoming guest song requests over MQTT seamlessly
                         if (state.currentView === 'host' && state.activeRoomKey && topic === getMqttActionTopic(state.activeRoomKey)) {
-                            if (payload.actionId && !state.processedMqttActionIds.has(payload.actionId)) {
-                                state.processedMqttActionIds.add(payload.actionId);
-                                if (payload.actionType === 'enqueue' && payload.entry) {
+                            if (payload.actionId && !state.processedActionIds.has(payload.actionId)) {
+                                state.processedActionIds.add(payload.actionId);
+                                if (payload.actionType === 'enqueue' && payload.entry && !state.isCloudReady) {
                                     const curRoom = state.roomData || createProvisionalRoomObject(state.activeRoomKey);
                                     const q = Array.isArray(curRoom.queue) ? [...curRoom.queue] : [];
                                     if (!curRoom.currentSong) {
@@ -2056,8 +2142,6 @@
         }
 
         async function writeRoomData(roomKey, payload, merge = true) {
-            if (state.authReadyPromise) await state.authReadyPromise;
-
             const existingBase = (state.activeRoomKey === roomKey && state.roomData)
                 ? state.roomData
                 : (memoryRoomsStore[roomKey] || createProvisionalRoomObject(roomKey));
@@ -2068,35 +2152,55 @@
 
             memoryRoomsStore[roomKey] = fullMerged;
 
-            if (state.isCloudReady && state.user) {
-                await setDoc(getRoomDocRef(roomKey), fullMerged, { merge: true });
-            } else {
-                publishMqttRoomState(roomKey, fullMerged);
-                if (state.activeRoomKey === roomKey) {
-                    handleRoomSnapshotUpdate(fullMerged);
+            // Always update UI immediately (Optimistic 0ms feedback!)
+            if (state.activeRoomKey === roomKey) {
+                handleRoomSnapshotUpdate(fullMerged);
+            }
+            const list = Object.values(memoryRoomsStore).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            state.allRoomsList = list;
+            renderLobbyRoomsDirectory(list);
+
+            // Broadcast across same-browser tabs
+            if (state.bcChannel) {
+                state.bcChannel.postMessage({ type: 'ROOM_UPDATE', room: fullMerged });
+            }
+
+            // Publish across MQTT WebSocket relay
+            publishMqttRoomState(roomKey, fullMerged);
+
+            // Persist to Cloud Firestore if available
+            await state.authReadyPromise;
+            if (state.isCloudReady && state.user && fbOps) {
+                try {
+                    await fbOps.setDoc(getRoomDocRef(roomKey), fullMerged, { merge: true });
+                } catch (e) {
+                    console.warn('Cloud write fallback to relay:', e);
                 }
-                const list = Object.values(memoryRoomsStore).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-                state.allRoomsList = list;
-                renderLobbyRoomsDirectory(list);
             }
         }
 
         async function subscribeLobbyRoomsDirectory() {
-            if (state.authReadyPromise) await state.authReadyPromise;
-            if (state.lobbyUnsubscribe) state.lobbyUnsubscribe();
-            if (!state.isCloudReady || !state.user) {
-                initMqttRelayFallback();
-                renderLobbyRoomsDirectory(Object.values(memoryRoomsStore));
-                return;
+            initMqttRelayFallback();
+            if (state.bcChannel) {
+                state.bcChannel.postMessage({ type: 'WHO_IS_LIVE' });
             }
-            // RULE 2: Simple collection() query without orderBy/where/limit; sort in JS memory!
-            state.lobbyUnsubscribe = onSnapshot(
+            renderLobbyRoomsDirectory(Object.values(memoryRoomsStore));
+
+            await state.authReadyPromise;
+            if (state.lobbyUnsubscribe) state.lobbyUnsubscribe();
+            if (!state.isCloudReady || !state.user || !fbOps) return;
+
+            // RULE 2: Simple collection() query without orderBy/where/limit
+            state.lobbyUnsubscribe = fbOps.onSnapshot(
                 getRoomsCollectionRef(),
                 (snap) => {
                     const rooms = [];
                     snap.forEach(d => {
                         const data = d.data();
-                        if (data && !data.isClosed) rooms.push(data);
+                        if (data && !data.isClosed) {
+                            memoryRoomsStore[data.roomKey] = data;
+                            rooms.push(data);
+                        }
                     });
                     rooms.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
                     state.allRoomsList = rooms;
@@ -2109,17 +2213,16 @@
         }
 
         async function subscribeToRoom(roomKey, pinHint = '') {
-            if (state.authReadyPromise) await state.authReadyPromise;
             if (state.roomUnsubscribe) {
                 state.roomUnsubscribe();
                 state.roomUnsubscribe = null;
             }
 
             const cleanPin = String(pinHint || roomKey || DEFAULT_ROOM_PIN).replace(/^rm_/i, '') || DEFAULT_ROOM_PIN;
-            const normKey = roomKey && roomKey.startsWith('rm_') ? roomKey : `rm_${cleanPin}`;
+            const normKey = roomKey && String(roomKey).startsWith('rm_') ? roomKey : `rm_${cleanPin}`;
             state.activeRoomKey = normKey;
 
-            // Immediately set provisional roomData so the user NEVER sees "กรุณาเข้าห้องก่อน"!
+            // Immediately create/bind roomData so user NEVER gets blocked
             if (!state.roomData || state.roomData.roomKey !== normKey) {
                 const cached = memoryRoomsStore[normKey] || state.allRoomsList.find(r => r.roomKey === normKey);
                 state.roomData = cached || createProvisionalRoomObject(normKey, cleanPin);
@@ -2127,19 +2230,20 @@
                 renderActiveRoomUI();
             }
 
-            if (!state.isCloudReady || !state.user) {
-                initMqttRelayFallback();
-                subscribeMqttRoomTopics(normKey);
-                return;
-            }
+            initMqttRelayFallback();
+            subscribeMqttRoomTopics(normKey);
 
-            state.roomUnsubscribe = onSnapshot(
+            await state.authReadyPromise;
+            if (!state.isCloudReady || !state.user || !fbOps) return;
+
+            state.roomUnsubscribe = fbOps.onSnapshot(
                 getRoomDocRef(normKey),
                 (docSnap) => {
                     if (docSnap.exists()) {
-                        handleRoomSnapshotUpdate(docSnap.data());
+                        const cloudData = docSnap.data();
+                        memoryRoomsStore[normKey] = cloudData;
+                        handleRoomSnapshotUpdate(cloudData);
                     } else if (state.roomData) {
-                        // Room not created in cloud yet — keep provisional room ready so first song creates it!
                         renderActiveRoomUI();
                     }
                 },
@@ -2149,40 +2253,10 @@
             );
         }
 
-        function subscribeToRoom(roomKey) {
-            if (state.roomUnsubscribe) {
-                state.roomUnsubscribe();
-                state.roomUnsubscribe = null;
-            }
-            state.activeRoomKey = roomKey;
-
-            if (!state.isCloudReady || !state.user) {
-                const local = memoryRoomsStore[roomKey];
-                if (local) handleRoomSnapshotUpdate(local);
-                return;
-            }
-
-            state.roomUnsubscribe = onSnapshot(
-                getRoomDocRef(roomKey),
-                (docSnap) => {
-                    if (!docSnap.exists()) {
-                        showToast('ไม่พบห้องคาราโอเกะนี้ หรือห้องถูกปิดไปแล้ว', 'error');
-                        return;
-                    }
-                    handleRoomSnapshotUpdate(docSnap.data());
-                },
-                (err) => {
-                    console.error('Room listener error:', err);
-                    showToast('สัญญาณซิงค์ขัดข้องชั่วคราว กำลังเชื่อมต่อใหม่...', 'warn');
-                }
-            );
-        }
-
         function handleRoomSnapshotUpdate(data) {
             state.roomData = data;
             renderActiveRoomUI();
 
-            // Process real-time floating reactions on Host TV
             const recentReaction = data.lastReaction;
             if (recentReaction && recentReaction.id && !state.processedReactionIds.has(recentReaction.id)) {
                 state.processedReactionIds.add(recentReaction.id);
@@ -2191,7 +2265,6 @@
                 }
             }
 
-            // Process remote admin commands on Host TV
             const cmd = data.lastCommand;
             if (state.currentView === 'host' && cmd && cmd.id && cmd.id !== state.lastProcessedCmdId) {
                 const isFresh = Date.now() - (cmd.ts || 0) < 8000;
@@ -2238,7 +2311,6 @@
 
             const activeRooms = (rooms || []).filter(r => !r.isClosed).slice(0, 9);
 
-            // Show prominent 1-Tap Join Banner at top of Lobby whenever an active room exists!
             if (instantBanner) {
                 if (activeRooms.length > 0) {
                     const topRoom = activeRooms[0];
@@ -2256,14 +2328,14 @@
             if (badge) {
                 badge.textContent = activeRooms.length > 0
                     ? `เปิดอยู่ ${activeRooms.length} ห้อง`
-                    : 'ยังไม่มีห้องเปิดอยู่';
+                    : 'พร้อมเปิดห้องใหม่';
             }
 
             if (activeRooms.length === 0) {
                 box.innerHTML = `
                     <div class="sm:col-span-2 lg:col-span-3 p-5 rounded-2xl bg-white/5 border border-dashed border-white/15 text-center">
-                        <p class="text-xs sm:text-sm text-slate-300 font-semibold">ยังไม่มีห้องที่เปิดออนไลน์อยู่ตอนนี้</p>
-                        <p class="text-[11px] text-slate-400 mt-1">กดปุ่ม "เปิดจอหลักคาราโอเกะทันที!" ด้านบนบนเครื่องที่ต่อทีวีเพื่อเริ่มปาร์ตี้ได้เลย</p>
+                        <p class="text-xs sm:text-sm text-slate-300 font-semibold">ยังไม่มีห้องที่เปิดอยู่ตอนนี้</p>
+                        <p class="text-[11px] text-slate-400 mt-1">กดปุ่ม "เปิดจอหลักคาราโอเกะทันที!" ด้านบนเพื่อเริ่มปาร์ตี้ได้เลย</p>
                     </div>
                 `;
                 return;
@@ -2283,12 +2355,12 @@
                             <p class="text-[11px] text-slate-400 truncate mt-1">🎵 ${escapeHtml(nowTitle)}</p>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="window.appActions.joinExistingRoom('${escapeHtml(r.roomKey)}', 'guest')"
+                            <button type="button" onclick="window.appActions.joinExistingRoom('${escapeHtml(r.roomKey)}', 'guest')"
                                 class="flex-1 py-2.5 rounded-xl brand-gradient-btn text-white font-extrabold text-xs flex items-center justify-center gap-1">
                                 <i class="ph-bold ph-microphone"></i>
                                 <span>แตะเข้าห้องขอเพลง</span>
                             </button>
-                            <button onclick="window.appActions.joinExistingRoom('${escapeHtml(r.roomKey)}', 'host')" title="เปิดเป็นจอหลัก TV"
+                            <button type="button" onclick="window.appActions.joinExistingRoom('${escapeHtml(r.roomKey)}', 'host')" title="เปิดเป็นจอหลัก TV"
                                 class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold">
                                 📺 TV
                             </button>
@@ -2310,17 +2382,15 @@
                 ? (maxPerUser > 0 ? `เปิดรับเพลง (สูงสุด ${maxPerUser} เพลง/คน)` : 'เปิดรับเพลงไม่จำกัดจำนวน')
                 : 'หยุดรับเพลงเพิ่มชั่วคราว';
 
-            // Update QR Codes
             const inviteUrl = buildRoomInviteUrl(room.roomKey, room.pin);
             renderCrispQrSvg('hostQrCodeBox', inviteUrl);
             renderCrispQrSvg('modalQrCodeBox', inviteUrl);
 
-            // Host TV Elements
             document.getElementById('hostRoomTitleText').textContent = room.roomName || 'ปาร์ตี้ปีใหม่';
             document.getElementById('hostRoomTaglineText').textContent = room.tagline || 'สแกน QR Code เพื่อขอเพลงคาราโอเกะได้เลย!';
-            document.getElementById('hostPinCodeText').textContent = room.pin || '------';
+            document.getElementById('hostPinCodeText').textContent = room.pin || '----';
             document.getElementById('modalQrRoomTitle').textContent = room.roomName || 'ปาร์ตี้ปีใหม่';
-            document.getElementById('modalQrPinText').textContent = room.pin || '------';
+            document.getElementById('modalQrPinText').textContent = room.pin || '----';
             document.getElementById('hostQueueCountBadge').textContent = String(queue.length);
 
             const policyEl = document.getElementById('hostRoomPolicyBadge');
@@ -2338,7 +2408,7 @@
                 document.getElementById('hostNowPlayingTitle').textContent = current.title;
                 document.getElementById('hostNowPlayingSingerBadge').textContent = `🎤 ขอโดย: ${current.addedBy || 'เพื่อนในงาน'}`;
             } else {
-                document.getElementById('hostNowPlayingTitle').textContent = 'ยังไม่มีเพลงกำลังเล่น — สแกน QR ขอเพลงได้เลย!';
+                document.getElementById('hostNowPlayingTitle').textContent = 'ยังไม่มีเพลงกำลังเล่น — สแกน QR หรือกด + เพิ่มเพลงได้เลย!';
                 document.getElementById('hostNowPlayingSingerBadge').textContent = '🎤 รอคิวเพลงแรก';
             }
 
@@ -2349,13 +2419,12 @@
                     : 'คิวว่าง — สแกน QR Code เพื่อจองคิวถัดไปได้เลย!';
             }
 
-            // Render Host Queue List (with Reorder Up/Down, Pin Next, Play Now, Delete)
             const hostQBox = document.getElementById('hostQueueListBox');
             if (hostQBox) {
                 if (queue.length === 0) {
                     hostQBox.innerHTML = `
                         <div class="py-10 text-center text-xs text-slate-400">
-                            ยังไม่มีเพลงรอในคิว<br>สแกน QR Code บนหน้าจอเพื่อเพิ่มเพลงกันเลย!
+                            ยังไม่มีเพลงรอในคิว<br>สแกน QR Code หรือกดปุ่ม "เพิ่มเพลง" ด้านบนได้เลย!
                         </div>
                     `;
                 } else {
@@ -2367,19 +2436,19 @@
                                 <div class="text-[11px] text-amber-200/90 truncate">🎤 ${escapeHtml(item.addedBy || 'สายไมค์')}</div>
                             </div>
                             <div class="flex items-center gap-0.5 shrink-0">
-                                <button onclick="window.appActions.moveQueueItem('${item.uid}', -1)" title="เลื่อนคิวขึ้น"
+                                <button type="button" onclick="window.appActions.moveQueueItem('${item.uid}', -1)" title="เลื่อนคิวขึ้น"
                                     class="p-1.5 rounded-lg hover:bg-white/15 text-slate-300 text-xs ${idx === 0 ? 'opacity-30 pointer-events-none' : ''}">
                                     <i class="ph-bold ph-arrow-up"></i>
                                 </button>
-                                <button onclick="window.appActions.moveQueueItem('${item.uid}', 1)" title="เลื่อนคิวลง"
+                                <button type="button" onclick="window.appActions.moveQueueItem('${item.uid}', 1)" title="เลื่อนคิวลง"
                                     class="p-1.5 rounded-lg hover:bg-white/15 text-slate-300 text-xs ${idx === queue.length - 1 ? 'opacity-30 pointer-events-none' : ''}">
                                     <i class="ph-bold ph-arrow-down"></i>
                                 </button>
-                                <button onclick="window.appActions.playQueueItemImmediately('${item.uid}')" title="เล่นเพลงนี้ทันที"
+                                <button type="button" onclick="window.appActions.playQueueItemImmediately('${item.uid}')" title="เล่นเพลงนี้ทันที"
                                     class="p-1.5 rounded-lg hover:bg-emerald-500/25 text-emerald-300 text-xs">
                                     <i class="ph-fill ph-play"></i>
                                 </button>
-                                <button onclick="window.appActions.removeQueueItem('${item.uid}')" title="ลบออกจากคิว"
+                                <button type="button" onclick="window.appActions.removeQueueItem('${item.uid}')" title="ลบออกจากคิว"
                                     class="p-1.5 rounded-lg hover:bg-rose-500/25 text-rose-300 text-xs">
                                     <i class="ph-bold ph-x"></i>
                                 </button>
@@ -2389,7 +2458,6 @@
                 }
             }
 
-            // Guest Mobile Elements
             document.getElementById('guestRoomTitleText').textContent = room.roomName || 'ปาร์ตี้ปีใหม่';
             document.getElementById('guestPinBadge').textContent = `ห้อง: ${room.pin || '----'}`;
             const gPolicy = document.getElementById('guestPolicyStatusBadge');
@@ -2419,11 +2487,10 @@
             const adminBar = document.getElementById('guestAdminRemoteBar');
             if (adminBar) adminBar.classList.toggle('hidden', !state.isAdminUnlocked);
 
-            // Render Guest Queue List (Guests can delete their own songs; Admins can reorder/jump/delete all!)
             const guestQBox = document.getElementById('guestQueueListBox');
             if (guestQBox) {
                 if (queue.length === 0) {
-                    guestQBox.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">ยังไม่มีคิวเพลง พิมพ์ค้นหาเพลงด้านบนเพื่อจองคิวแรกได้เลย!</div>`;
+                    guestQBox.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">ยังไม่มีคิวเพลงรอเล่น พิมพ์ชื่อเพลงหรือแตะเพลงฮิตด้านบนเพื่อจองคิวแรกได้เลย!</div>`;
                 } else {
                     guestQBox.innerHTML = queue.map((item, idx) => {
                         const isMine = item.clientId === state.clientId;
@@ -2437,11 +2504,11 @@
                                 </div>
                                 <div class="flex items-center gap-1 shrink-0">
                                     ${canManage ? `
-                                        <button onclick="window.appActions.moveQueueItem('${item.uid}', -1)" class="p-1.5 rounded-lg bg-white/10 text-slate-200 text-xs ${idx === 0 ? 'opacity-30 pointer-events-none' : ''}"><i class="ph-bold ph-arrow-up"></i></button>
-                                        <button onclick="window.appActions.moveQueueItem('${item.uid}', 1)" class="p-1.5 rounded-lg bg-white/10 text-slate-200 text-xs ${idx === queue.length - 1 ? 'opacity-30 pointer-events-none' : ''}"><i class="ph-bold ph-arrow-down"></i></button>
+                                        <button type="button" onclick="window.appActions.moveQueueItem('${item.uid}', -1)" class="p-1.5 rounded-lg bg-white/10 text-slate-200 text-xs ${idx === 0 ? 'opacity-30 pointer-events-none' : ''}"><i class="ph-bold ph-arrow-up"></i></button>
+                                        <button type="button" onclick="window.appActions.moveQueueItem('${item.uid}', 1)" class="p-1.5 rounded-lg bg-white/10 text-slate-200 text-xs ${idx === queue.length - 1 ? 'opacity-30 pointer-events-none' : ''}"><i class="ph-bold ph-arrow-down"></i></button>
                                     ` : ''}
                                     ${(isMine || canManage) ? `
-                                        <button onclick="window.appActions.removeQueueItem('${item.uid}')" title="ยกเลิกคิวนี้"
+                                        <button type="button" onclick="window.appActions.removeQueueItem('${item.uid}')" title="ยกเลิกคิวนี้"
                                             class="p-1.5 rounded-lg bg-rose-500/20 text-rose-200 text-xs">
                                             <i class="ph-bold ph-trash"></i>
                                         </button>
@@ -2461,7 +2528,7 @@
             document.getElementById('guestView').classList.toggle('hidden', targetView !== 'guest');
 
             if (targetView === 'guest') {
-                renderSearchResultsList('guest', CURATED_PARTY_SONGS, '🔥 เพลงฮิตติดไมค์ปาร์ตี้ปีใหม่ (กดต่อคิวได้ทันที)');
+                renderStarterSuggestionsBox('guest');
             } else if (targetView === 'host') {
                 syncHostPlayerWithRoomState();
             }
@@ -2480,7 +2547,7 @@
         }
 
         /* ========================================================================
-           11. PUBLIC USER ACTIONS (Bound to window.appActions)
+           11. PUBLIC USER ACTIONS (Registered synchronously so every button works immediately!)
            ======================================================================== */
         window.appActions = {
             goToLobby() {
@@ -2508,6 +2575,7 @@
                 state.isAdminUnlocked = false;
                 await subscribeToRoom(targetKey, targetPin);
                 switchScreenView('guest');
+                syncNicknameBadges();
                 showToast(`🎤 เข้าห้อง "${state.roomData?.roomName || 'ปาร์ตี้ปีใหม่'}" พร้อมขอเพลงแล้ว!`, 'success');
             },
 
@@ -2581,7 +2649,7 @@
             shareRoomToLine() {
                 if (!state.roomData) return;
                 const url = buildRoomInviteUrl(state.roomData.roomKey, state.roomData.pin);
-                const msg = `🎤 มาจองคิวร้องคาราโอเกะห้อง "${state.roomData.roomName}" กัน! (รหัส PIN: ${state.roomData.pin})\nแตะลิงก์นี้เพื่อส่งเพลงเข้าคิวสดได้เลย 👇\n${url}`;
+                const msg = `🎤 มาจองคิวร้องคาราโอเกะห้อง "${state.roomData.roomName}" กัน! (รหัสห้อง: ${state.roomData.pin})\nแตะลิงก์นี้เพื่อส่งเพลงเข้าคิวสดได้เลย 👇\n${url}`;
                 const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}`;
                 window.open(lineShareUrl, '_blank', 'noopener,noreferrer');
             },
@@ -2609,31 +2677,28 @@
 
             closeAllModals,
 
-            // Room Creation & Quick Launch
+            // Room Creation & Quick Launch (Clean, single unambiguous methods)
             async quickLaunchNewYearRoom() {
                 await this._createRoomInternal({
                     roomName: 'ปาร์ตี้ปีใหม่ 2027 🎉',
                     tagline: 'สแกน QR Code ค้นหาเพลงคาราโอเกะ YouTube ต่อคิวสดได้เลย!',
                     maxSongsPerUser: 0,
                     adminPass: '2027',
-                    seedStarter: true
+                    seedStarter: false
                 });
             },
 
             async createCustomRoom(event) {
                 event.preventDefault();
-                const roomName = (document.getElementById('createRoomNameInput').value || '').trim() || 'ปาร์ตี้ปีใหม่ 2027 🎉';
+                const roomName = (document.getElementById('createRoomNameInput')?.value || '').trim() || 'ปาร์ตี้ปีใหม่ 2027 🎉';
                 const tagline = (document.getElementById('createRoomTaglineInput')?.value || '').trim() || 'สแกน QR Code ขอเพลงคาราโอเกะได้เลย!';
                 const maxSongsPerUser = Number(document.getElementById('createRoomQuotaSelect')?.value || 0);
                 const adminPass = (document.getElementById('createRoomAdminPassInput')?.value || '').trim() || '2027';
-                const seedStarter = document.getElementById('createRoomSeedSongsCheckbox') ? document.getElementById('createRoomSeedSongsCheckbox').checked : true;
+                const seedStarter = Boolean(document.getElementById('createRoomSeedSongsCheckbox')?.checked);
                 await this._createRoomInternal({ roomName, tagline, maxSongsPerUser, adminPass, seedStarter });
             },
 
             async _createRoomInternal({ roomName, tagline, maxSongsPerUser, adminPass, seedStarter }) {
-                if (state.authReadyPromise) await state.authReadyPromise;
-
-                // Easy-to-type 4-digit room code!
                 const pin = String(Math.floor(1000 + Math.random() * 9000));
                 const roomKey = `rm_${pin}`;
                 state.audioUnlockedByGesture = true;
@@ -2667,11 +2732,13 @@
 
                 state.activeRoomKey = roomKey;
                 state.roomData = payload;
+                switchScreenView('host');
+                renderActiveRoomUI();
+                launchCelebrationFireworks();
+                showToast(`🎉 เปิดจอหลักสำเร็จ! ให้เพื่อนสแกน QR หรือใส่รหัสห้อง ${pin} ได้เลย`, 'success');
+
                 await writeRoomData(roomKey, payload, false);
                 await subscribeToRoom(roomKey, pin);
-                switchScreenView('host');
-                launchCelebrationFireworks();
-                showToast(`🎉 เปิดจอหลักสำเร็จ! ให้เพื่อนสแกน QR หรือใส่รหัส ${pin} ได้เลย`, 'success');
             },
 
             async joinExistingRoom(roomKey, mode = 'guest') {
@@ -2689,16 +2756,13 @@
 
             async quickJoinByPinOrCode(event) {
                 event.preventDefault();
-                if (state.authReadyPromise) await state.authReadyPromise;
-
-                const raw = (document.getElementById('quickPinJoinInput').value || '').trim();
-                const lobbyNick = (document.getElementById('lobbyGuestNicknameInput').value || '').trim();
+                const raw = (document.getElementById('quickPinJoinInput')?.value || '').trim();
+                const lobbyNick = (document.getElementById('lobbyGuestNicknameInput')?.value || '').trim();
                 if (lobbyNick) {
                     state.nickname = lobbyNick;
                     syncNicknameBadges();
                 }
 
-                // If user left PIN blank, auto-join the latest active room (or default room 2027)!
                 if (!raw) {
                     await this.joinLatestActiveRoom();
                     return;
@@ -2712,118 +2776,24 @@
                 await subscribeToRoom(candidateKey, cleanPin);
                 switchScreenView('guest');
                 syncNicknameBadges();
-                showToast(`🎉 เข้าห้องรหัส ${cleanPin} สำเร็จ! เลือกเพลงต่อคิวได้เลย`, 'success');
-            },
-
-            async createCustomRoom(event) {
-                event.preventDefault();
-                const roomName = (document.getElementById('createRoomNameInput').value || '').trim() || 'ปาร์ตี้ปีใหม่ 2027';
-                const tagline = (document.getElementById('createRoomTaglineInput').value || '').trim();
-                const maxSongsPerUser = Number(document.getElementById('createRoomQuotaSelect').value || 0);
-                const adminPass = (document.getElementById('createRoomAdminPassInput').value || '').trim() || '2027';
-                const seedStarter = document.getElementById('createRoomSeedSongsCheckbox').checked;
-                await this._createRoomInternal({ roomName, tagline, maxSongsPerUser, adminPass, seedStarter });
-            },
-
-            async _createRoomInternal({ roomName, tagline, maxSongsPerUser, adminPass, seedStarter }) {
-                const pin = String(Math.floor(100000 + Math.random() * 900000));
-                const roomKey = `rm_${pin}`;
-                state.audioUnlockedByGesture = true;
-                state.isAdminUnlocked = true;
-
-                const starterSong = seedStarter ? {
-                    uid: 'song_' + Date.now(),
-                    videoId: CURATED_PARTY_SONGS[0].videoId,
-                    title: CURATED_PARTY_SONGS[0].title,
-                    author: CURATED_PARTY_SONGS[0].author,
-                    addedBy: 'เปิดเวทีปาร์ตี้ 🎉',
-                    clientId: state.clientId,
-                    addedAt: Date.now()
-                } : null;
-
-                const payload = {
-                    roomKey,
-                    pin,
-                    roomName,
-                    tagline,
-                    adminPass,
-                    maxSongsPerUser,
-                    acceptingRequests: true,
-                    preventDuplicates: true,
-                    isClosed: false,
-                    currentSong: starterSong,
-                    queue: [],
-                    createdAt: Date.now(),
-                    updatedAt: Date.now()
-                };
-
-                await writeRoomData(roomKey, payload, false);
-                subscribeToRoom(roomKey);
-                switchScreenView('host');
-                launchCelebrationFireworks();
-                showToast(`🎉 เปิดห้อง "${roomName}" สำเร็จ! (PIN: ${pin})`, 'success');
-            },
-
-            async joinExistingRoom(roomKey, mode = 'guest') {
-                const lobbyNick = (document.getElementById('lobbyGuestNicknameInput')?.value || '').trim();
-                if (lobbyNick) {
-                    state.nickname = lobbyNick;
-                    syncNicknameBadges();
-                }
-                state.isAdminUnlocked = (mode === 'host');
-                subscribeToRoom(roomKey);
-                switchScreenView(mode);
-                showToast('เข้าสู่ห้องคาราโอเกะเรียบร้อยแล้ว!', 'success');
-            },
-
-            async quickJoinByPinOrCode(event) {
-                event.preventDefault();
-                const raw = (document.getElementById('quickPinJoinInput').value || '').trim();
-                const lobbyNick = (document.getElementById('lobbyGuestNicknameInput').value || '').trim();
-                if (lobbyNick) {
-                    state.nickname = lobbyNick;
-                    syncNicknameBadges();
-                }
-                if (!raw) {
-                    showToast('กรุณากรอกรหัส PIN 6 หลักที่แสดงบนจอทีวี', 'warn');
-                    return;
-                }
-
-                const cleanPin = raw.replace(/^rm_/i, '');
-                const candidateKey = `rm_${cleanPin}`;
-
-                // Check in live directory or direct doc lookup
-                const pool = state.allRoomsList.length > 0 ? state.allRoomsList : Object.values(memoryRoomsStore);
-                let matched = pool.find(r => !r.isClosed && (String(r.pin) === cleanPin || r.roomKey === raw || r.roomKey === candidateKey));
-
-                if (!matched && state.isCloudReady && state.user) {
-                    try {
-                        const snap = await getDoc(getRoomDocRef(candidateKey));
-                        if (snap.exists()) matched = snap.data();
-                    } catch (_) {}
-                }
-
-                if (!matched) {
-                    showToast('ไม่พบห้องที่ตรงกับรหัส PIN นี้ กรุณาตรวจสอบรหัสบนจอทีวีอีกครั้ง', 'error');
-                    return;
-                }
-
-                document.getElementById('quickPinJoinInput').value = '';
-                state.isAdminUnlocked = false;
-                subscribeToRoom(matched.roomKey);
-                switchScreenView('guest');
-                showToast(`🎉 เข้าร่วมห้อง "${matched.roomName}" สำเร็จ!`, 'success');
+                showToast(`🎉 เข้าห้องรหัส ${cleanPin} สำเร็จ! ค้นหาเพลงต่อคิวได้เลย`, 'success');
             },
 
             switchToGuestModeFromHost() {
                 switchScreenView('guest');
+                syncNicknameBadges();
             },
 
             switchToHostStageFromGuest() {
                 switchScreenView('host');
             },
 
-            // Unified Search YouTube (No API Key) OR Paste YouTube Link
+            async quickKeywordSearch(mode, queryStr) {
+                const inputEl = document.getElementById(mode === 'host' ? 'hostUnifiedSearchInput' : 'guestUnifiedSearchInput');
+                if (inputEl) inputEl.value = queryStr;
+                await this._performSearchQuery(mode, queryStr);
+            },
+
             async handleUnifiedSearchOrUrl(event, mode) {
                 event.preventDefault();
                 const inputEl = document.getElementById(mode === 'host' ? 'hostUnifiedSearchInput' : 'guestUnifiedSearchInput');
@@ -2836,7 +2806,7 @@
                     return;
                 }
 
-                // Case 1: User pasted a YouTube link directly!
+                // 1. Direct YouTube Link or Video ID pasted
                 const directVid = extractYouTubeVideoId(rawQuery);
                 if (directVid) {
                     if (btnEl) btnEl.disabled = true;
@@ -2849,12 +2819,16 @@
                     return;
                 }
 
-                // Case 2: User searched by song/artist keyword without YouTube Data API
+                // 2. Keyword search without YouTube Data API
                 let finalQuery = rawQuery;
                 if (autoKaraokeEl?.checked && !/คาราโอเกะ|karaoke/i.test(finalQuery)) {
                     finalQuery = `${finalQuery} คาราโอเกะ`;
                 }
+                await this._performSearchQuery(mode, finalQuery);
+            },
 
+            async _performSearchQuery(mode, finalQuery) {
+                const btnEl = document.getElementById(mode === 'host' ? 'hostSearchSubmitBtn' : 'guestSearchSubmitBtn');
                 const resultsBox = document.getElementById(mode === 'host' ? 'hostSearchResultsBox' : 'guestSearchResultsBox');
                 if (resultsBox) {
                     resultsBox.innerHTML = `
@@ -2867,41 +2841,14 @@
                 if (btnEl) btnEl.disabled = true;
 
                 const results = await searchYouTubeKeyless(finalQuery);
-                renderSearchResultsList(mode, results, `ผลการค้นหาสำหรับ "${finalQuery}"`);
+                renderSearchResultsList(mode, results, `ผลการค้นหา "${finalQuery}"`);
                 if (btnEl) btnEl.disabled = false;
-            },
-
-            quickCategorySearch(mode, categoryKey) {
-                if (categoryKey === 'popular') {
-                    renderSearchResultsList(mode, CURATED_PARTY_SONGS, '🔥 เพลงฮิตติดไมค์ปาร์ตี้ปีใหม่');
-                    return;
-                }
-                const matched = CURATED_PARTY_SONGS.filter(s => s.category === categoryKey);
-                const list = matched.length > 0 ? matched : CURATED_PARTY_SONGS;
-                renderSearchResultsList(mode, list, `หมวดหมู่แนะนำ: ${categoryKey}`);
-
-                // Also trigger live keyless search for fresh results
-                const queryMap = {
-                    'รถแห่โจ๊ะๆ': 'เพลงลูกทุ่งรถแห่โจ๊ะๆ มันส์ๆ คาราโอเกะ',
-                    'ยุค90': 'เพลงฮิตยุค 90 ร้องตามได้ คาราโอเกะ',
-                    'tpop': 'เพลง T-POP ฮิตติดชาร์ต คาราโอเกะ',
-                    'inter': 'New Year Party Sing Along Karaoke Hits'
-                };
-                if (queryMap[categoryKey]) {
-                    const inputEl = document.getElementById(mode === 'host' ? 'hostUnifiedSearchInput' : 'guestUnifiedSearchInput');
-                    if (inputEl) inputEl.value = queryMap[categoryKey];
-                    searchYouTubeKeyless(queryMap[categoryKey]).then(liveList => {
-                        if (liveList && liveList.length > 0) {
-                            renderSearchResultsList(mode, liveList, `🎵 ผลลัพธ์จาก YouTube: ${queryMap[categoryKey]}`);
-                        }
-                    });
-                }
             },
 
             openExternalYouTubeSearch(mode) {
                 const input = document.getElementById(mode === 'host' ? 'hostUnifiedSearchInput' : 'guestUnifiedSearchInput');
                 const q = (input?.value || '').trim();
-                const searchStr = q ? `${q} คาราโอเกะ` : 'เพลงคาราโอเกะปาร์ตี้ปีใหม่';
+                const searchStr = q ? (/คาราโอเกะ|karaoke/i.test(q) ? q : `${q} คาราโอเกะ`) : 'เพลงคาราโอเกะปาร์ตี้ปีใหม่';
                 window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(searchStr)}`, '_blank', 'noopener,noreferrer');
                 showToast('เปิด YouTube แล้ว กด แชร์ -> คัดลอกลิงก์ มาวางในช่องค้นหาได้เลย!', 'info');
             },
@@ -2916,9 +2863,6 @@
             },
 
             async enqueueSongObject(song) {
-                if (state.authReadyPromise) await state.authReadyPromise;
-
-                // Auto-heal / Auto-join room if roomData or activeRoomKey was missing! Never block the user!
                 if (!state.activeRoomKey || !state.roomData) {
                     const urlInfo = parseRoomParamsFromLocation();
                     const activeOnline = state.allRoomsList.find(r => !r.isClosed);
@@ -2927,10 +2871,10 @@
                     await subscribeToRoom(fallbackKey, fallbackPin);
                 }
 
-                // Pull latest room snapshot from Cloud before appending so concurrent phones never overwrite each other
-                if (state.isCloudReady && state.user && state.activeRoomKey) {
+                await state.authReadyPromise;
+                if (state.isCloudReady && state.user && state.activeRoomKey && fbOps) {
                     try {
-                        const freshSnap = await getDoc(getRoomDocRef(state.activeRoomKey));
+                        const freshSnap = await fbOps.getDoc(getRoomDocRef(state.activeRoomKey));
                         if (freshSnap.exists()) {
                             state.roomData = freshSnap.data();
                         }
@@ -2941,11 +2885,9 @@
                 state.roomData = room;
                 const isHostOrAdmin = state.currentView === 'host' || state.isAdminUnlocked;
 
-                // Check inline nickname field on mobile just in case user typed it right before tapping +
                 const inlineNick = (document.getElementById('guestInlineNicknameInput')?.value || '').trim();
                 if (inlineNick) state.nickname = inlineNick;
 
-                // Enforce Room Management Rules (Pause Accepting & Per-Guest Song Limit 1-5)
                 if (room.acceptingRequests === false && !isHostOrAdmin) {
                     showToast('ขณะนี้ผู้ดูแลห้องหยุดรับคิวเพลงเพิ่มชั่วคราวครับ', 'warn');
                     return;
@@ -2979,7 +2921,6 @@
                     addedAt: Date.now()
                 };
 
-                // If running via MQTT fallback as a mobile guest, also dispatch action directly to Host TV
                 if (!state.isCloudReady && state.currentView === 'guest' && state.mqttClient && state.mqttConnected) {
                     state.mqttClient.publish(getMqttActionTopic(state.activeRoomKey), JSON.stringify({
                         actionId: newEntry.uid,
@@ -2988,7 +2929,6 @@
                     }), { qos: 1 });
                 }
 
-                // If nothing is currently playing on stage, put it directly on stage!
                 if (!room.currentSong) {
                     await writeRoomData(state.activeRoomKey, {
                         ...room,
@@ -3004,15 +2944,24 @@
                     });
                     showToast(`✅ เพิ่ม "${song.title}" เข้าคิวลำดับที่ ${queue.length} เรียบร้อย!`, 'success');
                 }
+
+                if (state.currentView === 'host') {
+                    closeAllModals();
+                }
             },
 
             async seedStarterPartySongs() {
                 if (!state.roomData || !state.activeRoomKey) return;
-                const picks = CURATED_PARTY_SONGS.slice(0, 3).map((s, i) => ({
+                showToast('กำลังค้นหาเพลงคาราโอเกะปาร์ตี้ฮิตเข้าคิว...', 'info');
+                let songsToSeed = await searchYouTubeKeyless('เพลงเร็วปาร์ตี้ปีใหม่ร้องตามได้ คาราโอเกะ');
+                if (!songsToSeed || songsToSeed.length === 0) {
+                    songsToSeed = CURATED_PARTY_SONGS;
+                }
+                const picks = songsToSeed.slice(0, 3).map((s, i) => ({
                     uid: `seed_${Date.now()}_${i}`,
                     videoId: s.videoId,
                     title: s.title,
-                    author: s.author,
+                    author: s.author || 'YouTube Karaoke',
                     addedBy: 'ดีเจปาร์ตี้ปีใหม่ 🎉',
                     clientId: state.clientId,
                     addedAt: Date.now() + i
@@ -3023,10 +2972,9 @@
                     currentSong: first,
                     queue: [...existingQ, ...picks]
                 });
-                showToast('เพิ่มเพลงฮิตเปิดเวทีปาร์ตี้เข้าคิวเรียบร้อย!', 'success');
+                showToast('🎉 เพิ่มเพลงฮิตเปิดเวทีเข้าคิวเรียบร้อย!', 'success');
             },
 
-            // Queue Management Actions (Move Up/Down, Play Now, Remove, Clear)
             async moveQueueItem(uid, delta) {
                 if (!state.roomData || !state.activeRoomKey) return;
                 const queue = Array.isArray(state.roomData.queue) ? [...state.roomData.queue] : [];
@@ -3071,7 +3019,6 @@
                 );
             },
 
-            // Stage Playback Controls
             unlockAudioAndPlay() {
                 state.audioUnlockedByGesture = true;
                 getAudioCtx();
@@ -3111,15 +3058,14 @@
             },
 
             openHostAddSongModal() {
-                renderSearchResultsList('host', CURATED_PARTY_SONGS, '🔥 เพลงฮิตติดไมค์ปาร์ตี้ปีใหม่');
+                renderStarterSuggestionsBox('host');
                 showModalById('hostAddSongModal');
             },
 
-            // Room Settings Modal ("จัดการห้อง")
             openRoomSettingsModal() {
                 if (!state.roomData) return;
                 document.getElementById('settingsRoomNameInput').value = state.roomData.roomName || '';
-                document.getElementById('settingsMaxSongsPerUserSelect').value = String(state.roomData.maxSongsPerUser ?? 3);
+                document.getElementById('settingsMaxSongsPerUserSelect').value = String(state.roomData.maxSongsPerUser ?? 0);
                 document.getElementById('settingsAcceptingToggle').checked = state.roomData.acceptingRequests !== false;
                 document.getElementById('settingsPreventDupToggle').checked = state.roomData.preventDuplicates !== false;
                 document.getElementById('settingsAdminPassInput').value = state.roomData.adminPass || '2027';
@@ -3153,7 +3099,6 @@
                 showToast(nextVal ? 'เปิดรับคิวเพลงจากเพื่อนๆ แล้ว' : 'หยุดรับคิวเพลงเพิ่มชั่วคราวแล้ว', 'info');
             },
 
-            // Mobile Admin Remote Auth & Commands
             handleAdminButtonTap() {
                 if (state.isAdminUnlocked) {
                     state.isAdminUnlocked = false;
@@ -3192,7 +3137,6 @@
                 showToast('ส่งคำสั่งรีโมทไปยังจอหลักแล้ว!', 'info');
             },
 
-            // Party Reactions, SFX, Fireworks & Countdown
             async sendReaction(emoji, text) {
                 if (!state.activeRoomKey) return;
                 const reaction = {
@@ -3244,7 +3188,7 @@
         };
 
         /* ========================================================================
-           12. BOOTSTRAP FIREBASE AUTH FIRST (RULE 3) & DEEP-LINK QR ROUTER
+           12. RESILIENT DYNAMIC CLOUD INIT & DEEP-LINK QR ROUTER
            ======================================================================== */
         function parseRoomParamsFromLocation() {
             const searchParams = new URLSearchParams(window.location.search || '');
@@ -3271,36 +3215,9 @@
             syncNicknameBadges();
             updatePublicUrlBadges();
             initFireworksAnimation();
+            renderLobbyRoomsDirectory([]);
 
-            // Store auth initialization promise so no button click or QR scan races ahead of auth!
-            state.authReadyPromise = (async () => {
-                try {
-                    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                        const firebaseConfig = JSON.parse(__firebase_config);
-                        const app = initializeApp(firebaseConfig);
-                        state.auth = getAuth(app);
-                        state.db = getFirestore(app);
-
-                        // RULE 3: Authenticate FIRST before any Firestore query
-                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                            await signInWithCustomToken(state.auth, __initial_auth_token);
-                        } else {
-                            await signInAnonymously(state.auth);
-                        }
-
-                        state.user = state.auth.currentUser;
-                        onAuthStateChanged(state.auth, (u) => {
-                            state.user = u;
-                        });
-                        state.isCloudReady = Boolean(state.user);
-                    }
-                } catch (err) {
-                    console.warn('Switching to WebSocket Party Relay mode:', err);
-                    state.isCloudReady = false;
-                }
-            })();
-
-            // Handle QR Code Direct Invite URL immediately so mobile UI opens without delay
+            // Open QR Guest / Host screen immediately without waiting for network
             const { roomKey, pin, mode } = parseRoomParamsFromLocation();
             if (roomKey) {
                 state.activeRoomKey = roomKey;
@@ -3310,11 +3227,49 @@
                 renderActiveRoomUI();
             }
 
-            await state.authReadyPromise;
+            // Dynamically load Cloud SDK if environment provides config (never blocks UI if offline/static!)
+            state.authReadyPromise = (async () => {
+                try {
+                    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                        const [appMod, authMod, fsMod] = await Promise.all([
+                            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                        ]);
+                        fbOps = {
+                            doc: fsMod.doc,
+                            getDoc: fsMod.getDoc,
+                            setDoc: fsMod.setDoc,
+                            collection: fsMod.collection,
+                            onSnapshot: fsMod.onSnapshot
+                        };
 
-            if (!state.isCloudReady) {
-                initMqttRelayFallback();
-            }
+                        const firebaseConfig = JSON.parse(__firebase_config);
+                        const app = appMod.initializeApp(firebaseConfig);
+                        state.auth = authMod.getAuth(app);
+                        state.db = fsMod.getFirestore(app);
+
+                        // RULE 3: Auth FIRST before any query
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            await authMod.signInWithCustomToken(state.auth, __initial_auth_token);
+                        } else {
+                            await authMod.signInAnonymously(state.auth);
+                        }
+
+                        state.user = state.auth.currentUser;
+                        authMod.onAuthStateChanged(state.auth, (u) => {
+                            state.user = u;
+                        });
+                        state.isCloudReady = Boolean(state.user);
+                    }
+                } catch (err) {
+                    console.warn('Using Live Party WebSocket Relay mode:', err);
+                    state.isCloudReady = false;
+                }
+            })();
+
+            initMqttRelayFallback();
+            await state.authReadyPromise;
 
             const syncDot = document.getElementById('syncStatusDot');
             const syncLabel = document.getElementById('syncStatusLabel');
@@ -3323,16 +3278,19 @@
                 syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
             }
 
-            // Start Live Rooms Directory on Home (/sirimusic)
             subscribeLobbyRoomsDirectory();
 
             if (roomKey) {
                 await subscribeToRoom(roomKey, pin);
-                showToast('🎤 เข้าห้องพร้อมขอเพลงแล้ว! พิมพ์ชื่อเพลงหรือแตะ + เพิ่มเพลงได้เลย', 'success');
+                showToast('🎤 เข้าห้องพร้อมขอเพลงแล้ว! พิมพ์ชื่อเพลงหรือแตะเพลงฮิตได้เลย', 'success');
             }
         }
 
-        window.addEventListener('load', bootstrapApplication);
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', bootstrapApplication);
+        } else {
+            bootstrapApplication();
+        }
     </script>
 </body>
 </html>
