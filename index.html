@@ -986,16 +986,26 @@
 
                     <!-- Host Live Interactive Queue Panel -->
                     <div class="glass-panel rounded-3xl p-4 border border-white/15 flex flex-col">
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <div class="flex items-center gap-2 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-1.5 min-w-0">
                                 <i class="ph-fill ph-queue text-pink-400 text-lg shrink-0"></i>
                                 <h3 class="text-sm font-extrabold text-white truncate">คิวเพลงถัดไป</h3>
                                 <span id="hostQueueCountBadge" class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 text-xs font-black">0</span>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="window.appActions.togglePlayPauseHost()" title="เล่น / พักเพลงปัจจุบัน"
+                                    class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-extrabold text-white flex items-center gap-1 transition">
+                                    <i class="ph-fill ph-play-pause text-emerald-300"></i>
+                                    <span>เล่น</span>
+                                </button>
+                                <button type="button" onclick="window.appActions.skipToNextSong()" title="ข้ามไปเล่นเพลงถัดไปทันที"
+                                    class="px-2 py-1 rounded-lg brand-gradient-btn text-[11px] font-extrabold text-white flex items-center gap-1 transition">
+                                    <i class="ph-fill ph-skip-forward"></i>
+                                    <span>ข้าม</span>
+                                </button>
                                 <button type="button" id="hostAcceptToggleMiniBtn" onclick="window.appActions.toggleRoomAcceptingQuick()"
-                                    class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 transition">
-                                    เปิดรับเพลง
+                                    class="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300 transition">
+                                    เปิดรับ
                                 </button>
                                 <button type="button" onclick="window.appActions.confirmClearQueue()" title="ล้างคิวทั้งหมด"
                                     class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-200 text-xs transition">
@@ -1977,7 +1987,7 @@
 
             if (packet.type === 'REMOTE_CMD' && packet.command) {
                 if (state.currentView === 'host') {
-                    executeRemoteCommandOnHost(packet.command);
+                    executeRemoteCommandOnHost(packet.command, packet.songUid);
                 }
             }
         }
@@ -2579,11 +2589,11 @@
             syncHostPlayerWithRoomState();
             return true;
         }
-
-        function executeRemoteCommandOnHost(command) {
+        function executeRemoteCommandOnHost(command, songUid = null) {
             if (command === 'playPause') window.appActions.togglePlayPauseHost();
             else if (command === 'toggleVocal') window.appActions.toggleVocalGuideTrack();
             else if (command === 'skip') window.appActions.skipToNextSong();
+            else if (command === 'playQueueUid' && songUid) window.appActions.playQueueSongNow(songUid);
             else if (command === 'fireworks') window.appActions.triggerNewYearFireworksShow();
             else if (command === 'countdown') window.appActions.triggerPartyCountdown();
         }
@@ -2713,10 +2723,10 @@
             if (hostQueueCount) hostQueueCount.textContent = String(queue.length);
             if (miniQueueCount) miniQueueCount.textContent = `รอคิว ${queue.length} เพลง`;
             if (acceptMiniBtn) {
-                acceptMiniBtn.textContent = r.acceptingSongs ? 'เปิดรับเพลง' : 'ปิดรับชั่วคราว';
+                acceptMiniBtn.textContent = r.acceptingSongs ? 'เปิดรับ' : 'ปิดรับ';
                 acceptMiniBtn.className = r.acceptingSongs
-                    ? 'px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 transition'
-                    : 'px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-[11px] font-bold text-rose-200 transition';
+                    ? 'px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300 transition'
+                    : 'px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-[10px] font-bold text-rose-200 transition';
             }
 
             // Render Host Queue List
@@ -2725,12 +2735,12 @@
                 if (queue.length === 0) {
                     hostQueueBox.innerHTML = `
                         <div class="py-8 px-3 rounded-2xl bg-white/5 border border-dashed border-white/10 text-center text-xs text-slate-400">
-                            คิวเพลงถัดไปยังว่างอยู่<br>สแกน QR Code หรือกดปุ่ม <strong>"เพิ่มเพลง"</strong> ได้เลย!
+                            คิวเพลงถัดไปยังว่างอยู่<br>สแกน QR Code หรือพิมพ์ค้นหาเพลงด้านบนได้เลย!
                         </div>
                     `;
                 } else {
                     hostQueueBox.innerHTML = queue.map((item, idx) => `
-                        <div class="p-2.5 rounded-2xl bg-slate-950/75 border border-white/10 flex items-center gap-2.5">
+                        <div class="p-2.5 rounded-2xl bg-slate-950/75 hover:bg-slate-900/90 border border-white/10 flex items-center gap-2 transition">
                             <div class="w-6 h-6 rounded-lg bg-pink-500/20 text-pink-300 font-mono text-xs font-black flex items-center justify-center shrink-0">
                                 ${idx + 1}
                             </div>
@@ -2739,16 +2749,21 @@
                                 <div class="text-[11px] text-amber-200 truncate">🎤 ${escapeHtml(item.requestedBy)}</div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="window.appActions.playQueueSongNow('${escapeHtml(item.uid)}')" title="ข้ามมาเล่นเพลงนี้ทันที!"
+                                    class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-extrabold flex items-center gap-1 transition">
+                                    <i class="ph-fill ph-play"></i>
+                                    <span>เล่น</span>
+                                </button>
                                 <button type="button" onclick="window.appActions.promoteQueueSongToTop('${escapeHtml(item.uid)}')" title="ลัดคิวขึ้นเป็นเพลงถัดไป"
-                                    class="p-1.5 rounded-lg bg-white/5 hover:bg-amber-400/20 text-amber-300 text-xs">
+                                    class="p-1.5 rounded-lg bg-white/5 hover:bg-amber-400/20 text-amber-300 text-xs transition">
                                     <i class="ph-bold ph-arrow-fat-lines-up"></i>
                                 </button>
                                 <button type="button" onclick="window.appActions.moveQueueSong('${escapeHtml(item.uid)}', -1)" title="เลื่อนขึ้น"
-                                    class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 text-xs">
+                                    class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 text-xs transition">
                                     <i class="ph-bold ph-caret-up"></i>
                                 </button>
-                                <button type="button" onclick="window.appActions.removeQueueSong('${escapeHtml(item.uid)}')" title="ลบออกจากคิว"
-                                    class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/25 text-rose-300 text-xs">
+                                <button type="button" onclick="window.appActions.removeQueueSong('${escapeHtml(item.uid)}')" title="ข้าม/ลบเพลงนี้ออกจากคิว"
+                                    class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/25 text-rose-300 text-xs transition">
                                     <i class="ph-bold ph-x"></i>
                                 </button>
                             </div>
@@ -2796,12 +2811,20 @@
                                     <div class="text-xs font-extrabold text-white truncate">${escapeHtml(item.title)}</div>
                                     <div class="text-[11px] text-amber-200 truncate">🎤 ${escapeHtml(item.requestedBy)}</div>
                                 </div>
-                                ${isMine ? `
-                                    <button type="button" onclick="window.appActions.removeQueueSong('${escapeHtml(item.uid)}')"
-                                        class="px-2 py-1 rounded-lg bg-rose-500/20 text-[10px] font-bold text-rose-200 shrink-0">
-                                        ลบ
-                                    </button>
-                                ` : ''}
+                                <div class="flex items-center gap-1 shrink-0">
+                                    ${state.isAdminUnlocked ? `
+                                        <button type="button" onclick="window.appActions.playQueueSongNow('${escapeHtml(item.uid)}')"
+                                            class="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/35 text-[10px] font-extrabold text-emerald-200 flex items-center gap-0.5">
+                                            <i class="ph-fill ph-play"></i> เล่น
+                                        </button>
+                                    ` : ''}
+                                    ${isMine ? `
+                                        <button type="button" onclick="window.appActions.removeQueueSong('${escapeHtml(item.uid)}')"
+                                            class="px-2 py-1 rounded-lg bg-rose-500/20 text-[10px] font-bold text-rose-200">
+                                            ข้าม/ลบ
+                                        </button>
+                                    ` : ''}
+                                </div>
                             </div>
                         `;
                     }).join('');
@@ -3516,6 +3539,33 @@
                 publishRoomStateSync(state.roomData);
                 renderActiveRoomViews();
                 showToast(`ดันเพลง "${picked.title}" ขึ้นเป็นคิวถัดไปแล้ว!`, 'success');
+            },
+
+            playQueueSongNow(songUid) {
+                if (!state.roomData || !Array.isArray(state.roomData.queue)) return;
+                if (state.currentView !== 'host') {
+                    broadcastPacket({
+                        type: 'REMOTE_CMD',
+                        roomKey: state.activeRoomKey,
+                        command: 'playQueueUid',
+                        songUid
+                    });
+                    showToast('ส่งคำสั่งข้ามไปเล่นเพลงนี้บนจอทีวีแล้ว! 🎤', 'success');
+                    return;
+                }
+
+                const q = [...state.roomData.queue];
+                const idx = q.findIndex(s => s.uid === songUid);
+                if (idx === -1) return;
+                const [picked] = q.splice(idx, 1);
+                state.roomData.currentSong = picked;
+                state.roomData.queue = q;
+
+                updateLedMarqueeBanner(`🎤 ข้ามคิวเปิดเวทีให้ "${picked.requestedBy}" ในเพลง "${picked.title}" ทันที! 🔥`);
+                publishRoomStateSync(state.roomData);
+                renderActiveRoomViews();
+                syncHostPlayerWithRoomState();
+                showToast(`กำลังเล่น "${picked.title}" ทันที! 🎤`, 'success');
             },
 
             removeQueueSong(songUid) {
