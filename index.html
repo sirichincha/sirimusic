@@ -784,7 +784,20 @@
                             </div>
 
                             <!-- Playback & Score Ceremony Controls -->
-                            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                            <div class="flex flex-wrap items-center gap-1.5 shrink-0 self-end sm:self-center">
+                                <!-- Smart Vocal On/Off Switcher + Sync Nudge -->
+                                <div class="flex items-center bg-white/5 border border-white/15 rounded-xl p-0.5 gap-0.5">
+                                    <button onclick="window.appActions.toggleVocalGuideTrack()" id="hostVocalToggleBtn" title="สลับ ปิดเสียงคนร้อง (คาราโอเกะ) / เปิดเสียงคนร้อง (ไกด์นำร้อง) ในท่อนเดิม"
+                                        class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 flex items-center gap-1 transition">
+                                        <i class="ph-fill ph-microphone-slash"></i>
+                                        <span>เสียงร้อง: ปิด (คาราโอเกะ)</span>
+                                    </button>
+                                    <button onclick="window.appActions.nudgeVocalSync(-3)" title="ย้อนจังหวะเพลง -3 วินาที (ปรับให้ตรงท่อนร้อง)"
+                                        class="px-1.5 py-1 rounded-lg hover:bg-white/10 text-[10px] font-mono font-bold text-slate-300 transition">-3วิ</button>
+                                    <button onclick="window.appActions.nudgeVocalSync(3)" title="เดินหน้าจังหวะเพลง +3 วินาที (ปรับให้ตรงท่อนร้อง)"
+                                        class="px-1.5 py-1 rounded-lg hover:bg-white/10 text-[10px] font-mono font-bold text-slate-300 transition">+3วิ</button>
+                                </div>
+
                                 <button onclick="window.appActions.toggleAutoScoreMode()" id="hostAutoScoreToggleBtn" title="เปิด/ปิด ระบบให้คะแนนนักร้องอัตโนมัติหลังจบเพลง"
                                     class="px-2.5 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/35 text-[11px] font-extrabold text-amber-200 flex items-center gap-1 transition">
                                     <i class="ph-fill ph-trophy"></i>
@@ -850,32 +863,32 @@
                                         class="px-2 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-[11px] font-semibold text-slate-300 transition" title="ขยาย QR ใหญ่">
                                         <i class="ph-bold ph-magnifying-glass-plus"></i>
                                     </button>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Currently Playing on TV Mini Banner + Mobile Vocal On/Off Remote Button -->
+                <div class="mt-2.5 px-3 py-2 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="ph-fill ph-speaker-high text-pink-400 text-sm shrink-0"></i>
+                        <span class="text-[11px] text-slate-400 shrink-0">กำลังเล่น:</span>
+                        <span id="guestNowPlayingTitle" class="text-xs font-bold text-amber-200 truncate">รอเพลงแรกขึ้นเวที...</span>
                     </div>
+                    <button type="button" onclick="window.appActions.requestToggleVocalFromGuest()" id="guestVocalToggleBtn"
+                        class="px-2.5 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 shrink-0 flex items-center gap-1 active:scale-95 transition">
+                        <i class="ph-fill ph-microphone"></i>
+                        <span>ปิด/เปิด เสียงร้อง</span>
+                    </button>
+                </div>
 
-                    <!-- Live Queue Panel on TV -->
-                    <div class="glass-panel rounded-3xl p-4 flex flex-col max-h-[500px]">
-                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-                            <div class="flex items-center gap-2">
-                                <i class="ph-fill ph-queue text-pink-400 text-lg"></i>
-                                <h3 class="text-sm sm:text-base font-extrabold text-white">คิวเพลงถัดไป</h3>
-                                <span id="hostQueueCountBadge" class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 text-xs font-extrabold">0</span>
-                            </div>
-                            <div class="flex items-center gap-1">
-                                <button onclick="window.appActions.toggleRoomAcceptingQuick()" id="hostAcceptToggleMiniBtn"
-                                    class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-300 transition">
-                                    เปิดรับเพลง
-                                </button>
-                                <button onclick="window.appActions.confirmClearQueue()" title="ล้างคิวทั้งหมด"
-                                    class="p-1.5 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-xs transition">
-                                    <i class="ph-bold ph-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="hostQueueListBox" class="mt-3 space-y-2 overflow-y-auto pr-1 flex-1"></div>
+                <!-- Optional Unlocked Mobile Admin Remote Panel -->
+                <div id="guestAdminRemoteBar" class="hidden mt-3 p-3 rounded-2xl bg-amber-400/10 border border-amber-400/30 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-extrabold text-amber-200">👑 รีโมทควบคุมจอทีวี</span>
+                        <button onclick="window.appActions.openRoomSettingsModal()" class="text-[11px] font-bold text-cyan-300 underline">ตั้งค่าห้อง</button>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button onclick="window.appActions.sendRemoteCommand('playPause')" class="py-2 rounded-xl bg-white/10 text-white text-[11px] font-bold">⏯ เล่น/พัก</button>
+                        <button onclick="window.appActions.sendRemoteCommand('toggleVocal')" class="py-2 rounded-xl bg-emerald-500/25 text-emerald-100 text-[11px] font-bold">🎤 เสียงร้อง</button>
+                        <button onclick="window.appActions.sendRemoteCommand('skip')" class="py-2 rounded-xl bg-pink-500/30 text-pink-100 text-[11px] font-bold">⏭ ข้าม</button>
+                        <button onclick="window.appActions.sendRemoteCommand('fireworks')" class="py-2 rounded-xl bg-amber-400/25 text-amber-100 text-[11px] font-bold">🎆 พลุ</button>
+                        <button onclick="window.appActions.sendRemoteCommand('countdown')" class="py-2 rounded-xl bg-cyan-500/25 text-cyan-100 text-[11px] font-bold">⏱ นับถอยหลัง</button>
                     </div>
                 </div>
             </div>
@@ -998,6 +1011,10 @@
                         <span id="guestQueueCountBadge" class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 text-xs font-extrabold">0</span>
                     </div>
                     <span id="guestMyQuotaText" class="text-[11px] text-slate-400">เพลงของคุณ: 0</span>
+                </div>
+                <div id="guestQueueListBox" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
+            </div>
+
             <!-- Step 4: Fun 1-Tap Cheer Stickers + Mobile Neon Lightstick Concert Board! -->
             <div class="glass-panel rounded-2xl p-3 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
@@ -1441,524 +1458,41 @@
             pureCinemaStage: false,
             hudAutoHideTimer: null,
             autoScoreCeremony: true,
-            scoreCeremonyTimer: null
+            scoreCeremonyTimer: null,
+
+            // Smart Vocal Cut / Guide Vocal Switcher State
+            vocalGuideMode: 'off', // 'off' = ตัดเสียงคนร้อง (คาราโอเกะ), 'on' = เปิดเสียงคนร้อง (ไกด์ต้นฉบับ)
+            vocalSwitchingBusy: false,
+            vocalTrackPairs: {}
         };
 
-        const KARAOKE_VOCAL_RANKS = [
-            { min: 98, title: '👑 เทพเจ้าไมค์ทองคำ ลูกคอ 18 ชั้น!' },
-            { min: 95, title: '🌟 นักร้องเสียงสวรรค์ ค่ายเพลงต้องรีบเซ็น!' },
-            { min: 92, title: '🔥 ตัวตึงหน้าเวที เอนเตอร์เทนเต็มร้อย!' },
-            { min: 89, title: '💃 สายแดนซ์เสียงเสน่ห์ ขวัญใจคนทั้งงาน!' },
-            { min: 0,  title: '🥂 ตำนานไมค์ไม่ปล่อย เน้นฟีลลิ่งเต็มสิบ!' }
-        ];
-
-        function scheduleStageHudAutoHide(delayMs = 3200) {
-            if (state.hudAutoHideTimer) clearTimeout(state.hudAutoHideTimer);
-            if (state.currentView !== 'host') {
-                document.body.classList.remove('host-immersive', 'hud-hidden', 'pure-cinema-stage');
-                document.getElementById('floatingHudRevealPill')?.classList.add('hidden');
-                document.getElementById('floatingHudRevealPill')?.classList.remove('flex');
-                return;
-            }
-            document.body.classList.add('host-immersive');
-            state.hudAutoHideTimer = setTimeout(() => {
-                // Only auto-hide if no modal is currently open
-                const modalOpen = !document.getElementById('modalBackdrop')?.classList.contains('hidden');
-                if (state.currentView === 'host' && !modalOpen) {
-                    document.body.classList.add('hud-hidden');
-                    const pill = document.getElementById('floatingHudRevealPill');
-                    if (pill) {
-                        pill.classList.remove('hidden');
-                        pill.classList.add('flex');
-                    }
-                }
-            }, delayMs);
+        function isKaraokeTrackTitle(title) {
+            return /คาราโอเกะ|karaoke|instrumental|backing\s*track|no\s*vocal|off\s*vocal|ตัดเสียงร้อง|ดนตรีสด|minus\s*one/i.test(title || '');
         }
 
-        function wakeUpStageHudInternal(keepLonger = false) {
-            if (state.currentView !== 'host') return;
-            document.body.classList.remove('hud-hidden');
-            const pill = document.getElementById('floatingHudRevealPill');
-            if (pill && !state.pureCinemaStage) {
-                pill.classList.add('hidden');
-                pill.classList.remove('flex');
-            }
-            scheduleStageHudAutoHide(keepLonger ? 7000 : 3200);
+        function extractCleanSongBaseTitle(rawTitle) {
+            if (!rawTitle) return '';
+            return String(rawTitle)
+                .replace(/\[[^\]]*(คาราโอเกะ|karaoke|instrumental|no\s*vocal|official|mv|video|audio|lyrics|เนื้อเพลง|ตัดเสียงร้อง)[^\]]*\]/gi, ' ')
+                .replace(/\([^)]*(คาราโอเกะ|karaoke|instrumental|no\s*vocal|official|mv|video|audio|lyrics|เนื้อเพลง|ตัดเสียงร้อง)[^)]*\)/gi, ' ')
+                .replace(/คาราโอเกะ|karaoke|instrumental|backing\s*track|no\s*vocal|off\s*vocal|ตัดเสียงร้อง|ดนตรีสด|official\s*mv|official\s*music\s*video|official\s*video|official\s*audio|lyric\s*video|lyrics|เนื้อเพลง/gi, ' ')
+                .replace(/[|•✨🔥🎤🎵🎶]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
-        // Reveal menu automatically when mouse moves near top edge of TV screen
-        window.addEventListener('mousemove', (e) => {
-            if (state.currentView === 'host' && e.clientY < 95) {
-                wakeUpStageHudInternal(false);
-            }
-        });
-
-        function showVocalScoreCeremony(singerName, songTitle, onFinishCallback) {
-            const overlay = document.getElementById('scoreCeremonyOverlay');
-            const numEl = document.getElementById('scoreBigNumberText');
-            const rankEl = document.getElementById('scoreRankBadgeText');
-            const singerEl = document.getElementById('scoreSingerNameText');
-            const songEl = document.getElementById('scoreSongTitleText');
-            if (!overlay || !numEl || !rankEl) {
-                if (onFinishCallback) onFinishCallback();
-                return;
-            }
-
-            if (state.scoreCeremonyTimer) clearTimeout(state.scoreCeremonyTimer);
-
-            const finalScore = Math.floor(88 + Math.random() * 13); // 88 - 100 fun party score
-            const rankObj = KARAOKE_VOCAL_RANKS.find(r => finalScore >= r.min) || KARAOKE_VOCAL_RANKS[0];
-
-            singerEl.textContent = `🎤 นักร้อง: ${singerName || 'สายไมค์ปีใหม่'}`;
-            songEl.textContent = songTitle || 'เพลงคาราโอเกะสุดมันส์';
-            rankEl.textContent = '🥁 กำลังประมวลผลพลังเสียง...';
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
-            triggerSynthesizedSfx('drum');
-
-            let ticks = 0;
-            const rollInterval = setInterval(() => {
-                numEl.textContent = String(Math.floor(75 + Math.random() * 25));
-                ticks++;
-                if (ticks >= 12) {
-                    clearInterval(rollInterval);
-                    numEl.textContent = String(finalScore);
-                    rankEl.textContent = rankObj.title;
-                    state.fireworksBurstCount += 8;
-                    triggerSynthesizedSfx('horn');
-                    triggerSynthesizedSfx('clap');
-                }
-            }, 90);
-
-            overlay._onDone = onFinishCallback || null;
-            state.scoreCeremonyTimer = setTimeout(() => {
-                window.appActions.closeScoreCeremony();
-            }, 5400);
-        }
-
-        const memoryRoomsStore = {};
-
-        function createProvisionalRoomObject(roomKey, pinHint = '') {
-            const cleanPin = String(pinHint || roomKey || DEFAULT_ROOM_PIN).replace(/^rm_/i, '') || DEFAULT_ROOM_PIN;
-            const normKey = roomKey && String(roomKey).startsWith('rm_') ? roomKey : `rm_${cleanPin}`;
-            return {
-                roomKey: normKey,
-                pin: cleanPin,
-                roomName: `ปาร์ตี้ปีใหม่ #${cleanPin} 🎉`,
-                tagline: 'สแกน QR Code ค้นหาเพลงคาราโอเกะต่อคิวสดได้เลย!',
-                adminPass: '2027',
-                maxSongsPerUser: 0,
-                acceptingRequests: true,
-                preventDuplicates: true,
-                isClosed: false,
-                currentSong: null,
-                queue: [],
-                createdAt: Date.now(),
-                updatedAt: Date.now()
-            };
-        }
-
-        /* ========================================================================
-           3. UI HELPERS: TOASTS, MODALS & CLIPBOARD (NO alert() OR confirm())
-           ======================================================================== */
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
-
-            const palette = {
-                success: 'border-emerald-400/40 bg-slate-900/95 text-emerald-200',
-                warn: 'border-amber-400/40 bg-slate-900/95 text-amber-200',
-                error: 'border-rose-500/45 bg-slate-900/95 text-rose-200',
-                info: 'border-cyan-400/40 bg-slate-900/95 text-slate-100'
-            };
-
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl backdrop-blur-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 ${palette[type] || palette.info}`;
-            toast.innerHTML = `<span class="leading-snug">${escapeHtml(message)}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(-8px)';
-                setTimeout(() => toast.remove(), 260);
-            }, 3400);
-        }
-
-        function showModalById(modalId) {
-            const backdrop = document.getElementById('modalBackdrop');
-            if (!backdrop) return;
-            Array.from(backdrop.children).forEach(el => {
-                el.classList.add('hidden');
-                el.classList.remove('flex');
-            });
-            const target = document.getElementById(modalId);
-            if (target) {
-                backdrop.classList.remove('hidden');
-                backdrop.classList.add('flex');
-                target.classList.remove('hidden');
-                if (modalId === 'hostAddSongModal') target.classList.add('flex');
-            }
-        }
-
-        function closeAllModals() {
-            const backdrop = document.getElementById('modalBackdrop');
-            if (!backdrop) return;
-            backdrop.classList.add('hidden');
-            backdrop.classList.remove('flex');
-            Array.from(backdrop.children).forEach(el => {
-                el.classList.add('hidden');
-                el.classList.remove('flex');
-            });
-        }
-
-        function openConfirmDialog(title, description, onAccept) {
-            document.getElementById('confirmModalTitle').textContent = title;
-            document.getElementById('confirmModalDesc').textContent = description;
-            const acceptBtn = document.getElementById('confirmModalAcceptBtn');
-            acceptBtn.onclick = () => {
-                closeAllModals();
-                onAccept();
-            };
-            showModalById('customConfirmModal');
-        }
-
-        function copyTextToClipboard(text, successMsg = 'คัดลอกลิงก์เรียบร้อยแล้ว!') {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast(successMsg, 'success');
-            } catch (e) {
-                showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกจากช่อง URL', 'warn');
-            }
-            ta.remove();
-        }
-
-        /* ========================================================================
-           4. PUBLIC URL (/sirimusic) & CRISP INLINE SVG QR CODE GENERATOR
-           ======================================================================== */
-        function getEffectiveBaseUrl() {
-            if (state.publicBaseUrl && state.publicBaseUrl.trim()) {
-                return state.publicBaseUrl.trim().split('?')[0].split('#')[0];
-            }
-            const rawHref = window.location.href || '';
-            if (rawHref.startsWith('about:') || rawHref.startsWith('data:') || rawHref.startsWith('blob:')) {
-                if (document.referrer && document.referrer.startsWith('http')) {
-                    return document.referrer.split('?')[0].split('#')[0];
-                }
-            }
-            return rawHref.split('?')[0].split('#')[0];
-        }
-
-        function buildRoomInviteUrl(roomKey, pin) {
-            const base = getEffectiveBaseUrl();
-            const cleanPin = String(pin || roomKey || DEFAULT_ROOM_PIN).replace(/^rm_/i, '');
-            const normKey = roomKey || `rm_${cleanPin}`;
-            const sep = base.includes('?') ? '&' : '?';
-            return `${base}${sep}room=${encodeURIComponent(normKey)}&pin=${encodeURIComponent(cleanPin)}&mode=guest#room=${encodeURIComponent(normKey)}&pin=${encodeURIComponent(cleanPin)}&mode=guest`;
-        }
-
-        function updatePublicUrlBadges() {
-            const base = getEffectiveBaseUrl();
-            const lobbyPreview = document.getElementById('lobbyPublicLinkPreview');
-            const footerSlug = document.getElementById('footerPublicSlugText');
-            if (lobbyPreview) lobbyPreview.textContent = base;
-            if (footerSlug) {
-                footerSlug.textContent = base.endsWith('/sirimusic') ? '/sirimusic (พร้อมใช้งาน)' : '/sirimusic';
-            }
-        }
-
-        function renderCrispQrSvg(containerId, targetUrl) {
-            const box = document.getElementById(containerId);
-            if (!box || !targetUrl) return;
-            try {
-                if (typeof window.qrcode === 'function') {
-                    const qr = window.qrcode(0, 'M');
-                    qr.addData(targetUrl);
-                    qr.make();
-                    box.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 1, scalable: true });
-                    return;
-                }
-            } catch (err) {
-                console.warn('Inline QR fallback triggered:', err);
-            }
-            const encoded = encodeURIComponent(targetUrl);
-            box.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encoded}" alt="QR Code" class="w-full h-full object-contain rounded-xl" onerror="this.outerHTML='<div class=\\'text-slate-900 text-xs font-bold p-2\\'>สแกนผ่านลิงก์</div>'">`;
-        }
-
-        /* ========================================================================
-           5. WEB AUDIO API SYNTHESIZED PARTY SFX (No External Audio URLs!)
-           ======================================================================== */
-        let sharedAudioCtx = null;
-        function getAudioCtx() {
-            if (!sharedAudioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (AudioContextClass) sharedAudioCtx = new AudioContextClass();
-            }
-            if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
-                sharedAudioCtx.resume();
-            }
-            return sharedAudioCtx;
-        }
-
-        function triggerSynthesizedSfx(type) {
-            try {
-                const ctx = getAudioCtx();
-                if (!ctx) return;
-                const now = ctx.currentTime;
-
-                if (type === 'horn') {
-                    [392, 493.88, 587.33].forEach((freq) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'sawtooth';
-                        osc.frequency.setValueAtTime(freq * 0.96, now);
-                        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.08);
-                        gain.gain.setValueAtTime(0.001, now);
-                        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-                        osc.connect(gain).connect(ctx.destination);
-                        osc.start(now);
-                        osc.stop(now + 0.6);
-                    });
-                } else if (type === 'clap') {
-                    for (let i = 0; i < 5; i++) {
-                        const offset = i * 0.065;
-                        const bufferSize = ctx.sampleRate * 0.08;
-                        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                        const data = buffer.getChannelData(0);
-                        for (let j = 0; j < bufferSize; j++) {
-                            data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (ctx.sampleRate * 0.02));
-                        }
-                        const noise = ctx.createBufferSource();
-                        noise.buffer = buffer;
-                        const filter = ctx.createBiquadFilter();
-                        filter.type = 'bandpass';
-                        filter.frequency.value = 1350;
-                        const gain = ctx.createGain();
-                        gain.gain.value = 0.28;
-                        noise.connect(filter).connect(gain).connect(ctx.destination);
-                        noise.start(now + offset);
-                    }
-                } else if (type === 'drum') {
-                    const playTom = (startOffset, fStart, fEnd) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'triangle';
-                        osc.frequency.setValueAtTime(fStart, now + startOffset);
-                        osc.frequency.exponentialRampToValueAtTime(fEnd, now + startOffset + 0.12);
-                        gain.gain.setValueAtTime(0.32, now + startOffset);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + 0.14);
-                        osc.connect(gain).connect(ctx.destination);
-                        osc.start(now + startOffset);
-                        osc.stop(now + startOffset + 0.15);
-                    };
-                    playTom(0, 190, 95);
-                    playTom(0.14, 240, 110);
-                    const bufSize = ctx.sampleRate * 0.35;
-                    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-                    const ch = buf.getChannelData(0);
-                    for (let i = 0; i < bufSize; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.09));
-                    const cymbal = ctx.createBufferSource();
-                    cymbal.buffer = buf;
-                    const hp = ctx.createBiquadFilter();
-                    hp.type = 'highpass';
-                    hp.frequency.value = 5000;
-                    const g = ctx.createGain();
-                    g.gain.value = 0.2;
-                    cymbal.connect(hp).connect(g).connect(ctx.destination);
-                    cymbal.start(now + 0.30);
-                }
-            } catch (e) {
-                console.warn('Audio SFX skipped:', e);
-            }
-        }
-
-        /* ========================================================================
-           6. NEW YEAR FIREWORKS CANVAS & 10-SECOND COUNTDOWN SHOW
-           ======================================================================== */
-        function initFireworksAnimation() {
-            const canvas = document.getElementById('fireworksCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-
-            const resize = () => {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            };
-            resize();
-            window.addEventListener('resize', resize);
-
-            function spawnBurst() {
-                const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-                const cy = Math.random() * canvas.height * 0.45 + canvas.height * 0.08;
-                const colors = ['#f472b6', '#38bdf8', '#fbbf24', '#a78bfa', '#34d399', '#fb7185'];
-                const color = colors[Math.floor(Math.random() * colors.length)];
-                for (let i = 0; i < 44; i++) {
-                    const angle = (Math.PI * 2 * i) / 44 + (Math.random() - 0.5) * 0.2;
-                    const speed = 2 + Math.random() * 4.8;
-                    particles.push({
-                        x: cx,
-                        y: cy,
-                        vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed,
-                        alpha: 1,
-                        color,
-                        size: 2 + Math.random() * 2.5
-                    });
-                }
-            }
-
-            function loop() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                if (state.fireworksBurstCount > 0 && Math.random() < 0.28) {
-                    spawnBurst();
-                    state.fireworksBurstCount--;
-                }
-                for (let i = particles.length - 1; i >= 0; i--) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += 0.055;
-                    p.alpha -= 0.016;
-                    if (p.alpha <= 0) {
-                        particles.splice(i, 1);
-                        continue;
-                    }
-                    ctx.globalAlpha = p.alpha;
-                    ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.globalAlpha = 1;
-                requestAnimationFrame(loop);
-            }
-            requestAnimationFrame(loop);
-        }
-
-        function launchCelebrationFireworks() {
-            state.fireworksBurstCount += 6;
-            triggerSynthesizedSfx('horn');
-        }
-
-        let activeCountdownTimer = null;
-        function runTenSecondCountdown() {
-            const overlay = document.getElementById('countdownOverlay');
-            const numEl = document.getElementById('countdownNumberText');
-            const subEl = document.getElementById('countdownSubText');
-            if (!overlay || !numEl || !subEl) return;
-
-            if (activeCountdownTimer) clearInterval(activeCountdownTimer);
-            let remaining = 10;
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
-            numEl.textContent = String(remaining);
-            subEl.textContent = 'เตรียมนับถอยหลังส่งท้ายปีเก่า ต้อนรับปีใหม่ไปด้วยกัน!';
-            triggerSynthesizedSfx('drum');
-
-            activeCountdownTimer = setInterval(() => {
-                remaining -= 1;
-                if (remaining > 0) {
-                    numEl.textContent = String(remaining);
-                    triggerSynthesizedSfx('clap');
-                } else if (remaining === 0) {
-                    numEl.textContent = '🎆 HAPPY NEW YEAR!';
-                    subEl.textContent = 'สวัสดีปีใหม่! ขอให้มีความสุข ร้องเพลงให้สนุกสุดเหวี่ยงตลอดคืน! 🥂🎉';
-                    state.fireworksBurstCount += 14;
-                    triggerSynthesizedSfx('horn');
+        function updateVocalToggleButtonsUI() {
+            const hostBtn = document.getElementById('hostVocalToggleBtn');
+            const isVocalOn = state.vocalGuideMode === 'on';
+            if (hostBtn) {
+                if (state.vocalSwitchingBusy) {
+                    hostBtn.innerHTML = `<i class="ph-bold ph-spinner animate-spin"></i><span>กำลังสลับเสียงร้อง...</span>`;
+                } else if (isVocalOn) {
+                    hostBtn.innerHTML = `<i class="ph-fill ph-microphone-stage"></i><span>เสียงร้อง: เปิด (ไกด์นำร้อง)</span>`;
+                    hostBtn.className = 'px-2.5 py-1.5 rounded-lg bg-pink-500/25 border border-pink-400/50 text-[11px] font-extrabold text-pink-200 flex items-center gap-1 transition shadow-[0_0_15px_rgba(236,72,153,0.35)]';
                 } else {
-                    clearInterval(activeCountdownTimer);
-                    activeCountdownTimer = null;
-                    setTimeout(() => {
-                        overlay.classList.add('hidden');
-                        overlay.classList.remove('flex');
-                    }, 3000);
-                }
-            }, 1000);
-        }
-
-        function spawnFloatingReactionOnScreen(emoji, label, sender) {
-            const layer = document.getElementById('floatingReactionsLayer');
-            if (!layer) return;
-            const pill = document.createElement('div');
-            const leftPct = 10 + Math.floor(Math.random() * 75);
-            pill.style.left = `${leftPct}%`;
-            pill.style.bottom = '28px';
-            pill.className = 'floating-reaction-pill absolute px-3.5 py-2 rounded-full bg-slate-900/85 border border-white/20 shadow-2xl backdrop-blur-md flex items-center gap-2 text-xs sm:text-sm font-bold text-white';
-            pill.innerHTML = `<span class="text-xl sm:text-2xl">${escapeHtml(emoji)}</span><span>${escapeHtml(label || '')}</span><span class="text-[10px] text-pink-300 font-semibold">— ${escapeHtml(sender || 'เพื่อนในงาน')}</span>`;
-            layer.appendChild(pill);
-            setTimeout(() => pill.remove(), 4300);
-        }
-
-        /* ========================================================================
-           7. YOUTUBE SEARCH WITHOUT YOUTUBE DATA API + URL PARSER & OEMBED
-           ======================================================================== */
-        function extractYouTubeVideoId(input) {
-            const raw = (input || '').trim();
-            if (!raw) return null;
-            const patterns = [
-                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/,
-                /[?&]v=([a-zA-Z0-9_-]{11})/,
-                /^([a-zA-Z0-9_-]{11})$/
-            ];
-            // Only match bare 11-char ID if it has no spaces and looks like an ID
-            for (let i = 0; i < patterns.length; i++) {
-                if (i === 2 && (!/[-_0-9A-Z]/.test(raw) || /[\u0E00-\u0E7F\s]/.test(raw))) continue;
-                const match = raw.match(patterns[i]);
-                if (match && match[1]) return match[1];
-            }
-            return null;
-        }
-
-        async function fetchWithTimeout(url, timeoutMs = 5500) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const res = await fetch(url, { signal: controller.signal });
-                clearTimeout(timer);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return res;
-            } catch (e) {
-                clearTimeout(timer);
-                throw e;
-            }
-        }
-
-        async function fetchYouTubeMetadataOEmbed(videoId) {
-            const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
-            try {
-                const res = await fetchWithTimeout(`https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`, 4200);
-                const data = await res.json();
-                return {
-                    videoId,
-                    title: data.title || `เพลงคาราโอเกะ YouTube (${videoId})`,
-                    author: data.author_name || 'YouTube Karaoke',
-                    duration: 'YouTube'
-                };
-            } catch (_) {
-                try {
-                    const res2 = await fetchWithTimeout(`https://noembed.com/embed?url=${encodeURIComponent(watchUrl)}`, 4200);
-                    const data2 = await res2.json();
-                    return {
-                        videoId,
-                        title: data2.title || `เพลงคาราโอเกะ YouTube (${videoId})`,
-                        author: data2.author_name || 'YouTube Karaoke',
-                        duration: 'YouTube'
-                    };
-                } catch (__) {
-                    return {
-                        videoId,
-                        title: `เพลงจากลิงก์ YouTube (${videoId})`,
-                        author: 'YouTube Video',
-                        duration: 'YouTube'
-                    };
+                    hostBtn.innerHTML = `<i class="ph-fill ph-microphone-slash"></i><span>เสียงร้อง: ปิด (คาราโอเกะ)</span>`;
+                    hostBtn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 flex items-center gap-1 transition';
                 }
             }
         }
@@ -2282,6 +1816,12 @@
             if (!state.ytPlayer) {
                 state.loadedVideoId = current.videoId;
                 state.loadedSongUid = current.uid;
+                const startsAsKaraoke = isKaraokeTrackTitle(current.title);
+                state.vocalGuideMode = startsAsKaraoke ? 'off' : 'on';
+                state.vocalTrackPairs[current.uid] = startsAsKaraoke
+                    ? { karaokeVideoId: current.videoId, vocalVideoId: null }
+                    : { karaokeVideoId: null, vocalVideoId: current.videoId };
+                updateVocalToggleButtonsUI();
                 ensureHostYouTubePlayer(current.videoId);
                 return;
             }
@@ -2289,6 +1829,12 @@
             if (state.loadedSongUid !== current.uid) {
                 state.loadedVideoId = current.videoId;
                 state.loadedSongUid = current.uid;
+                const startsAsKaraoke = isKaraokeTrackTitle(current.title);
+                state.vocalGuideMode = startsAsKaraoke ? 'off' : 'on';
+                state.vocalTrackPairs[current.uid] = startsAsKaraoke
+                    ? { karaokeVideoId: current.videoId, vocalVideoId: null }
+                    : { karaokeVideoId: null, vocalVideoId: current.videoId };
+                updateVocalToggleButtonsUI();
                 if (typeof state.ytPlayer.loadVideoById === 'function') {
                     state.ytPlayer.loadVideoById(current.videoId);
                     checkIfAutoplayBlocked();
@@ -2588,6 +2134,8 @@
                 advanceQueueToNextSong();
             } else if (cmd.type === 'playPause') {
                 window.appActions.togglePlayPauseHost();
+            } else if (cmd.type === 'toggleVocal') {
+                window.appActions.toggleVocalGuideTrack();
             } else if (cmd.type === 'fireworks') {
                 launchCelebrationFireworks();
             } else if (cmd.type === 'countdown') {
@@ -3378,6 +2926,112 @@
                     state.ytPlayer.playVideo();
                     showToast('เริ่มเล่นเพลงนี้ใหม่ตั้งแต่ต้น!', 'info');
                 }
+            },
+
+            nudgeVocalSync(deltaSeconds) {
+                if (!state.ytPlayer || typeof state.ytPlayer.getCurrentTime !== 'function') return;
+                const cur = Number(state.ytPlayer.getCurrentTime() || 0);
+                const nextTime = Math.max(0, cur + Number(deltaSeconds || 0));
+                state.ytPlayer.seekTo(nextTime, true);
+                showToast(`⏱ ปรับจังหวะท่อนเพลง ${deltaSeconds > 0 ? '+' : ''}${deltaSeconds} วินาที`, 'info');
+            },
+
+            async toggleVocalGuideTrack() {
+                const current = state.roomData?.currentSong;
+                if (!current) {
+                    showToast('ยังไม่มีเพลงกำลังเล่นบนเวทีครับ เลือกเพลงเข้าคิวก่อนได้เลย!', 'warn');
+                    return;
+                }
+                if (state.vocalSwitchingBusy) return;
+
+                const targetMode = state.vocalGuideMode === 'off' ? 'on' : 'off';
+                if (!state.vocalTrackPairs[current.uid]) {
+                    const startsAsKaraoke = isKaraokeTrackTitle(current.title);
+                    state.vocalTrackPairs[current.uid] = startsAsKaraoke
+                        ? { karaokeVideoId: current.videoId, vocalVideoId: null }
+                        : { karaokeVideoId: null, vocalVideoId: current.videoId };
+                }
+
+                const pair = state.vocalTrackPairs[current.uid];
+                const currentSec = (state.ytPlayer && typeof state.ytPlayer.getCurrentTime === 'function')
+                    ? Math.max(0, Math.floor(state.ytPlayer.getCurrentTime()))
+                    : 0;
+
+                state.vocalSwitchingBusy = true;
+                updateVocalToggleButtonsUI();
+
+                try {
+                    let targetVideoId = targetMode === 'off' ? pair.karaokeVideoId : pair.vocalVideoId;
+
+                    if (!targetVideoId) {
+                        const cleanBase = extractCleanSongBaseTitle(current.title) || current.title;
+                        const searchQuery = targetMode === 'off'
+                            ? `${cleanBase} คาราโอเกะ ตัดเสียงร้อง`
+                            : `${cleanBase} Official Audio เนื้อเพลง`;
+
+                        showToast(
+                            targetMode === 'off'
+                                ? `🔇 กำลังค้นหาแทร็กดนตรีตัดเสียงคนร้องของ "${cleanBase}"...`
+                                : `🗣️ กำลังดึงแทร็กเสียงคนร้องไกด์ต้นฉบับของ "${cleanBase}"...`,
+                            'info'
+                        );
+
+                        const candidates = await searchYouTubeKeyless(searchQuery);
+                        if (candidates && candidates.length > 0) {
+                            if (targetMode === 'off') {
+                                const bestKaraoke = candidates.find(c => c.videoId !== pair.vocalVideoId && isKaraokeTrackTitle(c.title))
+                                    || candidates.find(c => c.videoId !== pair.vocalVideoId);
+                                if (bestKaraoke) {
+                                    targetVideoId = bestKaraoke.videoId;
+                                    pair.karaokeVideoId = targetVideoId;
+                                }
+                            } else {
+                                // Prefer Official Audio / Lyrics over long MVs so timestamps match the karaoke track closely
+                                const bestVocal = candidates.find(c => c.videoId !== pair.karaokeVideoId && !isKaraokeTrackTitle(c.title) && /audio|lyrics|เนื้อเพลง/i.test(c.title))
+                                    || candidates.find(c => c.videoId !== pair.karaokeVideoId && !isKaraokeTrackTitle(c.title))
+                                    || candidates.find(c => c.videoId !== pair.karaokeVideoId);
+                                if (bestVocal) {
+                                    targetVideoId = bestVocal.videoId;
+                                    pair.vocalVideoId = targetVideoId;
+                                }
+                            }
+                        }
+                    }
+
+                    if (!targetVideoId) {
+                        showToast('ไม่พบแทร็กคู่ขนานของเพลงนี้ ระบบเล่นแทร็กปัจจุบันต่อให้ไม่สะดุดครับ', 'warn');
+                        return;
+                    }
+
+                    state.vocalGuideMode = targetMode;
+                    state.loadedVideoId = targetVideoId;
+
+                    if (state.ytPlayer && typeof state.ytPlayer.loadVideoById === 'function') {
+                        state.ytPlayer.loadVideoById({
+                            videoId: targetVideoId,
+                            startSeconds: currentSec
+                        });
+                    }
+
+                    showToast(
+                        targetMode === 'off'
+                            ? '🔇 ปิดเสียงคนร้องแล้ว! (โหมดดนตรีคาราโอเกะต่อเนื่องในท่อนเดิม)'
+                            : '🗣️ เปิดเสียงคนร้องไกด์แล้ว! (หากเหลื่อมจังหวะ กดปุ่ม -3วิ / +3วิ ข้างๆ ได้เลย)',
+                        'success'
+                    );
+                } finally {
+                    state.vocalSwitchingBusy = false;
+                    updateVocalToggleButtonsUI();
+                }
+            },
+
+            async requestToggleVocalFromGuest() {
+                if (!state.roomData?.currentSong) {
+                    showToast('รอให้มีเพลงเล่นบนจอทีวีก่อน จึงจะสลับเสียงคนร้องได้ครับ', 'warn');
+                    return;
+                }
+                await this.sendRemoteCommand('toggleVocal');
+                showToast('🎤 ส่งคำสั่งสลับ ปิด/เปิด เสียงคนร้อง ไปยังจอทีวีแล้ว!', 'success');
             },
 
             async skipToNextSong() {
